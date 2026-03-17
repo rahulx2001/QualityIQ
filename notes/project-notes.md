@@ -6,3 +6,4 @@
 - docs: note the severity prediction notebook
 - docs: record the feature engineering notebook
 - docs: note the dashboard folder
+- docs: note the text preprocessing notebook
