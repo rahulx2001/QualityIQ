@@ -2,3 +2,4 @@
 
 - docs: note the NHTSA warehouse used by the analytics agent
 - docs: note the exploratory analysis notebooks
+- docs: record the clustering notebook purpose
