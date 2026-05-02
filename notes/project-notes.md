@@ -8,3 +8,4 @@
 - docs: note the dashboard folder
 - docs: note the text preprocessing notebook
 - docs: record the vectorization notebook
+- docs: note the evaluation folder
