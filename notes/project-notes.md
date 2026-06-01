@@ -11,3 +11,4 @@
 - docs: note the evaluation folder
 - docs: record the reports folder
 - 2026-06-01: docs: update notes on the analytics workflow
+- 2026-06-01: docs: update notes on the analytics workflow (2)
