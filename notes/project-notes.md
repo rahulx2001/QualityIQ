@@ -13,3 +13,4 @@
 - 2026-06-01: docs: update notes on the analytics workflow
 - 2026-06-01: docs: update notes on the analytics workflow (2)
 - 2026-06-01: docs: update notes on the analytics workflow (3)
+- 2026-06-01: docs: update notes on the analytics workflow (4)
