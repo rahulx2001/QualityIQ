@@ -1,0 +1,2 @@
+"# AI Product Quality Intelligence Platform — Revised Plan\n\n## What Changed From Previous Plan\n\nThe previous plan was a Claude API wrapper. This plan builds a **real ML/NLP system** where:\n- **ML models** do the heavy lifting (anomaly detection, clu
+<truncated 15327 bytes>

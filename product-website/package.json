@@ -1,0 +1,13 @@
+{
+  "name": "qualityiq-product-website",
+  "version": "1.0.0",
+  "description": "Static product website for QualityIQ",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve -l 8080",
+    "build-dashboard": "npm --prefix ../dashboard run build && rm -rf dashboard && cp -r ../dashboard/dist dashboard"
+  },
+  "dependencies": {
+    "serve": "^14.2.1"
+  }
+}

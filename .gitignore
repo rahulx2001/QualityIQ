@@ -1,0 +1,25 @@
+# Environment
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Database
+*.db
+*.duckdb
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Artifacts
+*.log
+models/
+*.pkl
+*.joblib

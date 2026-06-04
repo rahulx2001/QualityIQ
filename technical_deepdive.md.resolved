@@ -1,0 +1,641 @@
+# Technical Deep Dive — Full Pipeline, ML Models, Feature Engineering, Claude Usage & Student Pack Tools
+
+---
+
+## 1. Full Pipeline Flow (After Data Collection)
+
+Here's exactly what happens step-by-step after you have your ticket data:
+
+```mermaid
+graph LR
+    A[Raw Tickets CSV] --> B[Text Preprocessing]
+    B --> C[Feature Engineering]
+    C --> D[Vectorization]
+    D --> E[Clustering]
+    D --> F[Anomaly Detection]
+    C --> G[Severity Classification]
+    E --> H[Claude Summarizer]
+    F --> H
+    H --> I[DuckDB Storage]
+    I --> J[Dashboard]
+```
+
+### Stage 1: Text Preprocessing (spaCy)
+**What:** Clean the raw complaint text so ML models can work with it.
+**Steps:**
+```
+Raw: "My WASHING machine is NOT working!!! The motor makes terrible noise since 2 weeks."
+  ↓ lowercase
+"my washing machine is not working!!! the motor makes terrible noise since 2 weeks."
+  ↓ remove punctuation/special chars
+"my washing machine is not working the motor makes terrible noise since 2 weeks"
+  ↓ tokenize (split into words)
+["my", "washing", "machine", "is", "not", "working", "the", "motor", "makes", "terrible", "noise", "since", "2", "weeks"]
+  ↓ remove stopwords (is, the, my, since)
+["washing", "machine", "not", "working", "motor", "makes", "terrible", "noise", "2", "weeks"]
+  ↓ lemmatize (reduce to base form)
+["washing", "machine", "not", "work", "motor", "make", "terrible", "noise", "2", "week"]
+  ↓ Final cleaned text
+"washing machine not work motor make terrible noise 2 week"
+```
+
+**What you need to learn:** Basic spaCy — `nlp = spacy.load("en_core_web_sm")`, `doc = nlp(text)`, `token.lemma_`, `token.is_stop`. **30 minutes of tutorial is enough.**
+
+---
+
+### Stage 2: Feature Engineering
+**What:** Create numeric columns from raw data that ML models can learn from.
+
+#### Text Features (from complaint text)
+| Feature | How to Compute | Why It Matters |
+|---|---|---|
+| `text_length` | `len(text)` | Longer complaints tend to be more severe |
+| `word_count` | `len(text.split())` | Similar to above |
+| `exclamation_count` | `text.count('!')` | Angry customers use more `!!!` |
+| `question_count` | `text.count('?')` | Questions indicate confusion |
+| `caps_ratio` | `sum(c.isupper() for c in text) / len(text)` | ALL CAPS = frustrated |
+| `negative_word_count` | count of ["broken", "fail", "damage", "defect", "worst"] | Severity signal |
+| `urgency_word_count` | count of ["urgent", "immediately", "asap", "dangerous", "safety"] | Priority signal |
+| `has_safety_mention` | 1 if "fire", "smoke", "shock", "injury" in text | Critical severity flag |
+
+#### Metadata Features (from structured columns)
+| Feature | How to Compute | Why |
+|---|---|---|
+| `product_category_encoded` | Label encode: Washing Machine=0, AC=1, etc. | Different products fail differently |
+| `component_encoded` | Label encode: Motor=0, Battery=1, etc. | Component matters for RCA |
+| `region_encoded` | Label encode: North=0, South=1, etc. | Region-wise pattern detection |
+| `complaint_source_encoded` | Encode: Email=0, Phone=1, Social=2 | Source affects severity perception |
+| `days_since_purchase` | `(complaint_date - purchase_date).days` | Early failures = manufacturing defect |
+| `is_repeat_customer` | 1 if customer has multiple tickets | Repeat issues = systemic problem |
+| `month` | Extract from date | Seasonal patterns |
+| `day_of_week` | Extract from date | Weekday vs weekend patterns |
+
+#### Derived Features
+| Feature | How | Why |
+|---|---|---|
+| `complaint_rate_product` | Count of complaints / total units sold for that product | Normalized defect rate |
+| `rolling_7day_complaints` | Rolling 7-day count per product | Spike detection |
+| `time_since_last_complaint` | Days since previous ticket for same product | Burst detection |
+
+**What you need to learn:** Pandas `.apply()`, `.map()`, `pd.get_dummies()`, and `LabelEncoder` from sklearn. **You already know most of this.**
+
+---
+
+### Stage 3: Text Vectorization (Two Methods)
+
+#### Method A: TF-IDF (for topic extraction)
+```python
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+tfidf = TfidfVectorizer(max_features=500, stop_words='english')
+tfidf_matrix = tfidf.fit_transform(cleaned_texts)  # shape: (n_tickets, 500)
+```
+- Turns text into a sparse matrix of word importance scores
+- Good for finding **which words define each cluster** (top keywords)
+- **You already know TF-IDF** from your Netflix project
+
+#### Method B: Sentence Embeddings (for clustering)
+```python
+from sentence_transformers import SentenceTransformer
+
+model = SentenceTransformer('all-MiniLM-L6-v2')  # small, fast, free
+embeddings = model.encode(cleaned_texts)  # shape: (n_tickets, 384)
+```
+- Turns each complaint into a 384-dimensional dense vector
+- Captures **semantic meaning** (not just word overlap)
+- "motor overheating" and "engine too hot" will be close in embedding space
+- **What to learn:** Just the 3 lines above. The model handles everything internally. **10 minutes.**
+
+---
+
+### Stage 4: Issue Clustering (KMeans + DBSCAN)
+
+**Goal:** Group similar complaints automatically so you can say "47 tickets are about battery overheating."
+
+#### KMeans
+```python
+from sklearn.cluster import KMeans
+
+kmeans = KMeans(n_clusters=10, random_state=42)
+cluster_labels = kmeans.fit_predict(embeddings)
+```
+- You pick number of clusters (use **elbow method** to find optimal)
+- Every ticket gets a cluster label (0, 1, 2, ...)
+- **You know this** from your Content Segmentation project
+
+#### DBSCAN (Better for Real-World Data)
+```python
+from sklearn.cluster import DBSCAN
+
+dbscan = DBSCAN(eps=0.5, min_samples=5)
+cluster_labels = dbscan.fit_predict(embeddings)
+```
+- **Finds clusters automatically** — no need to specify count
+- Can detect **outliers** (label = -1) — tickets that don't fit any group
+- Better for interview: "I used DBSCAN because real-world complaint data has noise and outliers"
+
+**What to learn:** DBSCAN `eps` and `min_samples` tuning. **20 minutes of reading.**
+
+#### Visualize Clusters (t-SNE)
+```python
+from sklearn.manifold import TSNE
+
+tsne = TSNE(n_components=2, random_state=42)
+coords = tsne.fit_transform(embeddings)
+# Plot with Plotly — color by cluster label
+```
+This creates a beautiful 2D scatter plot where similar complaints are close together. **Extremely impressive on a dashboard.**
+
+---
+
+### Stage 5: Anomaly Detection (Isolation Forest)
+
+**Goal:** Flag products/components with abnormal defect rates.
+
+```python
+from sklearn.ensemble import IsolationForest
+
+# Features: complaint_count_per_week, avg_severity, rolling_trend
+iso_forest = IsolationForest(contamination=0.1, random_state=42)
+anomaly_labels = iso_forest.fit_predict(time_series_features)
+# -1 = anomaly, 1 = normal
+```
+
+**What it does:**
+- Detects **spikes** — "Motor complaints jumped 300% this week"
+- Detects **unusual patterns** — "Region South has 5x more failures than normal"
+- No labels needed (unsupervised)
+
+**What to learn:** How Isolation Forest works conceptually (it isolates anomalies by randomly splitting features — anomalies are easier to isolate). **15-minute read.** The sklearn API is just 3 lines.
+
+---
+
+### Stage 6: Severity Classification (XGBoost)
+
+**Goal:** Predict Low / Medium / Critical severity from text + metadata features.
+
+```python
+import xgboost as xgb
+from sklearn.model_selection import train_test_split
+
+# Combine text features + metadata features
+X = feature_df[['text_length', 'word_count', 'exclamation_count', 'caps_ratio',
+                 'negative_word_count', 'has_safety_mention', 'urgency_word_count',
+                 'product_category_encoded', 'days_since_purchase']]
+y = feature_df['severity_encoded']  # 0=Low, 1=Medium, 2=Critical
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+model = xgb.XGBClassifier(n_estimators=100, max_depth=5, random_state=42)
+model.fit(X_train, y_train)
+
+accuracy = model.score(X_test, y_test)
+print(f"Accuracy: {accuracy:.2f}")
+
+# Feature importance — GREAT for interviews
+importances = model.feature_importances_
+```
+
+**Why XGBoost over Random Forest or Logistic Regression:**
+- Faster, more accurate on tabular data
+- Built-in feature importance (interviewers love this)
+- Handles imbalanced classes well
+- **Industry standard** — Axion likely uses it
+
+**What to learn:** XGBoost is just like sklearn's API — `fit()`, `predict()`, `score()`. **You already know sklearn, so 15 minutes.** Install: `pip install xgboost`.
+
+---
+
+### Stage 7: Claude Integration (6 Use Cases — Not Just Summarization)
+
+> [!IMPORTANT]
+> Claude is used for **6 things**, not just summarization. This makes your project much stronger.
+
+| # | Use Case | What Claude Does | When It Runs |
+|---|---|---|---|
+| 1 | **Synthetic Data Generation** | Generates 300+ realistic support tickets with controlled patterns | Once, at project start |
+| 2 | **Cluster Summarization** | "This cluster contains 47 tickets about battery overheating in Model X, mostly from Region South" | After clustering completes |
+| 3 | **Root Cause Hypothesis** | Given a cluster's tickets + keywords, Claude proposes probable root causes using chain-of-thought | After clustering |
+| 4 | **Anomaly Explanation** | "Motor complaints spiked 300% this week — likely related to batch #4521 produced on April 3" | When anomaly is detected |
+| 5 | **Executive Report Generation** | Generates a full weekly quality report: top issues, trends, recommended actions | On-demand from dashboard |
+| 6 | **AI Copilot (Q&A)** | User asks: "Why are washing machine failures increasing in Karnataka?" → Claude searches data context and answers | Interactive, from dashboard |
+
+#### Use Case 3: Root Cause Hypothesis (Prompt-Chaining)
+```python
+# Step 1: Gather cluster data
+cluster_tickets = df[df['cluster'] == cluster_id]['description'].tolist()
+top_keywords = get_top_tfidf_keywords(cluster_id, n=10)
+product_info = get_product_stats(cluster_id)
+
+# Step 2: Build context-rich prompt
+prompt = f"""You are a manufacturing quality engineer. Analyze these customer complaints 
+that have been automatically clustered together.
+
+**Cluster Keywords:** {', '.join(top_keywords)}
+**Product:** {product_info['product']}
+**Component:** {product_info['top_component']}
+**Ticket Count:** {len(cluster_tickets)}
+**Time Range:** {product_info['date_range']}
+**Region Distribution:** {product_info['regions']}
+
+**Sample Complaints (5 of {len(cluster_tickets)}):**
+{chr(10).join(f'- {t[:200]}' for t in cluster_tickets[:5])}
+
+Think step-by-step in <analysis> tags:
+1. What pattern connects these complaints?
+2. What component/process is likely failing?
+3. What could be the manufacturing root cause?
+
+Then provide your conclusion in <answer> tags with:
+- Probable root cause
+- Confidence level (High/Medium/Low)
+- Recommended investigation steps
+"""
+```
+This is **much more impressive** than just "summarize this ticket" — it shows prompt engineering + domain thinking.
+
+#### Use Case 6: AI Copilot
+```python
+def copilot_answer(user_question: str, data_context: dict) -> str:
+    """Answer questions using data as context — prevents hallucination."""
+    prompt = f"""You are an AI quality analyst. Answer the question using ONLY the data provided.
+If the data doesn't contain enough information, say so.
+
+**Available Data Summary:**
+- Total tickets: {data_context['total_tickets']}
+- Top products by complaints: {data_context['top_products']}
+- Top issue clusters: {data_context['top_clusters']}
+- Recent anomalies: {data_context['anomalies']}
+- Severity distribution: {data_context['severity_dist']}
+- Region breakdown: {data_context['region_stats']}
+
+**User Question:** {user_question}
+
+Provide a data-backed answer with specific numbers from the data above.
+"""
+    return call_claude(prompt, system="You are a product quality intelligence copilot.")
+```
+The copilot doesn't hallucinate because it's **grounded in your actual data context**.
+
+---
+
+### Stage 8: Dashboard (Streamlit + Plotly)
+
+6 tabs showing everything:
+
+| Tab | Content |
+|---|---|
+| 📊 **Overview** | Total tickets, severity distribution (donut chart), top defective products (bar), defect trend line |
+| 🔴 **Anomaly Alerts** | List of detected anomalies with Isolation Forest scores, sparkline trends |
+| 🔍 **Issue Clusters** | t-SNE scatter plot (interactive), click cluster → see tickets + keywords + Claude summary |
+| ⚠️ **Severity Predictor** | Input a ticket → get predicted severity + confidence + explanation |
+| 🧠 **Root Cause Analysis** | Per-cluster: keywords → Claude hypothesis → recommended actions |
+| 🤖 **AI Copilot** | Chat interface: ask questions about the data |
+
+---
+
+## 2. What You Need to Learn (Honest Assessment)
+
+| Topic | Your Current Level | What to Learn | Time Needed |
+|---|---|---|---|
+| **Pandas / Feature Engineering** | ✅ Strong | Nothing new — you already do this | 0 hrs |
+| **TF-IDF** | ✅ Know it | Refresh `TfidfVectorizer` from sklearn | 15 min |
+| **spaCy preprocessing** | 🟡 New | `nlp()`, `token.lemma_`, `token.is_stop`, pipeline basics | 30 min |
+| **sentence-transformers** | 🟡 New | Just 3 lines: `SentenceTransformer('all-MiniLM-L6-v2').encode(texts)` | 15 min |
+| **KMeans** | ✅ Know it | You did this in Netflix project | 0 hrs |
+| **DBSCAN** | 🟡 New-ish | `eps`, `min_samples` tuning, how density-based clustering works | 20 min |
+| **Isolation Forest** | 🟡 New | Concept: isolates anomalies via random splits. API: 3 lines of sklearn | 20 min |
+| **XGBoost** | 🟡 New-ish | Same API as sklearn classifiers. `fit()`, `predict()`, `feature_importances_` | 15 min |
+| **t-SNE** | 🟡 New | `TSNE(n_components=2).fit_transform(X)` — one line, just for visualization | 10 min |
+| **Claude API** | 🟡 Partial | `anthropic.Anthropic()`, `client.messages.create()`, prompt engineering | 30 min |
+| **Plotly** | 🟡 Partial | `px.scatter()`, `px.bar()`, `px.line()`, `px.pie()` | 20 min |
+| **FastAPI** | 🟡 New | `@app.post()`, Pydantic models, `uvicorn.run()` | 30 min |
+| **Total new learning** | | | **~3.5 hours** |
+
+> [!TIP]
+> You already know 60-70% of what's needed. The "new" stuff (sentence-transformers, DBSCAN, Isolation Forest, XGBoost) are all just **3-5 lines of sklearn-style code each**. The concepts matter more for interviews than the code.
+
+---
+
+## 3. GitHub Student Pack — What to Integrate
+
+### ✅ USE These (Add Real Value)
+
+| Tool | What It Gives You | How to Use in This Project | Interview Value |
+|---|---|---|---|
+| **Datadog** | Free Pro account: 10 hosts, 500GB logs, **100K LLM requests monitoring** | Monitor your Claude API calls — track latency, token usage, error rates, cost per request. Set up alerts if cost exceeds threshold. | "I used Datadog to monitor my LLM API calls in production — tracking latency, token usage, and cost per request." 🔥 |
+| **DigitalOcean ($200 credits)** | Cloud VMs, managed databases | Deploy FastAPI backend on a $6/mo droplet. Keeps your API running 24/7 with a public URL. | "Deployed on cloud infrastructure with monitoring." |
+| **MongoDB Atlas (credits)** | Cloud database | Store ticket embeddings as vectors in MongoDB. This lets you do **vector similarity search** for the copilot (find similar past tickets). | "I used vector search to find semantically similar past tickets." |
+| **Sentry (free via Student Pack)** | Error tracking + performance monitoring | Catch and track errors in your FastAPI + Streamlit app. Shows stack traces, error frequency. | "Production error monitoring with Sentry." |
+| **GitHub Actions (free)** | CI/CD | Auto-run tests on every push. Auto-deploy to DigitalOcean on merge to main. | "CI/CD pipeline with automated testing." |
+| **Namecheap (.me domain free)** | Custom domain | Point `quality-intelligence.me` to your deployed app. | Professional portfolio URL. |
+
+### Architecture With Student Pack Tools
+
+```mermaid
+graph TD
+    subgraph "Your Laptop - Development"
+        A[Python Code] --> B[Git Push]
+    end
+
+    subgraph "GitHub"
+        B --> C[GitHub Actions CI]
+        C -->|tests pass| D[Auto Deploy]
+    end
+
+    subgraph "DigitalOcean - $200 free"
+        D --> E[FastAPI Backend]
+        E --> F[ML Models .pkl]
+        E --> G[DuckDB]
+    end
+
+    subgraph "Streamlit Cloud - Free"
+        H[Streamlit Dashboard]
+        H -->|API calls| E
+    end
+
+    subgraph "External Services"
+        E -->|API calls| I[Claude API]
+        I -.->|monitored by| J[Datadog LLM Monitoring]
+        E -.->|errors tracked by| K[Sentry]
+        L[MongoDB Atlas] -->|vector search| E
+    end
+
+    subgraph "Custom Domain - Namecheap"
+        M[quality-intelligence.me] --> H
+    end
+
+    style J fill:#632CA6,color:#fff
+    style K fill:#362D59,color:#fff
+    style I fill:#f9a825
+```
+
+### ❌ SKIP These (Not Relevant)
+
+| Tool | Why Skip |
+|---|---|
+| Heroku | Render/DigitalOcean is better for Python ML apps |
+| Canva Pro | Not needed for this project |
+| JetBrains | Use VS Code — you're already familiar |
+| FrontendMasters / Educative | Learning platforms, not project tools |
+
+---
+
+## 4. Datadog Integration (The Star Add-On)
+
+Datadog gives you **100K free LLM request monitoring** via Student Pack. This is gold.
+
+### What to Monitor
+```python
+# In your claude_client.py, add Datadog metrics
+from datadog import statsd
+
+def call_claude(prompt, system="", max_tokens=300, cache_key=None):
+    start_time = time.time()
+    
+    # ... (your existing Claude call code) ...
+    
+    # Track with Datadog
+    duration = time.time() - start_time
+    statsd.increment('claude.api.calls')
+    statsd.histogram('claude.api.latency', duration)
+    statsd.histogram('claude.api.tokens', tokens_used)
+    statsd.histogram('claude.api.cost', estimated_cost)
+    
+    if cache_hit:
+        statsd.increment('claude.cache.hits')
+    else:
+        statsd.increment('claude.cache.misses')
+```
+
+### What This Gives You for Interviews
+- "I monitored my LLM API calls with Datadog — tracking p50/p95 latency, cache hit rate, and cost per request"
+- "I set up alerts when my daily API cost exceeded $0.10"
+- Shows **production thinking**, not just "I called an API"
+
+---
+
+## 5. Summary: Complete Feature Map
+
+| Feature | ML/NLP | Claude | Student Pack Tool | Interview Topic |
+|---|---|---|---|---|
+| Text Preprocessing | spaCy | — | — | NLP fundamentals |
+| Feature Engineering | Pandas | — | — | Feature engineering |
+| TF-IDF Vectorization | sklearn | — | — | NLP, text representation |
+| Sentence Embeddings | sentence-transformers | — | MongoDB Atlas (store) | Embeddings, vector search |
+| Issue Clustering | DBSCAN / KMeans | — | — | Unsupervised ML |
+| Cluster Visualization | t-SNE | — | — | Dimensionality reduction |
+| Anomaly Detection | Isolation Forest | — | — | Anomaly detection |
+| Severity Prediction | XGBoost | — | — | Supervised ML, classification |
+| Feature Importance | XGBoost | — | — | Explainability |
+| Synthetic Data Gen | — | ✅ Claude | — | Data augmentation |
+| Cluster Summarization | — | ✅ Claude | Datadog (monitor) | LLM integration |
+| Root Cause Hypothesis | — | ✅ Claude | Datadog (monitor) | Prompt engineering, RCA |
+| Anomaly Explanation | — | ✅ Claude | Datadog (monitor) | LLM + analytics |
+| Executive Reports | — | ✅ Claude | — | Business communication |
+| AI Copilot Q&A | — | ✅ Claude | — | Conversational AI |
+| API Endpoints | FastAPI | — | DigitalOcean (host) | API design |
+| Dashboard | Streamlit + Plotly | — | Streamlit Cloud (host) | Data visualization |
+| Error Tracking | — | — | Sentry | Production monitoring |
+| LLM Monitoring | — | — | Datadog | MLOps |
+| CI/CD | — | — | GitHub Actions | DevOps |
+| Custom Domain | — | — | Namecheap | Professional portfolio |
+
+> [!IMPORTANT]
+> **Nothing is removed.** All ML, NLP, feature engineering, root cause analysis, and anomaly detection are core modules. The Student Pack tools are **add-ons on top** that make the project look production-grade.
+
+---
+
+## 6. Security & Privacy Checklist
+
+This section ensures the project follows production-grade security practices. Every item here is something an interviewer can ask about.
+
+### 🔑 API Key & Secret Management
+
+| Risk | Mitigation | File/Location |
+|---|---|---|
+| API keys committed to Git | `.env` is in `.gitignore` — never committed | `.gitignore` line 2 |
+| Keys in frontend code | Claude API calls happen **server-side only** (FastAPI backend). Frontend (Next.js dashboard) never touches the API key. | `src/ai/claude_client.py` |
+| Hardcoded secrets | All secrets loaded via `python-dotenv` from `.env` file | `src/config.py` |
+| `.env.example` leaking real keys | Only contains placeholder values (`sk-ant-your-key-here`) | `.env.example` |
+
+**Implementation in `src/config.py`:**
+```python
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+CLAUDE_API_KEY = os.getenv("CLAUDE_API_KEY")
+if not CLAUDE_API_KEY:
+    raise ValueError("CLAUDE_API_KEY not set in .env file")
+
+# NEVER log the key
+CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-4-6")
+MAX_TOKENS = int(os.getenv("MAX_TOKENS", "300"))
+```
+
+### 🛡️ OWASP Top 10 Protections
+
+| OWASP Risk | How We Handle It |
+|---|---|
+| **SQL Injection** | All DuckDB queries use **parameterized queries** (`?` placeholders), never string concatenation. See `db.py` lines 56-59. |
+| **XSS (Cross-Site Scripting)** | User-submitted ticket text is **never rendered as raw HTML**. All display goes through React's auto-escaping or Plotly's text rendering. |
+| **Broken Authentication** | FastAPI endpoints protected with API key header validation. No public write endpoints. |
+| **Sensitive Data Exposure** | API responses never include `customer_id`, `purchase_date`, or PII. Only aggregated metrics returned. |
+| **Security Misconfiguration** | CORS restricted to specific origins (dashboard domain only). Debug mode disabled in production. |
+
+**Parameterized queries (already in `db.py`):**
+```python
+# ✅ SAFE — parameterized
+conn.execute("SELECT response FROM prompt_cache WHERE cache_key = ?", (key,))
+
+# ❌ DANGEROUS — never do this
+conn.execute(f"SELECT response FROM prompt_cache WHERE cache_key = '{key}'")
+```
+
+### 🚦 Rate Limiting & Cost Protection
+
+```python
+# In FastAPI main.py — protect Claude API from abuse
+from slowapi import Limiter
+from slowapi.util import get_remote_address
+
+limiter = Limiter(key_func=get_remote_address)
+
+@app.post("/api/copilot/ask")
+@limiter.limit("10/minute")  # Max 10 Claude calls per minute per IP
+async def ask_copilot(request: Request, question: str):
+    # ... Claude call with caching ...
+    pass
+
+@app.get("/api/anomalies")
+@limiter.limit("30/minute")  # Read-only endpoints get higher limits
+async def get_anomalies():
+    pass
+```
+
+**Daily cost cap in `claude_client.py`:**
+```python
+MAX_DAILY_COST = 1.00  # $1 daily limit
+
+def check_budget():
+    conn = get_connection()
+    today_cost = conn.execute("""
+        SELECT COALESCE(SUM(cost_est), 0) FROM claude_logs
+        WHERE created_at >= CURRENT_DATE
+    """).fetchone()[0]
+    conn.close()
+    if today_cost >= MAX_DAILY_COST:
+        raise BudgetExceededError(f"Daily Claude budget of ${MAX_DAILY_COST} exceeded")
+```
+
+### 🔒 Logging Sanitization
+
+```python
+import logging
+import re
+
+logger = logging.getLogger(__name__)
+
+def sanitize_log(message: str) -> str:
+    """Remove sensitive data from log messages."""
+    # Mask API keys
+    message = re.sub(r'sk-ant-[a-zA-Z0-9-]+', 'sk-ant-***REDACTED***', message)
+    # Mask customer IDs
+    message = re.sub(r'CUST-\d+', 'CUST-***', message)
+    # Mask email addresses
+    message = re.sub(r'[\w.-]+@[\w.-]+', '***@***.***', message)
+    return message
+
+# Usage
+logger.info(sanitize_log(f"Processing ticket for {customer_id}"))
+# Output: "Processing ticket for CUST-***"
+```
+
+### 📊 API Response Sanitization
+
+```python
+# In FastAPI — never expose raw ticket data with PII
+from pydantic import BaseModel
+
+class TicketResponse(BaseModel):
+    """Public-facing ticket response — no PII fields."""
+    ticket_id: str
+    severity: str
+    component: str
+    product_category: str
+    cluster_id: int
+    anomaly_score: float
+    # ❌ NOT included: customer_id, city, purchase_date, description (raw text)
+
+class AnomalyResponse(BaseModel):
+    """Aggregated anomaly alert — no individual customer data."""
+    component: str
+    product: str
+    region: str  # Region-level only, not city
+    spike_date: str
+    ticket_count: int
+    severity_breakdown: dict
+```
+
+### 🔐 Security Headers (FastAPI)
+
+```python
+from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+# Only allow requests from your dashboard domain
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://quality-intelligence.vercel.app"],  # NOT "*"
+    allow_methods=["GET", "POST"],
+    allow_headers=["Authorization", "Content-Type"],
+)
+
+# Prevent host header injection
+app.add_middleware(
+    TrustedHostMiddleware,
+    allowed_hosts=["api.quality-intelligence.me", "localhost"]
+)
+
+# Add security headers to every response
+@app.middleware("http")
+async def add_security_headers(request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["X-XSS-Protection"] = "1; mode=block"
+    response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    return response
+```
+
+### 📋 Privacy Policy Considerations
+
+Since the project uses **synthetic data** (no real users), a full privacy policy isn't legally required. However, for production readiness, document:
+
+| Data Type | Where Stored | Retention | Access Control |
+|---|---|---|---|
+| Synthetic ticket data | DuckDB (`data/pipeline.db`) | Indefinite | Local file, not exposed via API |
+| Claude API prompts/responses | DuckDB (`prompt_cache` table) | 30-day rolling | Internal only, hashed keys |
+| API usage logs | DuckDB (`claude_logs` table) | 90-day rolling | Admin dashboard only |
+| Model artifacts (.pkl files) | Local `models/` directory | Per training run | Git-ignored, not deployed to frontend |
+
+### ✅ Security Checklist Summary
+
+- [x] `.env` in `.gitignore` — secrets never committed
+- [x] API keys loaded from environment, not hardcoded
+- [x] All SQL queries use parameterized placeholders (`?`)
+- [x] Claude API calls happen server-side only (FastAPI)
+- [x] Frontend (Next.js) never touches API keys
+- [x] API responses strip PII (no customer_id, no raw text)
+- [x] Logging sanitizes sensitive data before writing
+- [x] CORS restricted to dashboard domain only
+- [x] Rate limiting on Claude-calling endpoints (10/min)
+- [x] Daily cost cap prevents runaway API bills
+- [x] Security headers (HSTS, X-Frame-Options, etc.) on all responses
+- [ ] Add `helmet` middleware to Next.js dashboard (when building UI)
+- [ ] Add API key authentication for write endpoints (when building FastAPI)
+
+> [!TIP]
+> **Interview answer:** "I followed OWASP security practices from day one — parameterized queries to prevent SQL injection, server-side API key management, PII-free API responses, rate limiting to prevent abuse, and log sanitization to ensure secrets never leak to monitoring tools like Datadog."

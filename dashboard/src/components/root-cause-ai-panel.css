@@ -1,0 +1,719 @@
+/* Premium Custom Styles for QualityIQ Root Cause AI Panel */
+
+:root {
+    --rcai-bg: #08112B;
+    --rcai-surface: #0B1435;
+    --rcai-border: rgba(255, 255, 255, 0.08);
+    --rcai-accent: #3B82F6;
+    --rcai-hover: #60A5FA;
+    --rcai-primary-text: rgba(255, 255, 255, 0.9);
+    --rcai-secondary-text: rgba(255, 255, 255, 0.5);
+    --rcai-status-green: #01b574;
+}
+
+/* ========================================== */
+/* STATE 1: COLLAPSED LAUNCHER                 */
+/* ========================================== */
+.rcai-collapsed-launcher {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 400px;
+    max-width: calc(100vw - 48px);
+    height: 48px;
+    background: rgba(11, 20, 53, 0.85);
+    border: 1px solid var(--rcai-border);
+    border-radius: 24px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.08);
+    z-index: 1005;
+    display: flex;
+    align-items: center;
+    padding: 0 8px 0 16px;
+    cursor: text;
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.rcai-collapsed-launcher:hover {
+    border-color: rgba(96, 165, 250, 0.25);
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.15);
+}
+
+.rcai-launcher-mode-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    border: none;
+    color: var(--rcai-primary-text);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 150ms ease;
+    outline: none;
+}
+
+.rcai-launcher-mode-btn:hover {
+    background: transparent;
+    color: var(--rcai-hover);
+}
+
+/* Dropup Menu */
+.rcai-launcher-mode-menu {
+    position: absolute;
+    bottom: 60px;
+    left: 16px;
+    background: var(--rcai-surface);
+    border: 1px solid var(--rcai-border);
+    border-radius: 12px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    z-index: 1006;
+}
+
+.rcai-launcher-mode-opt {
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--rcai-secondary-text);
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    background: transparent;
+    border: none;
+    transition: all 120ms ease;
+    width: 140px;
+    outline: none;
+}
+
+.rcai-launcher-mode-opt:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--rcai-primary-text);
+}
+
+.rcai-launcher-mode-opt.active {
+    background: rgba(59, 130, 246, 0.08);
+    color: var(--rcai-accent);
+}
+
+.rcai-launcher-divider {
+    width: 1px;
+    height: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    margin: 0 12px;
+}
+
+.rcai-launcher-input-area {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    font-size: 12.5px;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.rcai-launcher-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--rcai-primary-text);
+    font-size: 12.5px;
+    padding: 0;
+}
+
+.rcai-launcher-input::placeholder {
+    color: var(--rcai-secondary-text);
+    opacity: 0.5;
+}
+
+.rcai-launcher-send {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.7);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    border: none;
+    transition: all 150ms ease;
+    flex-shrink: 0;
+    outline: none;
+}
+
+.rcai-launcher-send:hover {
+    background: rgba(59, 130, 246, 0.15);
+    border-color: rgba(59, 130, 246, 0.3);
+    color: #60A5FA;
+    transform: scale(1.04);
+}
+
+/* ========================================== */
+/* STATE 2: EXPANDED WORKSPACE                 */
+/* ========================================== */
+.rcai-expanded-panel {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 400px;
+    height: 600px;
+    max-height: calc(100vh - 48px);
+    max-width: calc(100vw - 48px);
+    background: var(--rcai-bg);
+    border: 1px solid var(--rcai-border);
+    border-radius: 24px;
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.08), 0 20px 50px rgba(0, 0, 0, 0.4);
+    z-index: 1002;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Header Section */
+.rcai-expanded-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.01);
+}
+
+.rcai-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.rcai-logo {
+    color: var(--rcai-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rcai-header-titles {
+    display: flex;
+    flex-direction: column;
+}
+
+.rcai-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--rcai-primary-text);
+    letter-spacing: -0.01em;
+    margin: 0;
+}
+
+.rcai-subtitle-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.rcai-subtitle {
+    font-size: 11px;
+    color: var(--rcai-secondary-text);
+}
+
+.rcai-live-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--rcai-status-green);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--rcai-status-green);
+}
+
+.rcai-close-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--rcai-secondary-text);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: all 150ms ease;
+    outline: none;
+}
+
+.rcai-close-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--rcai-primary-text);
+}
+
+/* Chat Body */
+.rcai-expanded-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.05) transparent;
+}
+
+.rcai-expanded-body::-webkit-scrollbar {
+    width: 4px;
+}
+
+.rcai-expanded-body::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+}
+
+/* Messages */
+.rcai-msg-wrapper {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 4px;
+}
+
+.rcai-msg-wrapper.user {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.rcai-msg-wrapper.ai {
+    align-self: flex-start;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.rcai-msg-bubble {
+    font-size: 12.5px;
+    line-height: 1.45;
+    padding: 10px 14px;
+}
+
+.rcai-msg-wrapper.user .rcai-msg-bubble {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px 12px 0 12px;
+    color: var(--rcai-primary-text);
+    max-width: 85%;
+}
+
+.rcai-msg-time {
+    font-size: 9px;
+    color: var(--rcai-secondary-text);
+    opacity: 0.5;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+/* Structured AI Response Card */
+.rcai-structured-card {
+    background: var(--rcai-surface);
+    border: 1px solid var(--rcai-border);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    width: 100%;
+}
+
+.rcai-card-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.rcai-card-section-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--rcai-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+}
+
+.rcai-summary-text {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--rcai-primary-text);
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Evidence Grid */
+.rcai-evidence-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.rcai-evidence-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.rcai-evidence-label {
+    font-size: 9.5px;
+    color: var(--rcai-secondary-text);
+}
+
+.rcai-evidence-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--rcai-primary-text);
+}
+
+/* Hypothesis Box */
+.rcai-hypothesis-box {
+    background: rgba(59, 130, 246, 0.02);
+    border: 1px solid rgba(59, 130, 246, 0.08);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--rcai-primary-text);
+}
+
+/* Confidence Gauge */
+.rcai-confidence-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rcai-confidence-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+}
+
+.rcai-confidence-label {
+    color: var(--rcai-secondary-text);
+}
+
+.rcai-confidence-value {
+    color: var(--rcai-accent);
+    font-weight: 700;
+}
+
+.rcai-confidence-track {
+    height: 5px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.rcai-confidence-fill {
+    height: 100%;
+    background: var(--rcai-accent);
+    border-radius: 3px;
+}
+
+/* Checklist */
+.rcai-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rcai-checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+    padding: 3px 0;
+}
+
+.rcai-checkbox {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid var(--rcai-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: all 120ms ease;
+}
+
+.rcai-checkbox.checked {
+    background: var(--rcai-accent);
+    border-color: var(--rcai-accent);
+    color: #08112B;
+}
+
+.rcai-checklist-text {
+    font-size: 12px;
+    color: var(--rcai-primary-text);
+    line-height: 1.4;
+}
+
+/* Footer Section */
+.rcai-expanded-footer {
+    padding: 16px 24px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.01);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Action Chips */
+.rcai-chips-container {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+}
+
+.rcai-chips-container::-webkit-scrollbar {
+    display: none;
+}
+
+.rcai-chip {
+    padding: 6px 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--rcai-secondary-text);
+    font-size: 10.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 150ms ease;
+    white-space: nowrap;
+    outline: none;
+}
+
+.rcai-chip:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--rcai-primary-text);
+}
+
+/* Textarea input area */
+.rcai-textarea-wrapper {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.rcai-textarea {
+    width: 100%;
+    min-height: 64px;
+    max-height: 120px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--rcai-border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    outline: none;
+    color: var(--rcai-primary-text);
+    font-size: 12.5px;
+    line-height: 1.45;
+    resize: none;
+    transition: border-color 150ms ease;
+}
+
+.rcai-textarea:focus {
+    border-color: rgba(96, 165, 250, 0.25);
+}
+
+.rcai-actions-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+}
+
+.rcai-upload-row {
+    display: flex;
+    gap: 4px;
+}
+
+.rcai-upload-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: transparent;
+    border: none;
+    color: var(--rcai-secondary-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 120ms ease;
+    outline: none;
+}
+
+.rcai-upload-btn:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--rcai-accent);
+}
+
+.rcai-send-btn {
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 120ms ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    outline: none;
+}
+
+.rcai-send-btn:hover:not(:disabled) {
+    background: rgba(59, 130, 246, 0.15);
+    border-color: rgba(59, 130, 246, 0.3);
+    color: #60A5FA;
+}
+
+.rcai-send-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.rcai-footer-metadata {
+    font-size: 9px;
+    color: var(--rcai-secondary-text);
+    opacity: 0.5;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 4px;
+}
+
+/* Spinner Keyframe Animation */
+@keyframes rcai-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin {
+    animation: rcai-spin 1s linear infinite;
+}
+
+/* Expanded Panel Mode Selector */
+.rcai-expanded-mode-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--rcai-secondary-text);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 120ms ease;
+    outline: none;
+    height: 100%;
+}
+
+.rcai-expanded-mode-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--rcai-primary-text);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.rcai-expanded-mode-menu {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    right: 0;
+    background: var(--rcai-surface);
+    border: 1px solid var(--rcai-border);
+    border-radius: 10px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    z-index: 1006;
+}
+
+.rcai-expanded-mode-opt {
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: var(--rcai-secondary-text);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    background: transparent;
+    border: none;
+    transition: all 120ms ease;
+    width: 120px;
+    outline: none;
+}
+
+.rcai-expanded-mode-opt:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--rcai-primary-text);
+}
+
+.rcai-expanded-mode-opt.active {
+    background: rgba(59, 130, 246, 0.08);
+    color: var(--rcai-accent);
+}
+
+/* ========================================== */
+/* RESPONSIVE SCALING                         */
+/* ========================================== */
+@media (max-width: 768px) {
+    .rcai-expanded-panel {
+        width: 90%;
+        right: 5%;
+        left: 5%;
+    }
+}
+
+@media (max-width: 480px) {
+    .rcai-collapsed-launcher {
+        bottom: 16px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+        max-width: none;
+    }
+
+    .rcai-expanded-panel {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100vw;
+        height: 80vh;
+        border-radius: 20px 20px 0 0;
+        border-bottom: none;
+        max-width: 100vw;
+    }
+}
