@@ -18,6 +18,16 @@ Before running the website, compile and bundle the React dashboard into the asse
    npm run build-dashboard
    ```
 
+## Auth & onboarding pages
+
+The marketing site includes working onboarding flows:
+
+- `login.html` — sign in and go to the dashboard
+- `signup.html` — create a free account (Start for free)
+- `demo.html` — book a demo request form
+
+From the homepage nav: **Login**, **Book a demo**, and **Start for free** link to these pages. Login and signup redirect to `dashboard/` after submit (demo mode — any valid credentials work).
+
 ## Development and Local Server
 
 To serve the product website locally (which allows the iframe to load the bundled dashboard correctly):

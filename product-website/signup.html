@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Start for free — QualityIQ</title>
+  <meta name="description" content="Create your free QualityIQ workspace and start analyzing quality data in minutes.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+  <div class="auth-page">
+    <div class="auth-page__dots" aria-hidden="true"></div>
+
+    <header class="auth-nav">
+      <div class="auth-nav__inner">
+        <div class="auth-nav__left">
+          <a class="auth-back" href="index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            <span class="auth-back__label">Back</span>
+          </a>
+          <a class="nav-brand" href="index.html">
+            <span class="nav-brand-icon">
+              <img src="assets/qualityiq-mark.svg" width="16" height="16" alt="" aria-hidden="true">
+            </span>
+            <span>QualityIQ</span>
+          </a>
+        </div>
+        <a class="btn btn--text btn--sm" href="login.html">Login</a>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <div class="auth-layout">
+        <aside class="auth-aside">
+          <div>
+            <span class="auth-aside__eyebrow">Start for free</span>
+            <h1>Launch quality intelligence in minutes</h1>
+            <p>Create a free workspace, connect your complaint data, and explore AI root cause analysis with no credit card required.</p>
+            <ul class="auth-aside__list">
+              <li>Free Starter plan — up to 1,000 tickets/month</li>
+              <li>Interactive command center demo included</li>
+              <li>Upgrade anytime as your operations scale</li>
+            </ul>
+          </div>
+        </aside>
+
+        <section class="auth-panel">
+          <div class="auth-panel__header">
+            <h2>Create your account</h2>
+            <p>Free for MSMEs and growing teams — Gmail, Outlook, or company email all work.</p>
+          </div>
+
+          <div id="auth-message" class="auth-message" role="alert"></div>
+
+          <div class="auth-social">
+            <button type="button" class="btn btn--google btn--lg" id="google-auth-btn" data-auth-mode="signup">
+              <img src="assets/logos/google.svg" width="18" height="18" alt="" aria-hidden="true">
+              Sign up with Google
+            </button>
+          </div>
+
+          <div class="auth-divider" aria-hidden="true"><span>or</span></div>
+
+          <form id="signup-form" class="auth-form">
+            <div class="auth-row">
+              <div class="auth-field">
+                <label for="signup-name">Full name</label>
+                <input id="signup-name" name="name" type="text" autocomplete="name" placeholder="Alex Rivera" required>
+              </div>
+              <div class="auth-field">
+                <label for="signup-company">Company / shop name</label>
+                <input id="signup-company" name="company" type="text" autocomplete="organization" placeholder="Acme Manufacturing" required>
+              </div>
+            </div>
+            <div class="auth-field">
+              <label for="signup-email">Email</label>
+              <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@gmail.com or you@company.com" required>
+              <p class="auth-field__hint">Use whichever inbox you prefer — perfect for small teams without IT setup.</p>
+            </div>
+            <div class="auth-field">
+              <label for="signup-password">Password</label>
+              <input id="signup-password" name="password" type="password" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required>
+            </div>
+            <div class="auth-actions">
+              <button class="btn btn--violet btn--lg" type="submit">Start for free</button>
+              <a class="btn btn--ghost btn--lg" href="demo.html">Book a demo instead</a>
+            </div>
+          </form>
+
+          <p class="auth-footnote">
+            Already have an account?
+            <a href="login.html">Login</a>
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+
+</html>

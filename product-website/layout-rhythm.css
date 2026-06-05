@@ -1,0 +1,283 @@
+/* ═══════════════════════════════════════════════════
+   LAYOUT RHYTHM — Lightdash-inspired structure restore
+   Spacing, hierarchy, container discipline only.
+   ═══════════════════════════════════════════════════ */
+
+:root {
+    --layout-section-gap: 96px;
+    --layout-section-gap-compact: 80px;
+    --layout-heading-gap: 40px;
+    --layout-card-padding: 24px;
+    --page-max-width: 1200px;
+}
+
+/* ─── Global container + section scale ─── */
+.container {
+    max-width: var(--page-max-width);
+    padding: 0 40px;
+}
+
+.section-module,
+.section.section-module {
+    padding: var(--layout-section-gap) 0;
+}
+
+.section-header--centered {
+    max-width: 640px;
+    margin: 0 auto var(--layout-heading-gap);
+}
+
+/* ─── Hero — attached dashboard preview ─── */
+.hero {
+    padding: 48px 0 0;
+}
+
+.hero > .container {
+    gap: 24px;
+}
+
+.hero-product {
+    padding-bottom: 32px;
+}
+
+.hero-showcase-stage {
+    padding: 24px 24px 28px;
+}
+
+.hero-headline {
+    margin-bottom: 24px;
+}
+
+/* ─── Big heading → agentic two-column bridge ─── */
+.big-heading-section {
+    padding: 80px 0 32px;
+}
+
+.agentic-section__inner {
+    padding: 0 0 48px;
+}
+
+.agentic-card {
+    align-items: stretch;
+}
+
+.agentic-content,
+.agentic-preview {
+    align-self: stretch;
+}
+
+/* ─── Capabilities — compact 3×2 grid ─── */
+#capabilities.section-module {
+    padding-top: var(--layout-section-gap-compact);
+    padding-bottom: var(--layout-section-gap-compact);
+}
+
+#capabilities .benefits-board {
+    grid-auto-rows: 1fr;
+}
+
+#capabilities .benefit-cell {
+    min-height: 168px;
+}
+
+#capabilities .benefit-cell__icon {
+    align-items: flex-start;
+    padding-top: var(--layout-card-padding);
+}
+
+#capabilities .benefit-cell__icon .capability-icon {
+    min-height: 48px;
+}
+
+/* ─── Command center — heading tied to screenshot ─── */
+#product.section-module {
+    padding-top: var(--layout-section-gap-compact);
+    padding-bottom: var(--layout-section-gap);
+}
+
+#product .section-header--centered {
+    margin-bottom: var(--layout-heading-gap);
+}
+
+#product .module-board {
+    margin-top: 0;
+}
+
+/* ─── AI analyst — same container width ─── */
+.ai-section {
+    padding: var(--layout-section-gap) 0;
+}
+
+.ai-section__content.container {
+    max-width: var(--page-max-width);
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+.ai-section__header {
+    margin-bottom: var(--layout-heading-gap);
+}
+
+/* ─── Impact — balanced 2×2 grid ─── */
+#metrics.section-module {
+    padding-top: var(--layout-section-gap-compact);
+    padding-bottom: var(--layout-section-gap-compact);
+}
+
+#metrics .section-header--centered {
+    margin-bottom: var(--layout-heading-gap);
+}
+
+.impact-board {
+    box-shadow: 0 20px 60px rgba(39, 40, 53, 0.04);
+}
+
+.impact-cell {
+    min-height: 220px;
+}
+
+/* ─── How it works — product-focused density ─── */
+#workflow.section-module {
+    padding-top: var(--layout-section-gap-compact);
+    padding-bottom: var(--layout-section-gap-compact);
+}
+
+#workflow .section-header--centered {
+    margin-bottom: var(--layout-heading-gap);
+}
+
+#workflow .workflow-card {
+    margin-top: 0;
+}
+
+/* ─── Case studies — equal cards ─── */
+#case-studies.section-module {
+    padding-top: var(--layout-section-gap-compact);
+    padding-bottom: var(--layout-section-gap);
+}
+
+#case-studies .section-header--centered {
+    margin-bottom: var(--layout-heading-gap);
+}
+
+.case-board {
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+}
+
+.case-cell {
+    min-height: 100%;
+}
+
+/* ─── Quotes — restored Lightdash card grid rhythm ─── */
+.quotes-section {
+    padding: var(--layout-section-gap) 0 80px;
+}
+
+.quotes-section.section-module {
+    padding-top: var(--layout-section-gap);
+    padding-bottom: 80px;
+}
+
+#benefits.section-module {
+    padding-top: var(--layout-section-gap);
+}
+
+.quotes-section__header {
+    margin-bottom: 48px;
+    padding: 0 40px;
+    max-width: var(--page-max-width);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.quotes-pixel-icon {
+    margin-bottom: 20px;
+}
+
+.quotes-marquee {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    width: 100%;
+    margin-bottom: 16px;
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000 6%,
+        #000 94%,
+        transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000 6%,
+        #000 94%,
+        transparent 100%
+    );
+}
+
+.quotes-marquee:last-child {
+    margin-bottom: 0;
+}
+
+.quotes-marquee__track {
+    gap: 16px;
+    padding: 4px 0;
+}
+
+.quote-card {
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    min-width: min(380px, 85vw);
+    max-width: 420px;
+    border-radius: var(--radius-cards);
+    box-shadow: var(--shadow-subtle-4);
+}
+
+.quote-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+}
+
+.quote-text {
+    white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 32px;
+    }
+
+    .ai-section__content.container {
+        padding-left: 32px;
+        padding-right: 32px;
+    }
+
+    .quotes-section__header {
+        padding: 0 32px;
+    }
+}
+
+@media (max-width: 640px) {
+    :root {
+        --layout-section-gap: 72px;
+        --layout-section-gap-compact: 64px;
+        --layout-heading-gap: 32px;
+    }
+
+    .quotes-section__header {
+        padding: 0 24px;
+        margin-bottom: 40px;
+    }
+
+    .quote-text {
+        white-space: normal;
+    }
+
+    .quote-card {
+        min-width: 280px;
+    }
+}

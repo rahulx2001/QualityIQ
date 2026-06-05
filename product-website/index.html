@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>QualityIQ — AI-Powered Quality Intelligence & Analytics Platform</title>
   <meta name="description"
     content="Monitor production quality, detect anomalies, investigate root causes, and accelerate operational excellence with AI-powered analytics. The command center for quality intelligence.">
@@ -19,6 +19,8 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="layout-rhythm.css">
 </head>
 
 <body>
@@ -26,7 +28,7 @@
   <!-- Announcement Bar -->
   <div class="announcement-bar">
     🚀 AI-powered root cause analysis for manufacturing teams.
-    <a href="#cta">Get started free</a>
+    <a href="signup.html">Get started free</a>
   </div>
 
   <div class="page-shell">
@@ -36,27 +38,28 @@
       <div class="nav-inner">
         <a class="nav-brand" href="#">
           <span class="nav-brand-icon">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true">
-              <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z" fill="currentColor" />
-            </svg>
+            <img src="assets/qualityiq-mark.svg" width="16" height="16" alt="" aria-hidden="true">
           </span>
           <span>QualityIQ</span>
         </a>
 
-        <nav class="nav-links" id="nav-links">
+        <nav class="nav-links" id="nav-links" aria-label="Main navigation">
           <a href="#features">Product</a>
           <a href="#pricing">Pricing</a>
           <a href="#case-studies">Customers</a>
           <a href="#workflow">Resources</a>
+          <div class="nav-drawer-actions">
+            <a class="btn btn--primary btn--sm" href="signup.html">Start for free</a>
+            <a class="btn btn--ghost btn--sm" href="demo.html">Book a demo</a>
+            <a class="btn btn--text btn--sm" href="login.html">Login</a>
+          </div>
         </nav>
 
         <div class="nav-actions">
-          <a class="btn btn--sm" href="#"
-            style="color: var(--color-slate-body); font-weight: 500; background: none; border: none;">Login</a>
-          <a class="btn btn--ghost btn--sm" href="#cta">Book a demo</a>
-          <a class="btn btn--primary btn--sm" href="#cta">Start for free</a>
-          <button class="nav-mobile-toggle" id="nav-toggle" aria-label="Toggle navigation">
+          <a class="btn btn--text btn--sm nav-actions__link" href="login.html">Login</a>
+          <a class="btn btn--ghost btn--sm nav-actions__link" href="demo.html">Book a demo</a>
+          <a class="btn btn--primary btn--sm nav-actions__link" href="signup.html">Start for free</a>
+          <button class="nav-mobile-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
             <span></span><span></span><span></span>
           </button>
         </div>
@@ -72,58 +75,22 @@
           <div class="hero-pixel-mosaic" id="hero-pixel-mosaic" aria-hidden="true"></div>
 
           <div class="hero-content">
-            <div class="hero-badge">
-              <span class="hero-badge-dot"></span>
-              <span>AI-Powered Quality Intelligence</span>
-            </div>
             <h1 class="hero-headline">
-              <span class="hero-headline-line">Find Root Causes.<svg class="pixel-glyph" viewBox="0 0 14 14" fill="none"
-                  aria-hidden="true">
-                  <rect class="pg-b" x="6" y="0" width="2" height="2" />
-                  <rect class="pg-a" x="6" y="3" width="2" height="2" />
-                  <rect class="pg-b" x="0" y="6" width="2" height="2" />
-                  <rect class="pg-a" x="3" y="6" width="2" height="2" />
-                  <rect class="pg-a" x="6" y="6" width="2" height="2" />
-                  <rect class="pg-a" x="9" y="6" width="2" height="2" />
-                  <rect class="pg-b" x="12" y="6" width="2" height="2" />
-                  <rect class="pg-a" x="6" y="9" width="2" height="2" />
-                  <rect class="pg-b" x="6" y="12" width="2" height="2" />
-                </svg></span>
-              <span class="hero-headline-line"><svg class="pixel-glyph" viewBox="0 0 14 14" fill="none"
-                  aria-hidden="true">
-                  <rect class="pg-a" x="6" y="0" width="2" height="2" />
-                  <rect class="pg-a" x="3" y="3" width="2" height="2" />
-                  <rect class="pg-a" x="9" y="3" width="2" height="2" />
-                  <rect class="pg-a" x="0" y="6" width="2" height="2" />
-                  <rect class="pg-c" x="6" y="6" width="2" height="2" />
-                  <rect class="pg-a" x="12" y="6" width="2" height="2" />
-                  <rect class="pg-a" x="3" y="9" width="2" height="2" />
-                  <rect class="pg-a" x="9" y="9" width="2" height="2" />
-                  <rect class="pg-a" x="6" y="12" width="2" height="2" />
-                </svg> Prevent Quality Issues.</span>
-              <span class="hero-headline-line"><span class="marker-underline">In Minutes.</span><svg class="pixel-glyph"
-                  viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <rect class="pg-a" x="3" y="3" width="2" height="2" />
-                  <rect class="pg-a" x="0" y="6" width="2" height="2" />
-                  <rect class="pg-a" x="3" y="9" width="2" height="2" />
-                  <rect class="pg-c" x="6" y="6" width="2" height="2" />
-                  <rect class="pg-a" x="9" y="3" width="2" height="2" />
-                  <rect class="pg-a" x="12" y="6" width="2" height="2" />
-                  <rect class="pg-a" x="9" y="9" width="2" height="2" />
-                </svg></span>
+              <span class="hero-headline-line">Find Root Causes.</span>
+              <span class="hero-headline-line">Prevent Quality Issues.</span>
+              <span class="hero-headline-line hero-headline-line--accent">In Minutes.</span>
             </h1>
 
             <p class="hero-subtitle">The only AI-native quality platform that lets AI cluster, classify, and generate
               root cause reports in minutes. Built for modern manufacturing teams and loved by quality engineers.</p>
 
             <div class="btn-group">
-              <a class="btn btn--violet btn--lg" href="#cta">Start for free</a>
+              <a class="btn btn--violet btn--lg" href="signup.html">Start for free</a>
               <a class="btn btn--ghost btn--lg" href="dashboard/">Try live demo</a>
             </div>
           </div>
 
           <div class="hero-product">
-            <!-- Tab Toggle — Lightdash "For developers / For business users" -->
             <div class="tab-toggle">
               <div class="tab-toggle-container">
                 <button class="tab-toggle-btn active" data-tab="engineers">For quality engineers</button>
@@ -131,7 +98,7 @@
               </div>
             </div>
 
-            <!-- Tab Content: Engineers View -->
+            <div class="hero-showcase-stage">
             <div class="tab-content active" id="tab-engineers">
               <div class="hero-dashboard-card">
                 <div class="hero-dashboard-chrome">
@@ -298,6 +265,7 @@
                 </div>
               </div>
             </div>
+            </div><!-- /.hero-showcase-stage -->
           </div><!-- /.hero-product -->
         </div>
       </section>
@@ -327,10 +295,9 @@
 
       <hr class="section-divider">
 
-
       <!-- Agentic AI -->
       <section class="agentic-section">
-        <div class="container" style="padding-top:40px;padding-bottom:40px;">
+        <div class="container agentic-section__inner">
           <div class="agentic-card">
             <div class="agentic-content">
               <h2 class="stacked-heading" style="font-size:48px;margin-bottom:24px;">
@@ -374,6 +341,7 @@
             </div>
 
             <div class="agentic-preview">
+              <p class="agentic-preview-label"><span class="agentic-preview-label__dot" aria-hidden="true"></span>Live preview — updates when you pick an option above</p>
               <div class="agentic-preview__dots" aria-hidden="true"></div>
               <!-- Pane 1: agents (Use AI to cluster defects) -->
               <div class="agentic-preview-pane active" data-pane="agents">
@@ -634,11 +602,7 @@
         </div>
       </section>
 
-
-      <!-- ═══════════════════════════════════════════════════
-         FEATURES — 2x3 grid of feature cards
-         ═══════════════════════════════════════════════════ -->
-      <section class="section" id="capabilities">
+      <section class="section section-module" id="capabilities">
         <div class="container">
           <div class="section-header--centered">
             <span class="eyebrow">Capabilities</span>
@@ -741,7 +705,7 @@
               </div>
             </div>
 
-          </div>          </div>
+          </div>
         </div>
       </section>
 
@@ -749,7 +713,7 @@
       <!-- ═══════════════════════════════════════════════════
          PRODUCT SHOWCASE — dark dashboard
          ═══════════════════════════════════════════════════ -->
-      <section class="section section--alt" id="product">
+      <section class="section section-module section-module--alt" id="product">
         <div class="container">
           <div class="section-header--centered">
             <span class="eyebrow">Platform</span>
@@ -770,6 +734,7 @@
               dashboard.</p>
           </div>
 
+          <div class="module-board module-board--showcase">
           <div class="showcase-card">
             <div class="showcase-chrome">
               <span class="chrome-dot chrome-dot--red"></span>
@@ -857,10 +822,7 @@
                 <div class="showcase-ai-panel">
                   <div class="ai-panel-header">
                     <div class="ai-panel-icon">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true">
-                        <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z" fill="currentColor" />
-                      </svg>
+                      <img src="assets/qualityiq-mark.svg" width="12" height="12" alt="" aria-hidden="true">
                     </div>
                     <div>
                       <div class="ai-panel-title">Root Cause AI</div>
@@ -883,112 +845,218 @@
                     </button>
                   </div>
                   <div class="ai-panel-foot">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z" />
-                    </svg>
+                    <img src="assets/qualityiq-mark.svg" width="10" height="10" alt="" aria-hidden="true">
                     Powered by Claude 3.5 Sonnet
                   </div>
                 </div>
               </div>
             </div>
           </div>
+          </div>
         </div>
       </section>
 
 
       <!-- ═══════════════════════════════════════════════════
-         AI SECTION (Dark)
+         AI SECTION — interactive analyst board
          ═══════════════════════════════════════════════════ -->
       <section class="ai-section" id="ai">
         <div class="ai-section__bg" aria-hidden="true">
+          <div class="ai-section__dots"></div>
           <div class="ai-section__glow ai-section__glow--center"></div>
           <div class="ai-section__glow ai-section__glow--top-right"></div>
           <div class="ai-section__glow ai-section__glow--bottom-left"></div>
-          <div class="ai-section__grid"></div>
           <div class="ai-section__pixels" id="ai-section-pixels"></div>
         </div>
 
         <div class="container ai-section__content">
-          <div class="section-header--centered">
+          <header class="ai-section__header">
             <span class="eyebrow">AI Intelligence</span>
-            <h2>Meet Your AI Quality Analyst<svg class="pixel-glyph" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <rect class="pg-b" x="6" y="0" width="2" height="2" />
-                <rect class="pg-a" x="6" y="3" width="2" height="2" />
-                <rect class="pg-b" x="0" y="6" width="2" height="2" />
-                <rect class="pg-a" x="3" y="6" width="2" height="2" />
-                <rect class="pg-a" x="6" y="6" width="2" height="2" />
-                <rect class="pg-a" x="9" y="6" width="2" height="2" />
-                <rect class="pg-b" x="12" y="6" width="2" height="2" />
-                <rect class="pg-a" x="6" y="9" width="2" height="2" />
-                <rect class="pg-b" x="6" y="12" width="2" height="2" />
-              </svg></h2>
-            <p>Ask questions in plain English. Get structured, data-backed answers in seconds — powered by Claude 3.5
-              Sonnet.</p>
-          </div>
+            <h2 class="ai-section__heading">
+              <span class="ai-section__heading-line">Meet your</span>
+              <span class="ai-section__heading-line ai-section__heading-line--muted">AI Quality Analyst</span>
+            </h2>
+            <p class="ai-section__lede">Ask questions in plain English. Get structured, data-backed answers in seconds —
+              powered by Claude 3.5 Sonnet.</p>
+          </header>
 
-          <div class="ai-terminal">
-            <div class="ai-terminal-chrome">
-              <span class="chrome-dot chrome-dot--red"></span>
-              <span class="chrome-dot chrome-dot--yellow"></span>
-              <span class="chrome-dot chrome-dot--green"></span>
-              <span class="ai-terminal-title">qualityiq — root-cause-ai</span>
+          <div class="ai-board">
+            <div class="ai-board__main">
+              <aside class="ai-prompts" aria-label="Example analyst prompts">
+                <button type="button" class="ai-prompt active" data-ai-prompt="defects">
+                  <div class="ai-prompt__icon" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                      <rect x="6" y="6" width="6" height="6" fill="#5E4CFF"/>
+                      <rect x="14" y="6" width="6" height="6" fill="#C8CCF3"/>
+                      <rect x="22" y="6" width="4" height="4" fill="#DFDBFF"/>
+                      <rect x="6" y="14" width="4" height="4" fill="#DFDBFF"/>
+                      <rect x="12" y="14" width="8" height="8" fill="#5E4CFF"/>
+                      <rect x="22" y="14" width="4" height="6" fill="#C8CCF3"/>
+                      <rect x="6" y="22" width="6" height="4" fill="#C8CCF3"/>
+                      <rect x="22" y="22" width="4" height="4" fill="#5E4CFF"/>
+                    </svg>
+                  </div>
+                  <div class="ai-prompt__title">
+                    <h3>Investigate defect spikes</h3>
+                  </div>
+                  <div class="ai-prompt__desc">
+                    <p>Cluster complaints semantically and trace issues back to production batches.</p>
+                  </div>
+                </button>
+
+                <button type="button" class="ai-prompt" data-ai-prompt="rootcause">
+                  <div class="ai-prompt__icon" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                      <rect x="8" y="4" width="6" height="6" fill="#5E4CFF"/>
+                      <rect x="18" y="4" width="6" height="6" fill="#C8CCF3"/>
+                      <rect x="4" y="14" width="6" height="6" fill="#DFDBFF"/>
+                      <rect x="13" y="13" width="6" height="6" fill="#5E4CFF"/>
+                      <rect x="22" y="14" width="6" height="6" fill="#C8CCF3"/>
+                      <rect x="8" y="22" width="6" height="6" fill="#C8CCF3"/>
+                      <rect x="18" y="22" width="6" height="6" fill="#5E4CFF"/>
+                    </svg>
+                  </div>
+                  <div class="ai-prompt__title">
+                    <h3>Find root causes fast</h3>
+                  </div>
+                  <div class="ai-prompt__desc">
+                    <p>Correlate anomalies, triage severity, and surface evidence-backed hypotheses.</p>
+                  </div>
+                </button>
+
+                <button type="button" class="ai-prompt" data-ai-prompt="plants">
+                  <div class="ai-prompt__icon" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                      <rect x="5" y="8" width="5" height="16" fill="#C8CCF3"/>
+                      <rect x="13" y="4" width="5" height="20" fill="#5E4CFF"/>
+                      <rect x="21" y="12" width="5" height="12" fill="#DFDBFF"/>
+                      <rect x="7" y="26" width="20" height="2" fill="#5E4CFF"/>
+                    </svg>
+                  </div>
+                  <div class="ai-prompt__title">
+                    <h3>Compare plant performance</h3>
+                  </div>
+                  <div class="ai-prompt__desc">
+                    <p>Rank underperforming sites and recommend targeted corrective actions.</p>
+                  </div>
+                </button>
+              </aside>
+
+              <div class="ai-terminal-wrap">
+                <div class="ai-terminal">
+                  <div class="ai-terminal-chrome">
+                    <span class="chrome-dot chrome-dot--red"></span>
+                    <span class="chrome-dot chrome-dot--yellow"></span>
+                    <span class="chrome-dot chrome-dot--green"></span>
+                    <span class="ai-terminal-title">qualityiq — root-cause-ai</span>
+                    <span class="ai-terminal-model">
+                      <span class="ai-terminal-model__dot"></span>
+                      Claude 3.5 Sonnet
+                    </span>
+                  </div>
+
+                  <div class="ai-terminal-body">
+                    <div class="ai-terminal-pane active" data-ai-pane="defects">
+                      <div class="ai-conversation">
+                        <div class="ai-msg ai-msg--step">
+                          <div class="ai-msg-icon ai-msg-icon--user">U</div>
+                          <div class="ai-msg-content">
+                            <div class="ai-msg-label ai-msg-label--user">You</div>
+                            <div class="ai-msg-text">Why did defect rates increase last week?</div>
+                          </div>
+                        </div>
+                        <div class="ai-msg ai-msg--step">
+                          <div class="ai-msg-icon ai-msg-icon--ai">Q</div>
+                          <div class="ai-msg-content">
+                            <div class="ai-msg-label ai-msg-label--ai">QualityIQ</div>
+                            <div class="ai-msg-text">Defect rates increased <strong>23%</strong> week-over-week, driven by a
+                              <code>compressor noise</code> cluster in the South region. 247 tickets were semantically grouped
+                              to manufacturing <strong>Batch B-204</strong>, suggesting a copper coil thickness variance
+                              introduced during the May 12 production run.</div>
+                            <div class="ai-msg-actions">
+                              <span class="ai-msg-chip">View cluster ↗</span>
+                              <span class="ai-msg-chip">Open batch trace ↗</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ai-terminal-pane" data-ai-pane="rootcause">
+                      <div class="ai-conversation">
+                        <div class="ai-msg ai-msg--step">
+                          <div class="ai-msg-icon ai-msg-icon--user">U</div>
+                          <div class="ai-msg-content">
+                            <div class="ai-msg-label ai-msg-label--user">You</div>
+                            <div class="ai-msg-text">Find the root cause of production delays in Plant 3.</div>
+                          </div>
+                        </div>
+                        <div class="ai-msg ai-msg--step">
+                          <div class="ai-msg-icon ai-msg-icon--ai">Q</div>
+                          <div class="ai-msg-content">
+                            <div class="ai-msg-label ai-msg-label--ai">QualityIQ</div>
+                            <div class="ai-msg-text">Plant 3 delays correlate with <code>bearing fatigue</code> in the drum
+                              assembly line. Isolation Forest flagged a <strong>3.2σ volume spike</strong> on April 22. XGBoost
+                              triage classified 68% of related tickets as critical severity, up from a 12% baseline.</div>
+                            <div class="ai-msg-actions">
+                              <span class="ai-msg-chip">View anomaly ↗</span>
+                              <span class="ai-msg-chip">Generate RCA ↗</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ai-terminal-pane" data-ai-pane="plants">
+                      <div class="ai-conversation">
+                        <div class="ai-msg ai-msg--step">
+                          <div class="ai-msg-icon ai-msg-icon--user">U</div>
+                          <div class="ai-msg-content">
+                            <div class="ai-msg-label ai-msg-label--user">You</div>
+                            <div class="ai-msg-text">Which plant is underperforming this quarter?</div>
+                          </div>
+                        </div>
+                        <div class="ai-msg ai-msg--step">
+                          <div class="ai-msg-icon ai-msg-icon--ai">Q</div>
+                          <div class="ai-msg-content">
+                            <div class="ai-msg-label ai-msg-label--ai">QualityIQ</div>
+                            <div class="ai-msg-text"><strong>Plant 7 (West Region)</strong> is underperforming with a quality
+                              score of <strong>81.3%</strong> vs. the fleet average of 94.2%. 612 tickets trace to
+                              <code>firmware v2.1.4</code> WiFi disconnections deployed on June 1. Recommend immediate rollback
+                              to v2.1.3.</div>
+                            <div class="ai-msg-actions">
+                              <span class="ai-msg-chip">Plant dashboard ↗</span>
+                              <span class="ai-msg-chip">Share report ↗</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ai-terminal-footer">
+                    <span class="ai-terminal-status">
+                      <span class="ai-terminal-status__dot"></span>
+                      Grounded in your pipeline data
+                    </span>
+                    <span class="ai-terminal-meta">Avg. response &lt; 30s</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="ai-terminal-body">
-              <div class="ai-conversation">
-                <div class="ai-msg">
-                  <div class="ai-msg-icon ai-msg-icon--user">U</div>
-                  <div class="ai-msg-content">
-                    <div class="ai-msg-label ai-msg-label--user">You</div>
-                    <div class="ai-msg-text">Why did defect rates increase last week?</div>
-                  </div>
-                </div>
-                <div class="ai-msg">
-                  <div class="ai-msg-icon ai-msg-icon--ai">Q</div>
-                  <div class="ai-msg-content">
-                    <div class="ai-msg-label ai-msg-label--ai">QualityIQ</div>
-                    <div class="ai-msg-text">Defect rates increased <strong>23%</strong> week-over-week, driven by a
-                      <code>compressor noise</code> cluster in the South region. 247 tickets were semantically grouped
-                      to
-                      manufacturing <strong>Batch B-204</strong>, suggesting a copper coil thickness variance introduced
-                      during the May 12 production run.
-                    </div>
-                  </div>
-                </div>
-                <div class="ai-msg">
-                  <div class="ai-msg-icon ai-msg-icon--user">U</div>
-                  <div class="ai-msg-content">
-                    <div class="ai-msg-label ai-msg-label--user">You</div>
-                    <div class="ai-msg-text">Find the root cause of production delays in Plant 3.</div>
-                  </div>
-                </div>
-                <div class="ai-msg">
-                  <div class="ai-msg-icon ai-msg-icon--ai">Q</div>
-                  <div class="ai-msg-content">
-                    <div class="ai-msg-label ai-msg-label--ai">QualityIQ</div>
-                    <div class="ai-msg-text">Plant 3 delays correlate with <code>bearing fatigue</code> in the drum
-                      assembly line. Isolation Forest flagged a <strong>3.2σ volume spike</strong> on April 22. XGBoost
-                      triage classified 68% of related tickets as critical severity, up from a 12% baseline.</div>
-                  </div>
-                </div>
-                <div class="ai-msg">
-                  <div class="ai-msg-icon ai-msg-icon--user">U</div>
-                  <div class="ai-msg-content">
-                    <div class="ai-msg-label ai-msg-label--user">You</div>
-                    <div class="ai-msg-text">Which plant is underperforming this quarter?</div>
-                  </div>
-                </div>
-                <div class="ai-msg">
-                  <div class="ai-msg-icon ai-msg-icon--ai">Q</div>
-                  <div class="ai-msg-content">
-                    <div class="ai-msg-label ai-msg-label--ai">QualityIQ</div>
-                    <div class="ai-msg-text"><strong>Plant 7 (West Region)</strong> is underperforming with a quality
-                      score of <strong>81.3%</strong> vs. the fleet average of 94.2%. 612 tickets trace to
-                      <code>firmware v2.1.4</code> WiFi disconnections deployed on June 1. Recommend immediate rollback
-                      to
-                      v2.1.3.
-                    </div>
-                  </div>
-                </div>
+
+            <div class="ai-board__stats" aria-label="Analyst capabilities">
+              <div class="ai-stat">
+                <span class="ai-stat__value">247</span>
+                <span class="ai-stat__label">Tickets clustered per query</span>
+              </div>
+              <div class="ai-stat">
+                <span class="ai-stat__value">3.2σ</span>
+                <span class="ai-stat__label">Anomaly detection threshold</span>
+              </div>
+              <div class="ai-stat">
+                <span class="ai-stat__value">&lt;30s</span>
+                <span class="ai-stat__label">Structured answer latency</span>
               </div>
             </div>
           </div>
@@ -999,11 +1067,15 @@
       <!-- ═══════════════════════════════════════════════════
          METRICS
          ═══════════════════════════════════════════════════ -->
-      <section class="metrics-section" id="metrics">
+      <section class="section section-module" id="metrics">
         <div class="container">
-          <div class="metrics-heading">
-            <span class="metrics-heading__line">What you can expect</span>
-            <span class="metrics-heading__line metrics-heading__line--muted">from QualityIQ</span>
+          <div class="section-header--centered section-header--split">
+            <span class="eyebrow">Impact</span>
+            <h2>
+              <span class="section-header--split-line">Impact you can</span>
+              <span class="section-header--split-line section-header--split-line--muted">measure with QualityIQ</span>
+            </h2>
+            <p>Quantifiable improvements teams see after deploying the quality intelligence pipeline.</p>
           </div>
 
           <div class="impact-board" aria-label="QualityIQ impact metrics">
@@ -1092,7 +1164,7 @@
       <!-- ═══════════════════════════════════════════════════
          PIPELINE WORKFLOW
          ═══════════════════════════════════════════════════ -->
-      <section class="section section--alt" id="workflow">
+      <section class="section section-module section-module--alt" id="workflow">
         <div class="container">
           <div class="section-header--centered">
             <span class="eyebrow">How It Works</span>
@@ -1108,6 +1180,7 @@
               </svg></h2>
             <p>Click through the pipeline stages to see how QualityIQ transforms unstructured support tickets into
               actionable intelligence.</p>
+            <p class="workflow-mobile-intro">Walk through each stage with the arrows — summary first, then the code that runs.</p>
           </div>
 
           <div class="workflow-card">
@@ -1176,12 +1249,28 @@
               </div>
             </div>
 
+            <div class="workflow-mobile-controls" aria-label="Pipeline step navigation">
+              <div class="workflow-mobile-stepper">
+                <button type="button" class="workflow-mobile-btn workflow-mobile-prev" aria-label="Previous pipeline step">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <div class="workflow-mobile-current">
+                  <span class="workflow-mobile-counter">Step <span id="wf-mobile-num">01</span> of 08</span>
+                  <strong id="wf-mobile-name">Ingest</strong>
+                </div>
+                <button type="button" class="workflow-mobile-btn workflow-mobile-next" aria-label="Next pipeline step">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+            </div>
+
             <div class="workflow-progress" aria-hidden="true">
               <div class="workflow-progress__fill" id="wf-progress"></div>
             </div>
 
             <div class="workflow-display" id="workflow-display">
               <div class="workflow-terminal">
+                <p class="workflow-terminal-label">Pipeline code running</p>
                 <div class="workflow-terminal-bar">
                   <span class="chrome-dot chrome-dot--red"></span>
                   <span class="chrome-dot chrome-dot--yellow"></span>
@@ -1222,7 +1311,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
       <!-- ═══════════════════════════════════════════════════
          CASE STUDIES
          ═══════════════════════════════════════════════════ -->
-      <section class="section" id="case-studies">
+      <section class="section section-module" id="case-studies">
         <div class="container">
           <div class="section-header--centered">
             <span class="eyebrow">Case Studies</span>
@@ -1299,15 +1388,12 @@ print(f"Loaded {len(df)} records from DuckDB.")
       </section>
 
 
-      </section>
-
-
       <!-- Things you won't hear anymore -->
-      <section class="quotes-section">
+      <section class="quotes-section section-module section-module--alt">
         <div class="quotes-section__dots" aria-hidden="true"></div>
 
         <div class="quotes-section__header">
-          <div class="quotes-pixel-icon" aria-hidden="true">
+            <div class="quotes-pixel-icon" aria-hidden="true">
             <svg width="48" height="48" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect x="4" y="2" width="2" height="2" fill="#8B6914" />
               <rect x="6" y="2" width="2" height="2" fill="#8B6914" />
@@ -1341,14 +1427,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
           <div class="quotes-marquee__track">
             <div class="quote-card">
               <div class="quote-avatar quote-avatar--logo">
-                <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"
-                  style="display: block;">
-                  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-                    <path stroke="#EB7C37" d="M12 7.5v9M7.5 12h9" stroke-width="2.5" />
-                    <path stroke="#1B5987" d="M12 3v2M12 19v2M3 12h2M19 12h2" />
-                    <path stroke="#6AA1C8" d="M8.5 8.5v0M15.5 8.5v0M8.5 15.5v0M15.5 15.5v0" stroke-width="2.5" />
-                  </g>
-                </svg>
+                <img src="assets/logos/looker.svg" width="28" height="28" alt="" aria-hidden="true">
               </div>
               <div class="quote-card-body">
                 <span class="quote-name">Jose Rego</span>
@@ -1357,13 +1436,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
             </div>
             <div class="quote-card">
               <div class="quote-avatar quote-avatar--logo">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"
-                  style="display: block;">
-                  <path fill="#4285F4" d="M20 18h2V8l-3.5-3h-3.5v5.5l5 4.5z" />
-                  <path fill="#34A853" d="M4 18h2V8l3.5-3h3.5v5.5l-5 4.5z" />
-                  <path fill="#EA4335" d="M20 5v3l-8 6.5L4 8V5c0-1.1.9-2 2-2h12c1.1 0 2 .9 2 2z" />
-                  <path fill="#FBBC05" d="M12 14.5L20 8v3l-8 6.5L4 11V8z" />
-                </svg>
+                <img src="assets/logos/gmail.svg" width="28" height="28" alt="" aria-hidden="true">
               </div>
               <div class="quote-card-body">
                 <span class="quote-name">Jake Peterson</span>
@@ -1372,21 +1445,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
             </div>
             <div class="quote-card">
               <div class="quote-avatar quote-avatar--logo">
-                <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"
-                  style="display: block;">
-                  <path
-                    d="M5.04 15.17a2.52 2.52 0 1 1-2.52 2.52h2.52v-2.52zM6.3 15.17a2.52 2.52 0 0 1 2.52-2.52h5.04a2.52 2.52 0 0 1 2.52 2.52v5.04a2.52 2.52 0 0 1-2.52 2.52H8.82a2.52 2.52 0 0 1-2.52-2.52v-5.04z"
-                    fill="#36C5F0" />
-                  <path
-                    d="M8.82 5.04a2.52 2.52 0 1 1-2.52-2.52v2.52h2.52zM8.82 6.3a2.52 2.52 0 0 1 2.52 2.52v5.04a2.52 2.52 0 0 1-2.52 2.52H3.78a2.52 2.52 0 0 1-2.52-2.52V8.82a2.52 2.52 0 0 1 2.52-2.52h5.04z"
-                    fill="#2EB67D" />
-                  <path
-                    d="M18.96 8.82a2.52 2.52 0 1 1 2.52-2.52h-2.52v2.52zM17.7 8.82a2.52 2.52 0 0 1-2.52 2.52h-5.04a2.52 2.52 0 0 1-2.52-2.52V3.78a2.52 2.52 0 0 1 2.52-2.52h5.04a2.52 2.52 0 0 1 2.52 2.52v5.04z"
-                    fill="#ECB22E" />
-                  <path
-                    d="M15.17 18.96a2.52 2.52 0 1 1 2.52 2.52h-2.52v-2.52zM15.17 17.7a2.52 2.52 0 0 1-2.52-2.52v-5.04a2.52 2.52 0 0 1 2.52-2.52h5.04a2.52 2.52 0 0 1 2.52 2.52v5.04a2.52 2.52 0 0 1-2.52 2.52h-5.04z"
-                    fill="#E01E5A" />
-                </svg>
+                <img src="assets/logos/slack.svg" width="28" height="28" alt="" aria-hidden="true">
               </div>
               <div class="quote-card-body">
                 <span class="quote-name">Marshall Agnew</span>
@@ -1395,21 +1454,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
             </div>
             <div class="quote-card">
               <div class="quote-avatar quote-avatar--logo">
-                <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"
-                  style="display: block;">
-                  <path
-                    d="M5.04 15.17a2.52 2.52 0 1 1-2.52 2.52h2.52v-2.52zM6.3 15.17a2.52 2.52 0 0 1 2.52-2.52h5.04a2.52 2.52 0 0 1 2.52 2.52v5.04a2.52 2.52 0 0 1-2.52 2.52H8.82a2.52 2.52 0 0 1-2.52-2.52v-5.04z"
-                    fill="#36C5F0" />
-                  <path
-                    d="M8.82 5.04a2.52 2.52 0 1 1-2.52-2.52v2.52h2.52zM8.82 6.3a2.52 2.52 0 0 1 2.52 2.52v5.04a2.52 2.52 0 0 1-2.52 2.52H3.78a2.52 2.52 0 0 1-2.52-2.52V8.82a2.52 2.52 0 0 1 2.52-2.52h5.04z"
-                    fill="#2EB67D" />
-                  <path
-                    d="M18.96 8.82a2.52 2.52 0 1 1 2.52-2.52h-2.52v-2.52zM17.7 8.82a2.52 2.52 0 0 1-2.52 2.52h-5.04a2.52 2.52 0 0 1-2.52-2.52V3.78a2.52 2.52 0 0 1 2.52-2.52h5.04a2.52 2.52 0 0 1 2.52 2.52v5.04z"
-                    fill="#ECB22E" />
-                  <path
-                    d="M15.17 18.96a2.52 2.52 0 1 1 2.52 2.52h-2.52v-2.52zM15.17 17.7a2.52 2.52 0 0 1-2.52-2.52v-5.04a2.52 2.52 0 0 1 2.52 2.52v5.04a2.52 2.52 0 0 1-2.52 2.52h-5.04z"
-                    fill="#E01E5A" />
-                </svg>
+                <img src="assets/logos/slack.svg" width="28" height="28" alt="" aria-hidden="true">
               </div>
               <div class="quote-card-body">
                 <span class="quote-name">Ian Ahuja</span>
@@ -1419,14 +1464,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
             <!-- duplicate for seamless loop -->
             <div class="quote-card" aria-hidden="true">
               <div class="quote-avatar quote-avatar--logo">
-                <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"
-                  style="display: block;">
-                  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-                    <path stroke="#EB7C37" d="M12 7.5v9M7.5 12h9" stroke-width="2.5" />
-                    <path stroke="#1B5987" d="M12 3v2M12 19v2M3 12h2M19 12h2" />
-                    <path stroke="#6AA1C8" d="M8.5 8.5v0M15.5 8.5v0M8.5 15.5v0M15.5 15.5v0" stroke-width="2.5" />
-                  </g>
-                </svg>
+                <img src="assets/logos/looker.svg" width="28" height="28" alt="" aria-hidden="true">
               </div>
               <div class="quote-card-body">
                 <span class="quote-name">Jose Rego</span>
@@ -1435,13 +1473,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
             </div>
             <div class="quote-card" aria-hidden="true">
               <div class="quote-avatar quote-avatar--logo">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"
-                  style="display: block;">
-                  <path fill="#4285F4" d="M20 18h2V8l-3.5-3h-3.5v5.5l5 4.5z" />
-                  <path fill="#34A853" d="M4 18h2V8l3.5-3h3.5v5.5l-5 4.5z" />
-                  <path fill="#EA4335" d="M20 5v3l-8 6.5L4 8V5c0-1.1.9-2 2-2h12c1.1 0 2 .9 2 2z" />
-                  <path fill="#FBBC05" d="M12 14.5L20 8v3l-8 6.5L4 11V8z" />
-                </svg>
+                <img src="assets/logos/gmail.svg" width="28" height="28" alt="" aria-hidden="true">
               </div>
               <div class="quote-card-body">
                 <span class="quote-name">Jake Peterson</span>
@@ -1450,21 +1482,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
             </div>
             <div class="quote-card" aria-hidden="true">
               <div class="quote-avatar quote-avatar--logo">
-                <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"
-                  style="display: block;">
-                  <path
-                    d="M5.04 15.17a2.52 2.52 0 1 1-2.52 2.52h2.52v-2.52zM6.3 15.17a2.52 2.52 0 0 1 2.52-2.52h5.04a2.52 2.52 0 0 1 2.52 2.52v5.04a2.52 2.52 0 0 1-2.52 2.52H8.82a2.52 2.52 0 0 1-2.52-2.52v-5.04z"
-                    fill="#36C5F0" />
-                  <path
-                    d="M8.82 5.04a2.52 2.52 0 1 1-2.52-2.52v2.52h2.52zM8.82 6.3a2.52 2.52 0 0 1 2.52 2.52v5.04a2.52 2.52 0 0 1-2.52 2.52H3.78a2.52 2.52 0 0 1-2.52-2.52V8.82a2.52 2.52 0 0 1 2.52-2.52h5.04z"
-                    fill="#2EB67D" />
-                  <path
-                    d="M18.96 8.82a2.52 2.52 0 1 1 2.52-2.52h-2.52v2.52zM17.7 8.82a2.52 2.52 0 0 1-2.52 2.52h-5.04a2.52 2.52 0 0 1-2.52-2.52V3.78a2.52 2.52 0 0 1 2.52-2.52h5.04a2.52 2.52 0 0 1 2.52 2.52v5.04z"
-                    fill="#ECB22E" />
-                  <path
-                    d="M15.17 18.96a2.52 2.52 0 1 1 2.52 2.52h-2.52v-2.52zM15.17 17.7a2.52 2.52 0 0 1-2.52-2.52v-5.04a2.52 2.52 0 0 1 2.52-2.52h5.04a2.52 2.52 0 0 1 2.52 2.52v5.04a2.52 2.52 0 0 1-2.52 2.52h-5.04z"
-                    fill="#E01E5A" />
-                </svg>
+                <img src="assets/logos/slack.svg" width="28" height="28" alt="" aria-hidden="true">
               </div>
               <div class="quote-card-body">
                 <span class="quote-name">Marshall Agnew</span>
@@ -1473,21 +1491,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
             </div>
             <div class="quote-card" aria-hidden="true">
               <div class="quote-avatar quote-avatar--logo">
-                <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"
-                  style="display: block;">
-                  <path
-                    d="M5.04 15.17a2.52 2.52 0 1 1-2.52 2.52h2.52v-2.52zM6.3 15.17a2.52 2.52 0 0 1 2.52-2.52h5.04a2.52 2.52 0 0 1 2.52 2.52v5.04a2.52 2.52 0 0 1-2.52 2.52H8.82a2.52 2.52 0 0 1-2.52-2.52v-5.04z"
-                    fill="#36C5F0" />
-                  <path
-                    d="M8.82 5.04a2.52 2.52 0 1 1-2.52-2.52v2.52h2.52zM8.82 6.3a2.52 2.52 0 0 1 2.52 2.52v5.04a2.52 2.52 0 0 1-2.52 2.52H3.78a2.52 2.52 0 0 1-2.52-2.52V8.82a2.52 2.52 0 0 1 2.52-2.52h5.04z"
-                    fill="#2EB67D" />
-                  <path
-                    d="M18.96 8.82a2.52 2.52 0 1 1 2.52-2.52h-2.52v-2.52zM17.7 8.82a2.52 2.52 0 0 1-2.52 2.52h-5.04a2.52 2.52 0 0 1-2.52-2.52V3.78a2.52 2.52 0 0 1 2.52-2.52h5.04a2.52 2.52 0 0 1 2.52 2.52v5.04z"
-                    fill="#ECB22E" />
-                  <path
-                    d="M15.17 18.96a2.52 2.52 0 1 1 2.52 2.52h-2.52v-2.52zM15.17 17.7a2.52 2.52 0 0 1-2.52-2.52v-5.04a2.52 2.52 0 0 1 2.52-2.52h5.04a2.52 2.52 0 0 1 2.52 2.52v5.04a2.52 2.52 0 0 1-2.52 2.52h-5.04z"
-                    fill="#E01E5A" />
-                </svg>
+                <img src="assets/logos/slack.svg" width="28" height="28" alt="" aria-hidden="true">
               </div>
               <div class="quote-card-body">
                 <span class="quote-name">Ian Ahuja</span>
@@ -1502,13 +1506,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
           <div class="quotes-marquee__track">
             <div class="quote-card">
               <div class="quote-avatar quote-avatar--logo">
-                <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"
-                  style="display: block;">
-                  <path fill="#F4B400"
-                    d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" />
-                  <rect x="6" y="6" width="12" height="8" rx="1" fill="#FFF" />
-                  <path fill="#F4B400" d="M8 8h8v2H8zm0 3h5v1H8z" />
-                </svg>
+                <img src="assets/logos/pixel-smiley.png" width="28" height="28" alt="" aria-hidden="true" class="quote-logo--pixel">
               </div>
               <div class="quote-card-body">
                 <span class="quote-name">João Viana</span>
@@ -1517,13 +1515,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
             </div>
             <div class="quote-card">
               <div class="quote-avatar quote-avatar--logo">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"
-                  style="display: block;">
-                  <path fill="#4285F4" d="M20 18h2V8l-3.5-3h-3.5v5.5l5 4.5z" />
-                  <path fill="#34A853" d="M4 18h2V8l3.5-3h3.5v5.5l-5 4.5z" />
-                  <path fill="#EA4335" d="M20 5v3l-8 6.5L4 8V5c0-1.1.9-2 2-2h12c1.1 0 2 .9 2 2z" />
-                  <path fill="#FBBC05" d="M12 14.5L20 8v3l-8 6.5L4 11V8z" />
-                </svg>
+                <img src="assets/logos/gmail.svg" width="28" height="28" alt="" aria-hidden="true">
               </div>
               <div class="quote-card-body">
                 <span class="quote-name">Hamzah Chaudhary</span>
@@ -1532,14 +1524,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
             </div>
             <div class="quote-card">
               <div class="quote-avatar quote-avatar--logo">
-                <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"
-                  style="display: block;">
-                  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-                    <path stroke="#EB7C37" d="M12 7.5v9M7.5 12h9" stroke-width="2.5" />
-                    <path stroke="#1B5987" d="M12 3v2M12 19v2M3 12h2M19 12h2" />
-                    <path stroke="#6AA1C8" d="M8.5 8.5v0M15.5 8.5v0M8.5 15.5v0M15.5 15.5v0" stroke-width="2.5" />
-                  </g>
-                </svg>
+                <img src="assets/logos/slack.svg" width="28" height="28" alt="" aria-hidden="true">
               </div>
               <div class="quote-card-body">
                 <span class="quote-name">Jess Hitchcock</span>
@@ -1548,12 +1533,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
             </div>
             <div class="quote-card">
               <div class="quote-avatar quote-avatar--logo">
-                <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"
-                  style="display: block;">
-                  <rect x="2" y="4" width="20" height="16" rx="2" fill="#107C41" />
-                  <path d="M7.5 7.5l3.2 4.5-3.2 4.5h2.2l2.1-3.2 2.1 3.2h2.2l-3.2-4.5 3.2-4.5h-2.2l-2.1 3.2-2.1-3.2H7.5z"
-                    fill="#FFFFFF" />
-                </svg>
+                <img src="assets/logos/excel.svg" width="28" height="28" alt="" aria-hidden="true">
               </div>
               <div class="quote-card-body">
                 <span class="quote-name">Oliver Laslett</span>
@@ -1563,13 +1543,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
             <!-- duplicate for seamless loop -->
             <div class="quote-card" aria-hidden="true">
               <div class="quote-avatar quote-avatar--logo">
-                <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"
-                  style="display: block;">
-                  <path fill="#F4B400"
-                    d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" />
-                  <rect x="6" y="6" width="12" height="8" rx="1" fill="#FFF" />
-                  <path fill="#F4B400" d="M8 8h8v2H8zm0 3h5v1H8z" />
-                </svg>
+                <img src="assets/logos/pixel-smiley.png" width="28" height="28" alt="" aria-hidden="true" class="quote-logo--pixel">
               </div>
               <div class="quote-card-body">
                 <span class="quote-name">João Viana</span>
@@ -1578,13 +1552,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
             </div>
             <div class="quote-card" aria-hidden="true">
               <div class="quote-avatar quote-avatar--logo">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"
-                  style="display: block;">
-                  <path fill="#4285F4" d="M20 18h2V8l-3.5-3h-3.5v5.5l5 4.5z" />
-                  <path fill="#34A853" d="M4 18h2V8l3.5-3h3.5v5.5l-5 4.5z" />
-                  <path fill="#EA4335" d="M20 5v3l-8 6.5L4 8V5c0-1.1.9-2 2-2h12c1.1 0 2 .9 2 2z" />
-                  <path fill="#FBBC05" d="M12 14.5L20 8v3l-8 6.5L4 11V8z" />
-                </svg>
+                <img src="assets/logos/gmail.svg" width="28" height="28" alt="" aria-hidden="true">
               </div>
               <div class="quote-card-body">
                 <span class="quote-name">Hamzah Chaudhary</span>
@@ -1593,14 +1561,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
             </div>
             <div class="quote-card" aria-hidden="true">
               <div class="quote-avatar quote-avatar--logo">
-                <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"
-                  style="display: block;">
-                  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-                    <path stroke="#EB7C37" d="M12 7.5v9M7.5 12h9" stroke-width="2.5" />
-                    <path stroke="#1B5987" d="M12 3v2M12 19v2M3 12h2M19 12h2" />
-                    <path stroke="#6AA1C8" d="M8.5 8.5v0M15.5 8.5v0M8.5 15.5v0M15.5 15.5v0" stroke-width="2.5" />
-                  </g>
-                </svg>
+                <img src="assets/logos/slack.svg" width="28" height="28" alt="" aria-hidden="true">
               </div>
               <div class="quote-card-body">
                 <span class="quote-name">Jess Hitchcock</span>
@@ -1609,12 +1570,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
             </div>
             <div class="quote-card" aria-hidden="true">
               <div class="quote-avatar quote-avatar--logo">
-                <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"
-                  style="display: block;">
-                  <rect x="2" y="4" width="20" height="16" rx="2" fill="#107C41" />
-                  <path d="M7.5 7.5l3.2 4.5-3.2 4.5h2.2l2.1-3.2 2.1 3.2h2.2l-3.2-4.5 3.2-4.5h-2.2l-2.1 3.2-2.1-3.2H7.5z"
-                    fill="#FFFFFF" />
-                </svg>
+                <img src="assets/logos/excel.svg" width="28" height="28" alt="" aria-hidden="true">
               </div>
               <div class="quote-card-body">
                 <span class="quote-name">Oliver Laslett</span>
@@ -1627,12 +1583,16 @@ print(f"Loaded {len(df)} records from DuckDB.")
 
 
       <!-- What you can expect -->
-      <section class="benefits-section">
+      <section class="section section-module" id="benefits">
         <div class="container">
-          <h2 class="benefits-heading">
-            <span class="benefits-heading__line">What you can expect</span>
-            <span class="benefits-heading__line benefits-heading__line--muted">from QualityIQ</span>
-          </h2>
+          <div class="section-header--centered section-header--split">
+            <span class="eyebrow">QualityIQ</span>
+            <h2>
+              <span class="section-header--split-line">What you can expect</span>
+              <span class="section-header--split-line section-header--split-line--muted">from QualityIQ</span>
+            </h2>
+            <p>The same governed, pipeline-native experience from onboarding through enterprise scale.</p>
+          </div>
 
           <div class="benefits-board">
             <div class="benefit-cell">
@@ -1720,15 +1680,18 @@ print(f"Loaded {len(df)} records from DuckDB.")
 
 
       <!-- PRICING -->
-      <section class="section section--alt" id="pricing">
+      <section class="section section-module" id="pricing">
         <div class="container">
-          <div class="section-header--centered">
+          <div class="section-header--centered section-header--split">
             <span class="eyebrow">Pricing</span>
-            <h2>Simple, Transparent Pricing</h2>
+            <h2>
+              <span class="section-header--split-line">Simple, transparent</span>
+              <span class="section-header--split-line section-header--split-line--muted">pricing</span>
+            </h2>
             <p>Start free, scale as your quality operations grow.</p>
           </div>
 
-          <div class="pricing-grid">
+          <div class="pricing-board">
             <div class="pricing-card">
               <div class="pricing-plan-name">Starter</div>
               <div class="pricing-plan-desc">For small teams getting started with quality analytics.</div>
@@ -1752,7 +1715,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
                     <polyline points="20 6 9 17 4 12" />
                   </svg>Community support</li>
               </ul>
-              <a class="btn btn--ghost" href="#cta">Get Started</a>
+              <a class="btn btn--ghost" href="signup.html">Get Started</a>
             </div>
 
             <div class="pricing-card pricing-card--featured">
@@ -1783,7 +1746,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
                     <polyline points="20 6 9 17 4 12" />
                   </svg>Priority support</li>
               </ul>
-              <a class="btn btn--primary" href="#cta">Start Free Trial</a>
+              <a class="btn btn--primary" href="signup.html">Start Free Trial</a>
             </div>
 
             <div class="pricing-card">
@@ -1813,7 +1776,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
                     <polyline points="20 6 9 17 4 12" />
                   </svg>Custom integrations</li>
               </ul>
-              <a class="btn btn--ghost" href="#cta">Contact Sales</a>
+              <a class="btn btn--ghost" href="demo.html">Contact Sales</a>
             </div>
           </div>
         </div>
@@ -1840,9 +1803,8 @@ print(f"Loaded {len(df)} records from DuckDB.")
             <div class="cta-content">
               <h2>Ready to free up<br>your quality team?</h2>
               <div class="btn-group">
-                <a class="btn btn--violet btn--lg" href="https://github.com/rahulkumarsinghj/ai_rca_platform"
-                  target="_blank" rel="noopener noreferrer">Start for free</a>
-                <a class="btn btn--ghost btn--lg" href="mailto:rahulsinghx2001@gmail.com">Book a demo</a>
+                <a class="btn btn--violet btn--lg" href="signup.html">Start for free</a>
+                <a class="btn btn--ghost btn--lg" href="demo.html">Book a demo</a>
               </div>
             </div>
           </div>
@@ -1861,10 +1823,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
         <div class="footer-newsletter">
           <a class="nav-brand" href="#">
             <span class="nav-brand-icon">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true">
-                <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z" fill="currentColor" />
-              </svg>
+              <img src="assets/qualityiq-mark.svg" width="16" height="16" alt="" aria-hidden="true">
             </span>
             <span>QualityIQ</span>
           </a>
@@ -1979,6 +1938,8 @@ print(f"Loaded {len(df)} records from DuckDB.")
 
   </div><!-- /.page-shell -->
 
+  <button type="button" class="nav-overlay" id="nav-overlay" aria-label="Close menu" hidden></button>
+
 
   <!-- ═══════════════════════════════════════════════════
        JAVASCRIPT
@@ -2085,9 +2046,47 @@ print(f"Loaded {len(df)} records from DuckDB.")
       // ─── Mobile Nav Toggle ───
       const navToggle = document.getElementById("nav-toggle");
       const navLinks = document.getElementById("nav-links");
+      const navOverlay = document.getElementById("nav-overlay");
+
+      function closeNav() {
+        if (!navLinks || !navToggle) return;
+        navLinks.classList.remove("is-open");
+        navToggle.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.setAttribute("aria-label", "Open menu");
+        document.body.classList.remove("nav-open");
+        if (navOverlay) {
+          navOverlay.classList.remove("is-visible");
+          navOverlay.hidden = true;
+        }
+      }
+
+      function openNav() {
+        if (!navLinks || !navToggle) return;
+        navLinks.classList.add("is-open");
+        navToggle.classList.add("is-open");
+        navToggle.setAttribute("aria-expanded", "true");
+        navToggle.setAttribute("aria-label", "Close menu");
+        document.body.classList.add("nav-open");
+        if (navOverlay) {
+          navOverlay.hidden = false;
+          navOverlay.classList.add("is-visible");
+        }
+      }
+
       if (navToggle && navLinks) {
-        navToggle.addEventListener("click", () => navLinks.classList.toggle("active"));
-        navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("active")));
+        navToggle.addEventListener("click", () => {
+          if (navLinks.classList.contains("is-open")) closeNav();
+          else openNav();
+        });
+        navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", closeNav));
+        if (navOverlay) navOverlay.addEventListener("click", closeNav);
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeNav();
+        });
+        window.addEventListener("resize", () => {
+          if (window.innerWidth > 1024) closeNav();
+        }, { passive: true });
       }
 
       // ─── Hero Tab Toggle ───
@@ -2128,6 +2127,14 @@ print(f"Loaded {len(df)} records from DuckDB.")
         let active = null;
         agenticPanes.forEach(p => { const on = p.getAttribute("data-pane") === paneId; p.classList.toggle("active", on); if (on) active = p; });
         revealAg(active);
+        if (window.matchMedia("(max-width: 768px)").matches) {
+          const preview = document.querySelector(".agentic-preview");
+          if (preview) {
+            requestAnimationFrame(() => {
+              preview.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            });
+          }
+        }
       };
       const startAg = () => { if (agReduce || agManual) return; stopAg(); agAuto = setInterval(() => activateAg(agIndex + 1), 4600); };
       const stopAg = () => { if (agAuto) { clearInterval(agAuto); agAuto = null; } };
@@ -2344,15 +2351,26 @@ print(f"Loaded {len(df)} records from DuckDB.")
         document.getElementById("wf-metric-val").textContent = data.metricVal;
         const sn = document.getElementById("wf-step-num");
         if (sn) sn.textContent = id.padStart(2, "0");
+        const wfMobileNum = document.getElementById("wf-mobile-num");
+        const wfMobileName = document.getElementById("wf-mobile-name");
+        if (wfMobileNum) wfMobileNum.textContent = id.padStart(2, "0");
+        if (wfMobileName) wfMobileName.textContent = btn.querySelector("strong")?.textContent || "";
         const prog = document.getElementById("wf-progress");
         if (prog) prog.style.width = ((wfIndex + 1) / stepBtns.length * 100) + "%";
         if (wfExplain) { wfExplain.classList.remove("wf-swap"); void wfExplain.offsetWidth; wfExplain.classList.add("wf-swap"); }
         if (wfContainer) { const left = btn.offsetLeft - wfContainer.clientWidth / 2 + btn.clientWidth / 2; wfContainer.scrollTo({ left: Math.max(0, left), behavior: "smooth" }); }
         wfType(data.code);
+        if (window.matchMedia("(max-width: 768px)").matches && wfExplain) {
+          requestAnimationFrame(() => {
+            wfExplain.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          });
+        }
       };
       const startWf = () => { if (wfReduce || wfManual) return; stopWf(); wfAuto = setInterval(() => activateWf(wfIndex + 1), 5200); };
       const stopWf = () => { if (wfAuto) { clearInterval(wfAuto); wfAuto = null; } };
       stepBtns.forEach((btn, i) => btn.addEventListener("click", () => { wfManual = true; stopWf(); activateWf(i); }));
+      document.querySelector(".workflow-mobile-prev")?.addEventListener("click", () => { wfManual = true; stopWf(); activateWf(wfIndex - 1); });
+      document.querySelector(".workflow-mobile-next")?.addEventListener("click", () => { wfManual = true; stopWf(); activateWf(wfIndex + 1); });
       const wfCard = document.querySelector(".workflow-card");
       if (wfCard) {
         wfCard.addEventListener("mouseenter", stopWf);
@@ -2361,10 +2379,79 @@ print(f"Loaded {len(df)} records from DuckDB.")
         wfObs.observe(wfCard);
       }
 
+      // ─── AI Analyst prompts ───
+      const aiPrompts = Array.from(document.querySelectorAll(".ai-prompt"));
+      const aiPanes = Array.from(document.querySelectorAll(".ai-terminal-pane"));
+      const aiReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let aiIndex = 0, aiTimers = [], aiAuto = null, aiManual = false;
+
+      const clearAi = () => { aiTimers.forEach(t => clearTimeout(t)); aiTimers = []; };
+
+      const revealAi = (pane) => {
+        if (!pane) return;
+        const steps = pane.querySelectorAll(".ai-msg--step");
+        clearAi();
+        steps.forEach(s => s.classList.remove("ai-msg--in"));
+        if (aiReduce) { steps.forEach(s => s.classList.add("ai-msg--in")); return; }
+        steps.forEach((s, i) => {
+          aiTimers.push(setTimeout(() => s.classList.add("ai-msg--in"), 120 + i * 280));
+        });
+      };
+
+      const activateAi = (index) => {
+        if (!aiPrompts.length) return;
+        aiIndex = ((index % aiPrompts.length) + aiPrompts.length) % aiPrompts.length;
+        const prompt = aiPrompts[aiIndex];
+        const paneId = prompt.getAttribute("data-ai-prompt");
+        aiPrompts.forEach(p => p.classList.remove("active"));
+        prompt.classList.add("active");
+        let active = null;
+        aiPanes.forEach(pane => {
+          const on = pane.getAttribute("data-ai-pane") === paneId;
+          pane.classList.toggle("active", on);
+          if (on) active = pane;
+        });
+        revealAi(active);
+      };
+
+      const startAi = () => {
+        if (aiReduce || aiManual) return;
+        stopAi();
+        aiAuto = setInterval(() => activateAi(aiIndex + 1), 5200);
+      };
+
+      const stopAi = () => {
+        if (aiAuto) { clearInterval(aiAuto); aiAuto = null; }
+      };
+
+      aiPrompts.forEach((prompt, i) => {
+        prompt.addEventListener("click", () => {
+          aiManual = true;
+          stopAi();
+          activateAi(i);
+        });
+      });
+
+      const aiBoard = document.querySelector(".ai-board");
+      if (aiBoard) {
+        aiBoard.addEventListener("mouseenter", stopAi);
+        aiBoard.addEventListener("mouseleave", () => { if (!aiManual) startAi(); });
+        const aiObs = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              activateAi(0);
+              startAi();
+              obs.disconnect();
+            }
+          });
+        }, { threshold: 0.3 });
+        aiObs.observe(aiBoard);
+      }
+
       // ─── Scroll Fade Animations ───
       const fadeTargets = document.querySelectorAll(
         '.section-header--centered, .feature-card, .metric-card, .case-card, ' +
-        '.showcase-card, .workflow-card, .ai-terminal, ' +
+        '.showcase-card, .workflow-card, .ai-board, .section-card, ' +
         '.pricing-card, .cta-section h2, .big-heading, .agentic-card, ' +
         '.benefit-cell, .benefits-heading, .quotes-section__header'
       );

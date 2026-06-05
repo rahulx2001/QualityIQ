@@ -145,10 +145,16 @@ a {
     display: grid;
     place-items: center;
     border-radius: 9px;
-    background: #fff;
-    color: #111936;
+    background: #5e4cff;
+    color: #fff;
     font-size: 14px;
     font-weight: 800;
+    overflow: hidden;
+}
+.brand-logo img {
+    width: 18px;
+    height: 18px;
+    display: block;
 }
 .brand-name {
     font-size: 14px;
