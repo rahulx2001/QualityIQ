@@ -1,9 +1,13 @@
 # QualityIQ
 
 <p align="center">
-  <video src="assets/rootskew-intro.mp4" width="720" autoplay loop muted playsinline>
-    <a href="assets/rootskew-intro.mp4">Watch the RootSkew intro</a>
-  </video>
+  <a href="assets/rootskew-intro.mp4">
+    <img src="assets/rootskew-intro.gif" width="540" alt="RootSkew intro — pixel marquee animation" />
+  </a>
+</p>
+
+<p align="center">
+  <sub>▶ <a href="assets/rootskew-intro.mp4">Watch in HD (MP4)</a></sub>
 </p>
 
 <p align="center">
