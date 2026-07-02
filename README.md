@@ -1,5 +1,15 @@
 # QualityIQ
 
+<p align="center">
+  <video src="assets/rootskew-intro.mp4" width="720" autoplay loop muted playsinline>
+    <a href="assets/rootskew-intro.mp4">Watch the RootSkew intro</a>
+  </video>
+</p>
+
+<p align="center">
+  <strong>RootSkew</strong> — flag vehicle defects before the official recall.
+</p>
+
 QualityIQ is an AI product quality intelligence platform built on real NHTSA complaint and recall data. **Qubot** is the grounded analytics agent that answers plain-English questions over the NHTSA warehouse — the database computes, the LLM narrates.
 
 ## What's in this repo
