@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+  <!-- Definitions for Gradients -->
+  <defs>
+    <!-- Chrome/Silver Loop Gradient -->
+    <linearGradient id="grad-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F4F4F5" />
+      <stop offset="50%" stop-color="#A1A1AA" />
+      <stop offset="100%" stop-color="#3F3F46" />
+    </linearGradient>
+
+    <!-- Node Glow -->
+    <radialGradient id="node-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#71717A" />
+    </radialGradient>
+  </defs>
+
+  <!-- Outer Circle Container (Transparent) -->
+  <circle cx="50" cy="50" r="46" fill="none" stroke="none" stroke-width="1.5" />
+  
+  <!-- Subtle Analytical Grid -->
+  <path d="M50 4v92M4 50h92" stroke="rgba(255, 255, 255, 0.04)" stroke-width="0.5" />
+  <circle cx="50" cy="50" r="32" stroke="rgba(255, 255, 255, 0.04)" stroke-width="0.5" stroke-dasharray="1,3" />
+  
+  <!-- Dotted Diagonal Link Lines -->
+  <line x1="26" y1="26" x2="74" y2="74" stroke="rgba(255, 255, 255, 0.08)" stroke-width="0.75" stroke-dasharray="2,3" />
+  <line x1="26" y1="74" x2="74" y2="26" stroke="rgba(255, 255, 255, 0.08)" stroke-width="0.75" stroke-dasharray="2,3" />
+
+  <!-- GEOMETRIC APPLE COMMAND SYMBOL (⌘) -->
+  <path d="M38,38h24v24H38V38z M38,38V26a12,12 0 1,0 -12,12H38z M62,38H74a12,12 0 1,0 -12,-12V38z M62,62V74a12,12 0 1,0 12,-12H62z M38,62H26a12,12 0 1,0 12,12V62z" 
+        fill="none" 
+        stroke="url(#grad-accent)" 
+        stroke-width="6" 
+        stroke-linejoin="round" 
+        stroke-linecap="round" />
+
+  <!-- DATA SCIENCE NODES -->
+  <!-- Top Left Node -->
+  <circle cx="26" cy="26" r="4" fill="url(#node-glow)" stroke="#52525B" stroke-width="1" />
+  <!-- Top Right Node -->
+  <circle cx="74" cy="26" r="4" fill="url(#node-glow)" stroke="#52525B" stroke-width="1" />
+  <!-- Bottom Right Node -->
+  <circle cx="74" cy="74" r="4" fill="url(#node-glow)" stroke="#52525B" stroke-width="1" />
+  <!-- Bottom Left Node -->
+  <circle cx="26" cy="74" r="4" fill="url(#node-glow)" stroke="#52525B" stroke-width="1" />
+  
+  <!-- Center Node (Root Cause Marker) -->
+  <circle cx="50" cy="50" r="3" fill="#FFFFFF" stroke="#EF4444" stroke-width="1" />
+</svg>

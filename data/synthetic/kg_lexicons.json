@@ -1,0 +1,64 @@
+{
+  "_meta": {
+    "synthetic": true,
+    "purpose": "Lexicons that map raw ticket text → typed knowledge-graph nodes (symptom, failure_mode, root_cause, repair). Heuristic, not ML — designed to be replaced by a trained extractor in v2.1.",
+    "generated_for": "TASK 5 — Knowledge Graph"
+  },
+  "symptom_keywords": [
+    {"symptom_id": "SYM-NOISE",     "label": "Abnormal noise",          "keywords": ["noise", "rattling", "vibration", "vibrating", "loud", "buzzing", "humming", "clicking", "knocking", "shaking"]},
+    {"symptom_id": "SYM-NOPWR",     "label": "No power",                "keywords": ["dead", "no power", "won't turn on", "wont turn on", "not turning on", "completely stopped", "no display", "won't start"]},
+    {"symptom_id": "SYM-OVERHEAT",  "label": "Overheating",             "keywords": ["overheat", "overheating", "burning smell", "hot to touch", "smoking", "smoke"]},
+    {"symptom_id": "SYM-LEAK",      "label": "Leaking",                 "keywords": ["leak", "leaking", "water on floor", "dripping", "puddle"]},
+    {"symptom_id": "SYM-COOLFAIL",  "label": "Cooling failure",         "keywords": ["not cooling", "not cold", "warm", "temperature fluctuates", "temperature not stable", "no cooling", "stopped cooling"]},
+    {"symptom_id": "SYM-DISPLAY",   "label": "Display issues",          "keywords": ["display", "screen", "flickering", "garbled text", "dead zones", "touch screen", "green line", "lines on screen", "blank screen"]},
+    {"symptom_id": "SYM-CONNECTIVITY","label": "Connectivity failure", "keywords": ["wifi", "wi-fi", "network", "connect", "pairing", "bluetooth", "no networks"]},
+    {"symptom_id": "SYM-PERF",      "label": "Performance degradation", "keywords": ["slow", "lag", "intermittent", "starts and stops", "freezes", "hangs"]},
+    {"symptom_id": "SYM-DOOR",      "label": "Door/closure issue",      "keywords": ["door", "latch", "lock", "won't close", "wont close", "won't open"]},
+    {"symptom_id": "SYM-NOISYVIB",  "label": "Vibration/shaking",       "keywords": ["vibration", "shaking", "shaky", "trembling", "vibrates"]}
+  ],
+  "failure_mode_components": [
+    {"failure_mode_id": "FM-MOT-STALL",  "label": "Motor stall",                "components": ["Motor", "Fan Motor"],       "severities": ["Critical", "Medium"]},
+    {"failure_mode_id": "FM-MOT-WEAR",   "label": "Motor wear",                 "components": ["Motor", "Fan Motor"],       "severities": ["Medium", "Low"]},
+    {"failure_mode_id": "FM-CMP-FAIL",   "label": "Compressor failure",         "components": ["Compressor"],              "severities": ["Critical"]},
+    {"failure_mode_id": "FM-CMP-DEG",    "label": "Compressor degradation",     "components": ["Compressor"],              "severities": ["Medium", "Low"]},
+    {"failure_mode_id": "FM-PCB-BURN",   "label": "PCB burnout",                "components": ["PCB"],                     "severities": ["Critical"]},
+    {"failure_mode_id": "FM-PCB-GLITCH", "label": "PCB intermittent fault",     "components": ["PCB"],                     "severities": ["Medium", "Low"]},
+    {"failure_mode_id": "FM-DSP-DEAD",   "label": "Display panel dead pixels",  "components": ["Display Panel"],          "severities": ["Low"]},
+    {"failure_mode_id": "FM-DSP-OFF",    "label": "Display turns off",          "components": ["Display Panel", "Power Supply"], "severities": ["Critical", "Medium"]},
+    {"failure_mode_id": "FM-LED-FADE",   "label": "LED backlight fade",         "components": ["LED Backlight"],           "severities": ["Low"]},
+    {"failure_mode_id": "FM-WIF-DEAD",   "label": "Wi-Fi module dead",          "components": ["Wi-Fi Module"],            "severities": ["Low", "Medium"]},
+    {"failure_mode_id": "FM-PWR-DEAD",   "label": "Power supply failure",       "components": ["Power Supply"],            "severities": ["Critical", "Medium"]},
+    {"failure_mode_id": "FM-SPK-FAIL",   "label": "Speaker failure",            "components": ["Speaker"],                 "severities": ["Medium", "Low"]},
+    {"failure_mode_id": "FM-DLK-BROKE",  "label": "Door latch breakage",        "components": ["Door Latch", "Door Lock"], "severities": ["Critical", "Medium"]},
+    {"failure_mode_id": "FM-THM-WRONG",  "label": "Thermostat inaccuracy",      "components": ["Thermostat"],              "severities": ["Critical", "Medium"]},
+    {"failure_mode_id": "FM-CDL-DIRTY",  "label": "Condenser coil blockage",    "components": ["Condenser Coil"],          "severities": ["Medium", "Low"]},
+    {"failure_mode_id": "FM-ICM-FAIL",   "label": "Ice maker failure",          "components": ["Ice Maker"],               "severities": ["Medium", "Low", "Critical"]},
+    {"failure_mode_id": "FM-WDP-CLOG",   "label": "Water dispenser clog",       "components": ["Water Dispenser"],         "severities": ["Critical", "Medium"]},
+    {"failure_mode_id": "FM-DSW-BROKE",  "label": "Door switch broken",         "components": ["Door Switch"],             "severities": ["Low"]},
+    {"failure_mode_id": "FM-TRF-FAIL",   "label": "Transformer failure",        "components": ["Transformer"],             "severities": ["Low", "Medium"]}
+  ],
+  "root_cause_patterns": [
+    {"root_cause_id": "RC-MFR-DEFECT",  "label": "Manufacturing defect",        "resolution_pattern": "(?i)(manufacturing|defective|replaced (the )?(compressor|motor|pcb|panel)|factory defect|warranty replacement|escalated to engineering)"},
+    {"root_cause_id": "RC-WEAR-AGE",    "label": "Wear from age",               "resolution_pattern": "(?i)(worn|aged|end of life|wear and tear|replaced due to (old )?age)"},
+    {"root_cause_id": "RC-USER-EDU",    "label": "User error / education",      "resolution_pattern": "(?i)(customer education|user error|normal operation|settings reset|usage instructions)"},
+    {"root_cause_id": "RC-PWR-SURGE",   "label": "Power surge / fluctuation",   "resolution_pattern": "(?i)(voltage (fluctuation|spike)|power surge|electrical|storm|transient)"},
+    {"root_cause_id": "RC-INSTALL",     "label": "Installation issue",          "resolution_pattern": "(?i)(improper(ly)? install(ed|ation)?|loose (wire|connection)|reinstall)"},
+    {"root_cause_id": "RC-ENV-DUST",    "label": "Environmental (dust/humidity)","resolution_pattern": "(?i)(dust (blockage|accumulation)|dirty coil|humidity|environmental|condensation)"},
+    {"root_cause_id": "RC-SUPPLY-RECALL","label": "Supplier recall / lot issue", "resolution_pattern": "(?i)(recall|known (issue|defect)|lot.{0,3}(issue|defect)|batch.{0,3}(issue|defect))"},
+    {"root_cause_id": "RC-PART-FAIL",   "label": "Component part failure",      "resolution_pattern": "(?i)(replaced (the )?(part|component|unit)|part failure|component failure|swap)"},
+    {"root_cause_id": "RC-NO-ISSUE",    "label": "No fault found / NFF",        "resolution_pattern": "(?i)(no fault|no issue found|unable to reproduce|works? (fine|normal)|NFF)"},
+    {"root_cause_id": "RC-REFUND",      "label": "Refund / replacement",        "resolution_pattern": "(?i)(refund|replacement|exchange)"},
+    {"root_cause_id": "RC-UNKNOWN",     "label": "Unknown / unresolved",        "resolution_pattern": "(?i)(unresolved|escalated|pending|under investigation|revisit)"}
+  ],
+  "repair_patterns": [
+    {"repair_id": "REP-PART-SWAP",  "label": "Replace part",                  "resolution_pattern": "(?i)(replaced (the )?(part|component|unit|compressor|motor|pcb|panel|sensor|board)|swap)"},
+    {"repair_id": "REP-FW-UPDATE",  "label": "Firmware/software update",     "resolution_pattern": "(?i)(firmware|software update|OTA|reset to factory|re-flashed|flashed)"},
+    {"repair_id": "REP-CLEAN",      "label": "Cleaning",                      "resolution_pattern": "(?i)(cleaned|cleaning|descaling|descaled|dust removal)"},
+    {"repair_id": "REP-CALIBRATE",  "label": "Calibration",                   "resolution_pattern": "(?i)(calibrat|recalibrat|adjust(ed|ment)|tune(d)?)"},
+    {"repair_id": "REP-REINSTALL",  "label": "Reinstall / reseat",           "resolution_pattern": "(?i)(reinstall|reseat|re-?connected|reconnect)"},
+    {"repair_id": "REP-DISPATCH",   "label": "On-site dispatch",              "resolution_pattern": "(?i)(technician dispatched|on-site|visit(ed)?|field service)"},
+    {"repair_id": "REP-EDUCATE",    "label": "Customer education",            "resolution_pattern": "(?i)(customer education|usage (instructions|guide)|walked through|explained)"},
+    {"repair_id": "REP-REFUND",     "label": "Refund issued",                 "resolution_pattern": "(?i)(refund (issued|processed|approved))"},
+    {"repair_id": "REP-REPLACE",    "label": "Full unit replacement",         "resolution_pattern": "(?i)(full replacement|replacement unit|new unit|swap unit)"}
+  ]
+}

@@ -1,0 +1,34 @@
+# Environment
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Dependencies
+node_modules/
+
+# Database
+*.db
+*.db.wal
+*.duckdb
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Artifacts
+*.log
+models/
+*.pkl
+*.joblib
+
+# Marketing site (kept in a separate repo/deployment)
+product-website/
+eda_charts/product-website/
