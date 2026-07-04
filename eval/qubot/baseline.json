@@ -1,0 +1,15 @@
+{
+  "context_version": "08c47fe7865e6d99176fffef80fe206441f4d081238f35ec5b70f7ed69b769e6",
+  "measured_at": "2026-07-04T16:49:37.951699+00:00",
+  "mode": "offline",
+  "metrics": {
+    "routing_accuracy": 1.0,
+    "citation_valid_rate": 1.0,
+    "answer_accuracy": 1.0,
+    "refusal_precision": 1.0,
+    "over_refusal": 0.0,
+    "fast_path_correct": 1.0,
+    "latency_p50_ms": 4.0,
+    "latency_fast_ms": 0
+  }
+}

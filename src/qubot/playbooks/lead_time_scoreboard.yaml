@@ -1,0 +1,12 @@
+id: lead_time_scoreboard
+description: "What's our median lead time on recalls we caught?"
+trigger_keywords: ["lead time", "how early", "median", caught, beat, scoreboard]
+required_entities: []
+depth: deep
+steps:
+  - id: scoreboard
+    retriever: backtest_proof
+    params: { only_caught: true }
+    on_empty: abort
+synthesis: table          # Phase-7 moat table; LLM writes a 2-sentence gloss only
+max_evidence: 50

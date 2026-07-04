@@ -1,0 +1,28 @@
+name: qubot-eval
+
+on:
+  pull_request:
+    paths:
+      - "context/**"
+      - "src/qubot/**"
+      - "src/ai/**"
+      - "eval/qubot/**"
+
+jobs:
+  qubot-eval:
+    runs-on: ubuntu-latest
+    env:
+      # Offline CI runs against the committed fixture — zero API spend, reproducible.
+      QUBOT_DB: eval/qubot/fixtures/eval.duckdb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Context lint (drift + shape) — fails fast
+        run: python -m src.qubot.context_lint
+      - name: Offline eval (fixture DB, N=3, zero API spend)
+        run: python -m eval.qubot.run_eval --offline --trials 3
+      - name: Check ship gates vs baseline
+        run: python -m eval.qubot.report --mode offline --check-gates --baseline eval/qubot/baseline.json

@@ -1,0 +1,31 @@
+id: spike_before_recall
+description: "Why did <component> spike before the <model> recall?"
+trigger_keywords: [why, "before the recall", "lead up", "leading up", "led up", "run up", precede, preceded]
+required_entities: [recall_id_or_model]      # boosts specificity score vs spike_scan
+depth: deep
+steps:
+  - id: locate_recall
+    retriever: backtest_proof
+    params_from_question: [component, model, recall_id]
+    on_empty: abort                          # "no matching recall in backtest results"
+  - id: pre_recall_spikes
+    retriever: spikes_in_window
+    bind:
+      date_from: { from_step: locate_recall, field: alert_date,  row: 0, offset_days: -90 }
+      date_to:   { from_step: locate_recall, field: recall_date, row: 0 }
+    params: { min_zscore: 2.5 }
+    on_empty: continue                       # recall context still worth narrating
+  - id: theme
+    retriever: cluster_themes
+    bind:
+      date_from: { from_step: locate_recall, field: alert_date,  row: 0, offset_days: -90 }
+      date_to:   { from_step: locate_recall, field: recall_date, row: 0 }
+    on_empty: skip
+  - id: sample
+    retriever: similar_complaints
+    bind:
+      anchor_text: { from_step: theme, field: theme_label, row: 0 }
+    params: { limit: 5 }
+    on_empty: skip
+synthesis: narrative
+max_evidence: 25
