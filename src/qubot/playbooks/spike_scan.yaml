@@ -1,0 +1,19 @@
+id: spike_scan
+description: "What's spiking this month?"
+trigger_keywords: [spiking, spike, surge, surging, emerging, trending, "this month", "right now"]
+required_entities: []
+depth: fast
+steps:
+  - id: find_spikes
+    retriever: spikes_in_window
+    params: { min_zscore: 3.0, limit: 10 }        # window defaults to last 30d
+    on_empty: abort                                # honest: "nothing is spiking"
+  - id: top_evidence
+    retriever: sql_aggregate
+    bind:
+      filters.component: { from_step: find_spikes, field: component, row: 0 }
+      filters.model:     { from_step: find_spikes, field: model,     row: 0 }
+    params: { group_by: [component, model], limit: 5 }
+    on_empty: skip
+synthesis: table
+max_evidence: 20

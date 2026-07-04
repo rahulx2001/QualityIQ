@@ -10,6 +10,8 @@ __pycache__/
 # Database
 *.db
 *.duckdb
+# ...but the committed eval fixture IS tracked (offline CI reproduces from a clean clone).
+!eval/qubot/fixtures/eval.duckdb
 
 # IDE
 .vscode/

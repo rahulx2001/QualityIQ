@@ -37,11 +37,23 @@ def check_budget() -> None:
         raise BudgetExceededError(f"Daily Claude budget of ${settings.max_daily_claude_cost:.2f} exceeded")
 
 
-def call_claude(prompt: str, system: str = "", max_tokens: int | None = None) -> ClaudeResult:
+def call_claude(
+    prompt: str,
+    system: str = "",
+    max_tokens: int | None = None,
+    tag: str = "adhoc",
+) -> ClaudeResult:
+    """The ONE LLM client (v3 §1.1). Prompt-first, back-compatible with existing callers.
+
+    ``tag`` attributes cost in the ledger ("qubot", "qubot_repair", "rca", ...). It replaces
+    phase-8's per-call report_id and flows into the existing log_claude_call row.
+    """
     if not settings.claude_api_key:
         raise RuntimeError("CLAUDE_API_KEY is not configured")
 
-    key = cache_key_for_prompt(prompt, system)
+    # Tag participates in the cache key so a repair prompt never collides with a synthesis
+    # prompt that happens to hash the same.
+    key = cache_key_for_prompt(prompt, f"{system}\n#tag={tag}")
     cached = get_cached_response(key)
     if cached:
         return ClaudeResult(text=cached, tokens_used=0, cost_est=0.0, cache_hit=True)
@@ -69,5 +81,5 @@ def call_claude(prompt: str, system: str = "", max_tokens: int | None = None) ->
         cost_est=cost_est,
         latency_ms=int(duration * 1000),
     )
-    logger.info(sanitize_log(f"Claude call prompt={key} tokens={tokens_used} cost={cost_est}"))
+    logger.info(sanitize_log(f"Claude call tag={tag} prompt={key} tokens={tokens_used} cost={cost_est}"))
     return ClaudeResult(text=text, tokens_used=tokens_used, cost_est=cost_est, cache_hit=False)
