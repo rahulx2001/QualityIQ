@@ -697,6 +697,38 @@ ol {
     gap: 36px;
 }
 
+@media (min-width: 1180px) {
+    .hero > .container {
+        display: grid;
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+        align-items: start;
+        gap: 28px 44px;
+    }
+
+    .hero-content {
+        max-width: none;
+        padding-top: 8px;
+    }
+
+    .hero-headline {
+        font-size: clamp(44px, 4.2vw, 60px);
+        margin-bottom: 22px;
+    }
+
+    .hero-subtitle {
+        margin-bottom: 22px;
+    }
+
+    .hero-proof {
+        margin-bottom: 26px;
+    }
+
+    .hero .mosaic-art--hero {
+        width: min(240px, 24vw);
+        opacity: 0.9;
+    }
+}
+
 .hero-content {
     max-width: 40rem;
     position: relative;
