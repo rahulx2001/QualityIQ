@@ -20,9 +20,9 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=hero-restore-12">
-  <link rel="stylesheet" href="responsive.css?v=hero-restore-12">
-  <link rel="stylesheet" href="layout-rhythm.css?v=hero-restore-12">
+  <link rel="stylesheet" href="styles.css?v=hero-tabs-13">
+  <link rel="stylesheet" href="responsive.css?v=hero-tabs-13">
+  <link rel="stylesheet" href="layout-rhythm.css?v=hero-tabs-13">
 </head>
 
 <body>
@@ -93,6 +93,16 @@
           </div>
 
           <div class="hero-product">
+            <div class="tab-toggle">
+              <div class="tab-toggle-container" role="tablist" aria-label="Dashboard audience">
+                <span class="tab-toggle-indicator" id="hero-tab-indicator" aria-hidden="true"></span>
+                <button type="button" class="tab-toggle-btn active" data-tab="engineers" role="tab"
+                  aria-selected="true" aria-controls="tab-engineers" id="tab-btn-engineers">For quality engineers</button>
+                <button type="button" class="tab-toggle-btn" data-tab="leaders" role="tab"
+                  aria-selected="false" aria-controls="tab-leaders" id="tab-btn-leaders">For operations leaders</button>
+              </div>
+            </div>
+
             <div class="hero-showcase-stage">
             <div class="tab-content active tab-content--animate" id="tab-engineers">
               <div class="hero-dashboard-card">
@@ -253,7 +263,168 @@
                   </div>
                 </div>
               </div>
-            </div><!-- /.tab-content -->
+            </div><!-- /.tab-content engineers -->
+
+            <div class="tab-content" id="tab-leaders">
+              <div class="hero-dashboard-card">
+                <div class="hero-dashboard-chrome hero-dash-chrome">
+                  <span class="chrome-dot chrome-dot--red"></span>
+                  <span class="chrome-dot chrome-dot--yellow"></span>
+                  <span class="chrome-dot chrome-dot--green"></span>
+                  <span class="chrome-url">
+                    <svg class="chrome-lock" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                      <rect x="1.5" y="4.5" width="7" height="5" rx="1" stroke="currentColor" stroke-width="1.1"/>
+                      <path d="M3 4.5V3a2 2 0 0 1 4 0v1.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+                    </svg>
+                    rootskew.ai/executive
+                  </span>
+                  <span class="hero-dash__live hero-dash__live--exec" role="status"><span class="hero-dash__live-dot" aria-hidden="true"></span>Live</span>
+                </div>
+                <div class="hero-dashboard-body">
+                  <div class="hero-dash hero-dash--exec" data-hero-dash="executive">
+                    <div class="hero-dash__deck-head">
+                      <span class="hero-dash__deck-title">Executive quality brief</span>
+                      <span class="hero-dash__deck-meta">Cost of quality · SLA tracking</span>
+                    </div>
+                    <div class="hero-dash__grid">
+                      <div class="hero-dash__kpis">
+                        <article class="hero-dash__kpi hero-dash__kpi--green">
+                          <span class="hero-dash__kpi-label">Cost of Quality</span>
+                          <div class="hero-dash__kpi-row">
+                            <span class="hero-dash__kpi-value" data-hero-kpi="coq">$2.4M</span>
+                            <span class="hero-dash__trend-pill" data-hero-kpi-trend="coq">↓ 18% YoY</span>
+                          </div>
+                        </article>
+                        <article class="hero-dash__kpi hero-dash__kpi--violet">
+                          <span class="hero-dash__kpi-label">MTTR</span>
+                          <div class="hero-dash__kpi-row">
+                            <span class="hero-dash__kpi-value" data-hero-kpi="mttr">4.2h</span>
+                            <span class="hero-dash__trend-pill" data-hero-kpi-trend="mttr">↓ 62%</span>
+                          </div>
+                        </article>
+                        <article class="hero-dash__kpi hero-dash__kpi--neutral">
+                          <span class="hero-dash__kpi-label">First Pass Yield</span>
+                          <div class="hero-dash__kpi-row">
+                            <span class="hero-dash__kpi-value" data-hero-kpi="fpy">96.8%</span>
+                            <span class="hero-dash__trend-pill" data-hero-kpi-trend="fpy">↑ 3.1%</span>
+                          </div>
+                        </article>
+                        <article class="hero-dash__kpi hero-dash__kpi--green">
+                          <span class="hero-dash__kpi-label">SLA Compliance</span>
+                          <div class="hero-dash__kpi-row">
+                            <span class="hero-dash__kpi-value" data-hero-kpi="sla">99.2%</span>
+                            <span class="hero-dash__trend-pill hero-dash__trend-pill--neutral" data-hero-kpi-trend="sla">On target</span>
+                          </div>
+                        </article>
+                      </div>
+
+                      <div class="hero-dash__main">
+                        <div class="hero-dash__chart-card" data-hero-chart-card>
+                          <div class="hero-dash__chart-head">
+                            <div>
+                              <h3 class="hero-dash__chart-title">Cost of quality trend</h3>
+                              <p class="hero-dash__chart-sub">Track recall exposure, warranty burn, and remediation spend over time.</p>
+                            </div>
+                            <div class="hero-dash__chart-controls">
+                              <span class="hero-dash__sync" data-hero-updated>Updated 5m ago</span>
+                              <div class="hero-dash__periods" data-hero-periods role="group" aria-label="Chart period">
+                                <span class="hero-dash__period-indicator" data-hero-period-indicator aria-hidden="true"></span>
+                                <button type="button" class="hero-dash__period" data-period="3m" aria-pressed="false">3m</button>
+                                <button type="button" class="hero-dash__period" data-period="6m" aria-pressed="false">6m</button>
+                                <button type="button" class="hero-dash__period hero-dash__period--active" data-period="12m" aria-pressed="true">12m</button>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="hero-dash__chart-legend" aria-hidden="true">
+                            <span class="hero-dash__legend-item"><span class="hero-dash__legend-dot hero-dash__legend-dot--green"></span>Cost of quality</span>
+                            <span class="hero-dash__legend-item"><span class="hero-dash__legend-dot hero-dash__legend-dot--violet"></span>Recall avoidance</span>
+                          </div>
+                          <div class="hero-dash__chart-wrap" data-hero-chart-wrap>
+                            <span class="hero-dash__chart-hint"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 7V3M5 7V1M9 7V4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg> Hover to explore</span>
+                            <svg class="hero-dash__chart-svg" data-hero-chart-svg viewBox="0 0 480 128" fill="none" aria-hidden="true">
+                              <defs>
+                                <linearGradient id="hg-executive" x1="0" x2="0" y1="0" y2="1">
+                                  <stop offset="0" stop-color="rgba(16,185,129,0.22)"/>
+                                  <stop offset="1" stop-color="rgba(16,185,129,0)"/>
+                                </linearGradient>
+                              </defs>
+                              <text data-hero-y-top x="8" y="24" fill="#a4abb8" font-size="8" font-family="IBM Plex Mono">$3M</text>
+                              <text data-hero-y-mid x="8" y="68" fill="#a4abb8" font-size="8" font-family="IBM Plex Mono">$2M</text>
+                              <line x1="36" y1="108" x2="448" y2="108" stroke="rgba(39,40,53,0.08)" stroke-width="1"/>
+                              <line x1="36" y1="72" x2="448" y2="72" stroke="rgba(39,40,53,0.05)" stroke-width="1" stroke-dasharray="4 4"/>
+                              <line x1="36" y1="36" x2="448" y2="36" stroke="rgba(39,40,53,0.05)" stroke-width="1" stroke-dasharray="4 4"/>
+                              <path data-hero-chart-area fill="url(#hg-executive)"></path>
+                              <path data-hero-chart-line fill="none" stroke="#10b981" stroke-width="2.25" stroke-linecap="round"></path>
+                              <g data-hero-chart-dots></g>
+                              <g data-hero-chart-peak></g>
+                              <g data-hero-chart-xlabels></g>
+                              <line data-hero-chart-crosshair x1="0" y1="18" x2="0" y2="108" stroke="#10b981" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>
+                              <circle data-hero-chart-hover cx="0" cy="0" r="6" fill="#10b981" stroke="#fff" stroke-width="2" visibility="hidden"/>
+                              <rect data-hero-chart-hit x="36" y="18" width="412" height="90" fill="transparent"/>
+                            </svg>
+                            <div class="hero-dash__tooltip" data-hero-tooltip hidden>
+                              <span class="hero-dash__tooltip-date" data-hero-tooltip-date>Q3</span>
+                              <span class="hero-dash__tooltip-volume" data-hero-tooltip-volume>$2.4M CoQ</span>
+                              <span class="hero-dash__tooltip-pct" data-hero-tooltip-pct>↓ 18% YoY</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <aside class="hero-dash__alert" data-hero-alert>
+                          <div class="hero-dash__alert-top">
+                            <span class="hero-dash__alert-icon" aria-hidden="true">
+                              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5L12.5 11.5H1.5L7 1.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M7 5.5V8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="10" r="0.6" fill="currentColor"/></svg>
+                            </span>
+                            <span class="hero-dash__alert-label" data-hero-alert-label>Recall cost avoided</span>
+                          </div>
+                          <h4 class="hero-dash__alert-title" data-hero-alert-title>Bolt EV brake recall</h4>
+                          <p class="hero-dash__alert-desc" data-hero-alert-desc>Early warning on 20V-701 reduced warranty exposure before the official recall window closed.</p>
+                          <div class="hero-dash__alert-meter" data-hero-alert-meter style="--meter: 74%"></div>
+                          <div class="hero-dash__alert-stats">
+                            <div>
+                              <span class="hero-dash__alert-stat-label" data-hero-alert-stat-a-label>CoQ reduction</span>
+                              <span class="hero-dash__alert-stat" data-hero-alert-stat-a>↓ 18%</span>
+                            </div>
+                            <div>
+                              <span class="hero-dash__alert-stat-label" data-hero-alert-stat-b-label>faster MTTR</span>
+                              <span class="hero-dash__alert-stat" data-hero-alert-stat-b>62%</span>
+                            </div>
+                          </div>
+                          <span class="hero-dash__alert-cta" data-hero-alert-cta>View executive brief →</span>
+                        </aside>
+                      </div>
+
+                      <div class="hero-dash__table">
+                        <div class="hero-dash__table-head">
+                          <span class="hero-dash__table-title">Production lines <em class="hero-dash__table-count">3 tracked</em></span>
+                          <span>OEE</span>
+                          <span>Yield</span>
+                          <span>Status</span>
+                        </div>
+                        <div class="hero-dash__table-row">
+                          <span class="hero-dash__cluster"><span class="hero-dash__rank">1</span><span class="hero-dash__dot hero-dash__dot--green"></span>Assembly Line A</span>
+                          <span class="hero-dash__mono">87.3% <span class="hero-dash__ticket-track" style="--fill: 87%"></span></span>
+                          <span>96.8%</span>
+                          <span><span class="hero-dash__badge hero-dash__badge--ok">Optimal</span></span>
+                        </div>
+                        <div class="hero-dash__table-row">
+                          <span class="hero-dash__cluster"><span class="hero-dash__rank">2</span><span class="hero-dash__dot hero-dash__dot--amber"></span>Packaging Unit B</span>
+                          <span class="hero-dash__mono">79.1% <span class="hero-dash__ticket-track" style="--fill: 79%"></span></span>
+                          <span>94.2%</span>
+                          <span><span class="hero-dash__badge hero-dash__badge--warning">Review</span></span>
+                        </div>
+                        <div class="hero-dash__table-row">
+                          <span class="hero-dash__cluster"><span class="hero-dash__rank">3</span><span class="hero-dash__dot hero-dash__dot--green"></span>Testing Bay C</span>
+                          <span class="hero-dash__mono">91.5% <span class="hero-dash__ticket-track" style="--fill: 92%"></span></span>
+                          <span>98.1%</span>
+                          <span><span class="hero-dash__badge hero-dash__badge--ok">Optimal</span></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div><!-- /.tab-content leaders -->
           </div><!-- /.hero-showcase-stage -->
           </div><!-- /.hero-product -->
         </div><!-- /.container -->
@@ -2670,6 +2841,16 @@ print(f"Loaded {len(df)} records from DuckDB.")
       // ─── Hero Tab Toggle ───
       const tabBtns = document.querySelectorAll(".tab-toggle-btn");
       const tabContents = document.querySelectorAll(".tab-content");
+      const heroTabIndicator = document.getElementById("hero-tab-indicator");
+
+      const moveHeroTabIndicator = (btn) => {
+        if (!heroTabIndicator || !btn) return;
+        const container = btn.closest(".tab-toggle-container");
+        if (!container) return;
+        heroTabIndicator.style.width = `${btn.offsetWidth}px`;
+        heroTabIndicator.style.transform = `translateX(${btn.offsetLeft - container.offsetLeft}px)`;
+      };
+
       tabBtns.forEach(btn => {
         btn.addEventListener("click", () => {
           tabBtns.forEach(b => {
@@ -2678,6 +2859,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
           });
           btn.classList.add("active");
           btn.setAttribute("aria-selected", "true");
+          moveHeroTabIndicator(btn);
           const tabId = btn.getAttribute("data-tab");
           tabContents.forEach(tc => tc.classList.remove("active"));
           const target = document.getElementById("tab-" + tabId);
@@ -2689,6 +2871,12 @@ print(f"Loaded {len(df)} records from DuckDB.")
           }
         });
       });
+
+      const activeHeroTab = document.querySelector(".tab-toggle-btn.active");
+      if (activeHeroTab) {
+        moveHeroTabIndicator(activeHeroTab);
+        window.addEventListener("resize", () => moveHeroTabIndicator(document.querySelector(".tab-toggle-btn.active")), { passive: true });
+      }
 
       // ─── Hero preview — cosmetic period pills ───
       document.querySelectorAll(".hero-preview__period-pill").forEach(pill => {
@@ -2755,6 +2943,52 @@ print(f"Loaded {len(df)} records from DuckDB.")
                 { x: 324, y: 28, date: "May 15", volume: 892, pct: "+412%", sigma: "4.1σ", anomaly: true, label: "Active anomaly", title: "Brake pedal spike", desc: "Complaint volume exceeded baseline on May 15 — flagged before official recall window.", statA: "+412%", statB: "+73d", meter: 82, cta: "Open investigation →" },
                 { x: 384, y: 42, date: "May 28", volume: 734, pct: "+186%", anomaly: false, label: "Monitoring", title: "Post-recall signal", desc: "Volume remains high following May 15 trigger event.", statA: "+186%", statB: "—", meter: 56, cta: "View details →" },
                 { x: 420, y: 44, date: "Jun 18", volume: 698, pct: "+142%", anomaly: false, label: "Monitoring", title: "Sustained elevation", desc: "90-day window still above historical norm.", statA: "+142%", statB: "—", meter: 48, cta: "View details →" }
+              ]
+            }
+          }
+        },
+        executive: {
+          defaultPeriod: "12m",
+          volumeUnit: "CoQ",
+          periods: {
+            "3m": {
+              updated: "Updated just now",
+              yTop: "$3.1M", yMid: "$2.5M",
+              xLabels: ["Apr", "May", "Jun"],
+              kpis: { coq: "$2.7M", mttr: "5.1h", fpy: "95.9%", sla: "98.8%" },
+              kpiTrends: { coq: "↓ 9% QoQ", mttr: "↓ 41%", fpy: "↑ 1.8%", sla: "Review" },
+              points: [
+                { x: 120, y: 58, date: "Apr", volume: 2.9, pct: "↓ 6%", anomaly: false, label: "Monitoring", title: "Quarterly burn", desc: "Warranty and remediation spend tracking below Q1 peak.", statA: "↓ 6%", statB: "—", meter: 34, cta: "View brief →" },
+                { x: 240, y: 48, date: "May", volume: 2.7, pct: "↓ 11%", anomaly: false, label: "Monitoring", title: "Exposure easing", desc: "Recall avoidance on Bolt EV brake cluster lowered open liability.", statA: "↓ 11%", statB: "18d", meter: 48, cta: "View brief →" },
+                { x: 360, y: 36, date: "Jun", volume: 2.4, pct: "↓ 18%", sigma: "Target", anomaly: true, label: "Recall cost avoided", title: "Bolt EV brake recall", desc: "Early warning on 20V-701 reduced warranty exposure before the official recall window closed.", statA: "↓ 18%", statB: "62%", meter: 74, cta: "View executive brief →" }
+              ]
+            },
+            "6m": {
+              updated: "Updated 2m ago",
+              yTop: "$3.2M", yMid: "$2.6M",
+              xLabels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+              kpis: { coq: "$2.5M", mttr: "4.6h", fpy: "96.4%", sla: "99.0%" },
+              kpiTrends: { coq: "↓ 14% H1", mttr: "↓ 54%", fpy: "↑ 2.6%", sla: "On target" },
+              points: [
+                { x: 72, y: 52, date: "Jan", volume: 3.1, pct: "↓ 4%", anomaly: false, label: "Monitoring", title: "H1 baseline", desc: "Executive CoQ opens above annual target but within tolerance band.", statA: "↓ 4%", statB: "—", meter: 28, cta: "View brief →" },
+                { x: 144, y: 46, date: "Feb", volume: 2.9, pct: "↓ 8%", anomaly: false, label: "Monitoring", title: "Remediation down", desc: "Supplier chargebacks and triage automation reduced open spend.", statA: "↓ 8%", statB: "—", meter: 36, cta: "View brief →" },
+                { x: 216, y: 42, date: "Mar", volume: 2.8, pct: "↓ 10%", anomaly: false, label: "Monitoring", title: "Yield lift", desc: "First-pass yield improvements offset warranty reserve pressure.", statA: "↓ 10%", statB: "—", meter: 42, cta: "View brief →" },
+                { x: 288, y: 38, date: "Apr", volume: 2.7, pct: "↓ 12%", anomaly: false, label: "Watchlist", title: "Recall watch", desc: "NHTSA backtest clusters flagged before executive escalation.", statA: "↓ 12%", statB: "21d", meter: 52, cta: "View brief →" },
+                { x: 360, y: 32, date: "May", volume: 2.5, pct: "↓ 16%", anomaly: false, label: "Monitoring", title: "MTTR compression", desc: "Investigation queue automation cut mean time to remediation.", statA: "↓ 16%", statB: "54%", meter: 62, cta: "View brief →" },
+                { x: 420, y: 28, date: "Jun", volume: 2.4, pct: "↓ 18%", sigma: "Target", anomaly: true, label: "Recall cost avoided", title: "Bolt EV brake recall", desc: "Early warning on 20V-701 reduced warranty exposure before the official recall window closed.", statA: "↓ 18%", statB: "62%", meter: 74, cta: "View executive brief →" }
+              ]
+            },
+            "12m": {
+              updated: "Updated 5m ago",
+              yTop: "$3M", yMid: "$2M",
+              xLabels: ["Q1", "Q2", "Q3", "Q4"],
+              kpis: { coq: "$2.4M", mttr: "4.2h", fpy: "96.8%", sla: "99.2%" },
+              kpiTrends: { coq: "↓ 18% YoY", mttr: "↓ 62%", fpy: "↑ 3.1%", sla: "On target" },
+              points: [
+                { x: 96, y: 72, date: "Q1", volume: 3.2, pct: "↓ 4%", anomaly: false, label: "Monitoring", title: "Annual baseline", desc: "Cost of quality opened the year above plan before recall intelligence ramped.", statA: "↓ 4%", statB: "—", meter: 24, cta: "View brief →" },
+                { x: 192, y: 58, date: "Q2", volume: 2.9, pct: "↓ 9%", anomaly: false, label: "Monitoring", title: "Program savings", desc: "Semantic clustering and triage automation lowered investigation overhead.", statA: "↓ 9%", statB: "—", meter: 38, cta: "View brief →" },
+                { x: 288, y: 42, date: "Q3", volume: 2.6, pct: "↓ 14%", anomaly: false, label: "Watchlist", title: "Exposure trending down", desc: "Warranty reserves and remediation spend both moved below trailing average.", statA: "↓ 14%", statB: "31d", meter: 56, cta: "View brief →" },
+                { x: 384, y: 30, date: "Q4", volume: 2.4, pct: "↓ 18%", sigma: "Target", anomaly: true, label: "Recall cost avoided", title: "Bolt EV brake recall", desc: "Early warning on 20V-701 reduced warranty exposure before the official recall window closed.", statA: "↓ 18%", statB: "62%", meter: 74, cta: "View executive brief →" }
               ]
             }
           }
@@ -2905,7 +3139,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
           if (els.tooltipDate) els.tooltipDate.textContent = point.date;
           if (els.tooltipVolume) {
             els.tooltipVolume.textContent = dashId === "executive"
-              ? `${point.volume} CoQ`
+              ? `$${point.volume}M CoQ`
               : `${point.volume} complaints`;
           }
           if (els.tooltipPct) els.tooltipPct.textContent = point.sigma ? `${point.pct} · ${point.sigma}` : point.pct;
