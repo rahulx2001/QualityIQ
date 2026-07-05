@@ -20,9 +20,9 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=evening-redesign-16">
-  <link rel="stylesheet" href="responsive.css?v=evening-redesign-16">
-  <link rel="stylesheet" href="layout-rhythm.css?v=evening-redesign-16">
+  <link rel="stylesheet" href="styles.css?v=hero-v17">
+  <link rel="stylesheet" href="responsive.css?v=hero-v17">
+  <link rel="stylesheet" href="layout-rhythm.css?v=hero-v17">
 </head>
 
 <body>
@@ -93,17 +93,25 @@
           </div>
 
           <div class="hero-product">
-            <div class="tab-toggle">
-              <div class="tab-toggle-container" role="tablist" aria-label="Dashboard audience">
-                <span class="tab-toggle-indicator" id="hero-tab-indicator" aria-hidden="true"></span>
-                <button type="button" class="tab-toggle-btn active" data-tab="engineers" role="tab"
-                  aria-selected="true" aria-controls="tab-engineers" id="tab-btn-engineers">For quality engineers</button>
-                <button type="button" class="tab-toggle-btn" data-tab="leaders" role="tab"
-                  aria-selected="false" aria-controls="tab-leaders" id="tab-btn-leaders">For operations leaders</button>
-              </div>
-            </div>
-
             <div class="hero-showcase-stage">
+              <div class="hero-showcase__top">
+                <div class="tab-toggle">
+                  <div class="tab-toggle-container" role="tablist" aria-label="Dashboard audience">
+                    <span class="tab-toggle-indicator" id="hero-tab-indicator" aria-hidden="true"></span>
+                    <button type="button" class="tab-toggle-btn active" data-tab="engineers" role="tab"
+                      aria-selected="true" aria-controls="tab-engineers" id="tab-btn-engineers">
+                      <span class="tab-toggle-btn__label">Quality engineers</span>
+                    </button>
+                    <button type="button" class="tab-toggle-btn" data-tab="leaders" role="tab"
+                      aria-selected="false" aria-controls="tab-leaders" id="tab-btn-leaders">
+                      <span class="tab-toggle-btn__label">Operations leaders</span>
+                    </button>
+                  </div>
+                </div>
+                <p class="hero-showcase__caption">Live preview · same 5-vehicle NHTSA backtest</p>
+              </div>
+
+              <div class="hero-showcase__panels">
             <div class="tab-content active tab-content--animate" id="tab-engineers">
               <div class="hero-dashboard-card">
                 <div class="hero-dashboard-chrome hero-dash-chrome">
@@ -425,7 +433,8 @@
                 </div>
               </div>
             </div><!-- /.tab-content leaders -->
-          </div><!-- /.hero-showcase-stage -->
+              </div><!-- /.hero-showcase__panels -->
+            </div><!-- /.hero-showcase-stage -->
           </div><!-- /.hero-product -->
         </div><!-- /.container -->
       </section>

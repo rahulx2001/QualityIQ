@@ -438,6 +438,33 @@ body.nav-open {
         min-height: 48px;
     }
 
+    .hero-showcase__top {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 14px 16px;
+    }
+
+    .hero-showcase__caption {
+        text-align: center;
+        white-space: normal;
+    }
+
+    .hero-showcase__top .tab-toggle {
+        justify-content: center;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .hero-showcase__panels {
+        padding: 14px 14px 18px;
+    }
+
+    .hero-proof li {
+        padding: 0 12px;
+    }
+
     .tab-toggle {
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;

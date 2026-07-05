@@ -90,11 +90,11 @@
 }
 
 .hero-product {
-    padding-bottom: 32px;
+    padding-bottom: 0;
 }
 
-.hero-showcase-stage {
-    padding: 24px 24px 28px;
+.hero-showcase__panels {
+    padding: 18px 18px 22px;
 }
 
 .hero-headline {

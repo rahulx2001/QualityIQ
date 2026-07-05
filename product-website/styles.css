@@ -684,9 +684,11 @@ ol {
    ═══════════════════════════════════════════════════ */
 .hero {
     position: relative;
-    padding: 56px 0 0;
+    padding: 48px 0 56px;
     overflow: hidden;
-    background: var(--color-canvas-white);
+    background:
+        radial-gradient(ellipse 90% 60% at 50% -20%, rgba(94, 76, 255, 0.06) 0%, transparent 55%),
+        var(--color-canvas-white);
     border-bottom: 1px solid var(--color-ash-border);
 }
 
@@ -694,11 +696,11 @@ ol {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: 32px;
 }
 
 .hero-content {
-    max-width: 40rem;
+    max-width: 38rem;
     position: relative;
     z-index: 2;
 }
@@ -708,26 +710,48 @@ ol {
     z-index: 2;
     width: 100%;
     min-width: 0;
-    padding-bottom: 48px;
+    padding-bottom: 0;
 }
 
 .hero-showcase-stage {
     position: relative;
-    background-color: #f3f2f8;
+    background-color: #f5f4fa;
     background-image:
-        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(94, 76, 255, 0.14) 0%, transparent 55%),
-        radial-gradient(circle at 14% 10%, rgba(94, 76, 255, 0.1) 0%, transparent 44%),
-        radial-gradient(circle at 86% 90%, rgba(94, 76, 255, 0.06) 0%, transparent 40%),
-        radial-gradient(circle, rgba(39, 40, 53, 0.06) 1px, transparent 1px);
-    background-size: auto, auto, auto, 20px 20px;
-    border: 1px solid rgba(94, 76, 255, 0.14);
-    border-radius: 24px;
-    padding: 28px 24px 32px;
+        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(94, 76, 255, 0.1) 0%, transparent 60%),
+        radial-gradient(circle, rgba(39, 40, 53, 0.045) 1px, transparent 1px);
+    background-size: auto, 18px 18px;
+    border: 1px solid rgba(94, 76, 255, 0.12);
+    border-radius: 20px;
+    padding: 0;
     overflow: hidden;
     box-shadow:
         0 1px 2px rgba(39, 40, 53, 0.04),
-        0 32px 72px rgba(94, 76, 255, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        0 24px 56px rgba(94, 76, 255, 0.1);
+}
+
+.hero-showcase__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(94, 76, 255, 0.1);
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.hero-showcase__caption {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-steel-text);
+    white-space: nowrap;
+}
+
+.hero-showcase__panels {
+    padding: 20px 20px 24px;
 }
 
 .hero-showcase-stage::before {
@@ -772,9 +796,8 @@ ol {
 
 .hero-showcase-stage .hero-dashboard-card {
     margin-top: 0;
-    box-shadow:
-        0 1px 2px rgba(39, 40, 53, 0.04),
-        0 16px 40px rgba(39, 40, 53, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 8px 28px rgba(39, 40, 53, 0.06);
 }
 
 .hero-badge {
@@ -865,14 +888,29 @@ h1,
 .hero-proof {
     display: flex;
     flex-wrap: wrap;
-    gap: 24px 40px;
+    align-items: stretch;
+    gap: 0;
     list-style: none;
-    margin: 0 0 32px;
-    padding: 0;
+    margin: 0 0 28px;
+    padding: 14px 0;
+    border-top: 1px solid var(--color-ash-border);
+    border-bottom: 1px solid var(--color-ash-border);
 }
 
 .hero-proof li {
-    min-width: 100px;
+    flex: 1 1 100px;
+    min-width: 88px;
+    padding: 0 20px;
+    border-right: 1px solid var(--color-ash-border);
+}
+
+.hero-proof li:first-child {
+    padding-left: 0;
+}
+
+.hero-proof li:last-child {
+    border-right: none;
+    padding-right: 0;
 }
 
 .hero-proof__link {
@@ -952,12 +990,15 @@ h1,
 
 .hero .mosaic-art--hero {
     position: absolute;
-    top: 0;
-    right: 0;
-    width: min(280px, 30vw);
+    top: -8px;
+    right: max(0px, calc((100% - var(--container-max, 1200px)) / 2 - 24px));
+    width: min(300px, 32vw);
+    max-height: 420px;
     object-fit: contain;
     object-position: top right;
     z-index: 0;
+    opacity: 0.95;
+    pointer-events: none;
 }
 
 .mosaic-art--warm {
@@ -971,23 +1012,19 @@ h1,
 }
 
 /* ─── Hero product column overrides ─── */
-.hero-product .tab-toggle {
-    margin: 0 0 22px;
-    justify-content: center;
+.hero-showcase__top .tab-toggle {
+    margin: 0;
+    justify-content: flex-start;
 }
 
 .hero-product .tab-toggle-container {
     position: relative;
     display: inline-flex;
-    padding: 5px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.82);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(94, 76, 255, 0.1);
-    box-shadow:
-        0 1px 2px rgba(39, 40, 53, 0.05),
-        0 8px 24px rgba(94, 76, 255, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    padding: 4px;
+    border-radius: 12px;
+    background: rgba(39, 40, 53, 0.04);
+    border: 1px solid rgba(94, 76, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .hero-product .tab-toggle-indicator {
@@ -1008,12 +1045,21 @@ h1,
 .hero-product .tab-toggle-btn {
     position: relative;
     z-index: 1;
-    padding: 10px 24px;
+    padding: 9px 18px;
     font-size: 13px;
     font-weight: 500;
-    border-radius: 10px;
+    border-radius: 9px;
     color: var(--color-steel-text);
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, background 0.2s ease;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: var(--font-body);
+}
+
+.hero-product .tab-toggle-btn__label {
+    display: block;
+    white-space: nowrap;
 }
 
 .hero-product .tab-toggle-btn:hover {
