@@ -697,35 +697,6 @@ ol {
     gap: 36px;
 }
 
-@media (min-width: 1180px) {
-    .hero > .container {
-        display: grid;
-        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
-        align-items: start;
-        gap: 28px 44px;
-    }
-
-    .hero-content {
-        max-width: none;
-        padding-top: 8px;
-    }
-
-    .hero-headline {
-        font-size: clamp(44px, 4.2vw, 60px);
-        margin-bottom: 22px;
-    }
-
-    .hero-subtitle {
-        margin-bottom: 22px;
-    }
-
-    .hero-pixel-mosaic {
-        top: 0;
-        right: 0;
-        width: 180px;
-    }
-}
-
 .hero-content {
     max-width: 40rem;
     position: relative;
@@ -997,23 +968,6 @@ h1,
 .mosaic-art--cyan {
     width: min(170px, 20vw);
     opacity: 0.92;
-}
-
-.hero-pixel-mosaic {
-    position: absolute;
-    top: -16px;
-    right: -8px;
-    width: 168px;
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 5px;
-    z-index: 0;
-    pointer-events: none;
-}
-
-.hero-pixel-mosaic .px {
-    border-radius: 3px;
-    aspect-ratio: 1 / 1;
 }
 
 /* ─── Hero product column overrides ─── */
