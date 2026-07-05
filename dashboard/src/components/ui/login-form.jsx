@@ -214,15 +214,24 @@ export function SmokeyBackground({
   );
 }
 
-export function LoginForm({ onLoginSuccess }) {
+export function LoginForm({
+  onLoginSuccess,
+  title = "Welcome Back",
+  subtitle = "Sign in to continue",
+  signupHref = "#",
+  signupLabel = "Don't have an account?",
+  signupLinkText = "Sign Up",
+}) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (onLoginSuccess) {
-      onLoginSuccess();
-    }
+  const completeLogin = (e) => {
+    if (e?.preventDefault) e.preventDefault();
+    if (!email.trim() || !password) return;
+    onLoginSuccess?.({
+      email: email.trim(),
+      name: email.trim().split("@")[0],
+    });
   };
 
   return (
@@ -235,13 +244,13 @@ export function LoginForm({ onLoginSuccess }) {
           className="text-white"
           style={{ fontSize: "28px", fontWeight: "800", marginBottom: "8px" }}
         >
-          Welcome Back
+          {title}
         </h2>
         <p className="text-secondary" style={{ fontSize: "13px" }}>
-          Sign in to continue
+          {subtitle}
         </p>
       </div>
-      <form className="space-y-8" onSubmit={handleSubmit}>
+      <form className="space-y-8" onSubmit={completeLogin}>
         {/* Email Input with Animated Label */}
         <div className="floating-group">
           <input
@@ -353,7 +362,7 @@ export function LoginForm({ onLoginSuccess }) {
         {/* Google Login Button */}
         <button
           type="button"
-          onClick={handleSubmit}
+          onClick={completeLogin}
           className="w-full flex items-center justify-center py-2.5 px-4 bg-white/90 hover:bg-white rounded-lg text-gray-700 font-semibold focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 focus:ring-blue-500 transition-all duration-300"
           style={{
             width: "100%",
@@ -406,13 +415,13 @@ export function LoginForm({ onLoginSuccess }) {
           textAlign: "center",
         }}
       >
-        Don't have an account?{" "}
+        {signupLabel}{" "}
         <a
-          href="#"
+          href={signupHref}
           className="font-semibold text-blue-400 hover:text-blue-300 transition"
           style={{ color: "var(--vui-blue)", fontWeight: "700" }}
         >
-          Sign Up
+          {signupLinkText}
         </a>
       </p>
     </div>

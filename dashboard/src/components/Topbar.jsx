@@ -1,109 +1,162 @@
-import { Fragment } from 'react';
+import { Fragment, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useHealth, useMlStatus } from "../hooks";
+import { clearSession, getSession, sessionInitials } from "../lib/authSession";
+import { getLoginUrl } from "../lib/routerBasename";
 
-const breadcrumbsMap = {
-    overview: ["Dashboards", "Default"],
-    crm: ["Dashboards", "CRM"],
-    profile: ["Pages", "Profile", "Overview"],
-    "profile-projects": ["Pages", "Profile", "All Projects"],
-    "new-user": ["Pages", "Users", "New User"],
-    "user-reports": ["Pages", "Users", "Reports"],
-    "account-settings": ["Pages", "Account", "Settings"],
-    billing: ["Pages", "Account", "Billing"],
-    invoice: ["Pages", "Account", "Invoice"],
-    "projects-general": ["Pages", "Projects", "General"],
-    timeline: ["Pages", "Projects", "Timeline"],
-    "new-project": ["Pages", "Projects", "New Project"],
-    pricing: ["Pages", "Pricing"],
-    rtl: ["Pages", "RTL"],
-    widgets: ["Pages", "Widgets"],
-    charts: ["Pages", "Charts"],
-    alerts: ["Pages", "Anomaly Alerts"],
-    clusters: ["Pages", "Issue Clusters"],
-    predictor: ["Pages", "Severity Predictor"],
-    rca: ["Pages", "Root Cause Analysis"],
-    connect: ["Pages", "Data Connect"],
-    notifications: ["Pages", "Notifications"],
-    kanban: ["Applications", "Kanban"],
-    wizard: ["Applications", "Wizard"],
-    datatables: ["Applications", "DataTables"],
-    calendar: ["Applications", "Calendar"],
-    "signin-basic": ["Authentication", "Sign In", "Basic"],
-    "signin-cover": ["Authentication", "Sign In", "Cover"],
-    "signin-illustration": ["Authentication", "Sign In", "Illustration"],
-    "signup-basic": ["Authentication", "Sign Up", "Basic"],
-    "signup-cover": ["Authentication", "Sign Up", "Cover"],
-    "signup-illustration": ["Authentication", "Sign Up", "Illustration"],
-    "reset-password": ["Authentication", "Reset Password"]
-};
+function useCrumbs() {
+  const loc = useLocation();
+  const map = {
+    "/brief": ["Dashboards", "Default"],
+    "/triage": ["Applications", "Investigations"],
+    "/quality": ["Applications", "Defect Clusters"],
+    "/health": ["Applications", "Anomaly Detection"],
+    "/tech": ["Applications", "Tech Brief"],
+    "/agents": ["Operator", "Agent Console"],
+    "/ledger": ["Analysis", "Root Cause Reports"],
+    "/ml": ["Operator", "ML Runtime"],
+    "/kg": ["Analysis", "Knowledge Graph"],
+    "/login": ["Account", "Sign In"],
+    "/signup": ["Account", "Sign Up"],
+  };
+  const base = loc.pathname.replace(/\/[^/]+$/, "") || loc.pathname;
+  const trail = map[loc.pathname] || map[base] || ["Dashboards", "Default"];
+  if (loc.pathname.startsWith("/tech/")) {
+    return ["Applications", "Tech Brief", decodeURIComponent(loc.pathname.split("/").pop())];
+  }
+  return trail;
+}
 
-const Topbar = ({ currentSection, onNavigate, onMenuToggle, searchQuery, onSearchChange }) => {
-    // Get breadcrumbs path
-    const path = breadcrumbsMap[currentSection] || ["Dashboards", "Default"];
+function MlStatusDot() {
+  const ml = useMlStatus();
+  const data = ml.data;
+  if (!data) return <span className="ml-dot ml-dot-pending" title="ML status loading" />;
+  const allRules = Object.values(data).every(
+    (v) =>
+      v.active_implementation.includes("rules") ||
+      v.active_implementation.includes("hash"),
+  );
+  if (allRules) return <span className="ml-dot ml-dot-rules" title="Rules fallback" />;
+  return <span className="ml-dot ml-dot-live" title="ML live" />;
+}
 
-    const handleSignAction = () => {
-        onNavigate('signin-basic');
-    };
+export function Topbar({ onMenuToggle, searchQuery, onSearchChange, onOpenCopilot }) {
+  const crumbs = useCrumbs();
+  const health = useHealth();
+  const navigate = useNavigate();
+  const apiOnline = health.data?.status === "ok";
+  const [session, setSession] = useState(() => getSession());
 
-    return (
-        <header className="topbar">
-            <div className="topbar-left">
-                <nav className="topbar-breadcrumb" id="topbar-breadcrumbs">
-                    <i className="fas fa-house"></i>
-                    {path.map((crumb, idx) => (
-                        <Fragment key={idx}>
-                            <span>/</span>
-                            <span className={idx === path.length - 1 ? 'bc-current' : ''}>{crumb}</span>
-                        </Fragment>
-                    ))}
-                </nav>
-                <strong className="topbar-title">{path[path.length - 1]}</strong>
-            </div>
-            <button className="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" onClick={onMenuToggle}>
-                <i className="fas fa-bars"></i>
+  function goToLogin() {
+    const external = getLoginUrl();
+    if (external) {
+      window.location.assign(external);
+      return;
+    }
+    navigate("/login");
+  }
+
+  function openSignIn() {
+    goToLogin();
+  }
+
+  function signOut() {
+    clearSession();
+    setSession(getSession());
+    goToLogin();
+  }
+
+  function submitSearch() {
+    const q = searchQuery?.trim();
+    if (!q) return;
+    if (onOpenCopilot) {
+      onOpenCopilot(q);
+      onSearchChange?.("");
+      return;
+    }
+    navigate(`/brief`);
+  }
+
+  return (
+    <header className="topbar">
+      <div className="topbar-left">
+        <nav className="topbar-breadcrumb" id="topbar-breadcrumbs" aria-label="Breadcrumb">
+          {crumbs.map((crumb, idx) => (
+            <Fragment key={crumb}>
+              {idx === 0 ? <span className="bc-home" aria-hidden="true" /> : null}
+              {idx > 0 ? <span>/</span> : null}
+              <span className={idx === crumbs.length - 1 ? "bc-current" : ""}>{crumb}</span>
+            </Fragment>
+          ))}
+        </nav>
+        <strong className="topbar-title">{crumbs[crumbs.length - 1]}</strong>
+      </div>
+
+      <button
+        className="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation"
+        onClick={onMenuToggle}
+      >
+        <span className="menu-toggle-bars" aria-hidden="true" />
+      </button>
+
+      <div className="topbar-search">
+        <SearchIcon />
+        <input
+          type="search"
+          placeholder="Ask SkewAI or search recalls…"
+          aria-label="Ask SkewAI"
+          value={searchQuery || ""}
+          onChange={(e) => onSearchChange?.(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") submitSearch();
+          }}
+        />
+        <kbd className="topbar-search-kbd" aria-hidden="true">
+          ↵
+        </kbd>
+      </div>
+
+      <div className="topbar-actions">
+        <Link to="/ml" className="topbar-link" title="ML runtime status">
+          <MlStatusDot />
+          <span>{apiOnline ? "API online" : "API offline"}</span>
+        </Link>
+
+        {session ? (
+          <>
+            <span className="topbar-user-name" title={session.email}>
+              {session.name || session.email}
+            </span>
+            <button type="button" className="topbar-signin topbar-signin--ghost" onClick={signOut}>
+              Sign out
             </button>
-            <div className="topbar-search">
-                <i className="fas fa-search"></i>
-                <input 
-                    type="search" 
-                    placeholder="Type here..." 
-                    aria-label="Search tickets" 
-                    value={searchQuery || ''}
-                    onChange={(e) => {
-                        if (onSearchChange) {
-                            onSearchChange(e.target.value);
-                        }
-                    }}
-                />
-            </div>
-            <div className="topbar-actions">
-                <button 
-                    className="topbar-link" 
-                    id="topbarSignInBtn" 
-                    type="button"
-                    onClick={handleSignAction}
-                >
-                    <i className="fas fa-circle-user"></i>
-                    <span id="signInText">Sign In</span>
-                </button>
-            </div>
-            <button 
-                className="topbar-icon" 
-                type="button" 
-                aria-label="Settings"
-                onClick={() => onNavigate('account-settings')}
-            >
-                <i className="fas fa-gear"></i>
+            <span className="topbar-avatar" title={session.email} aria-hidden="true">
+              {sessionInitials(session)}
+            </span>
+          </>
+        ) : (
+          <>
+            <button type="button" className="topbar-signin" onClick={openSignIn}>
+              Sign In
             </button>
-            <button 
-                className="topbar-icon" 
-                type="button" 
-                aria-label="Notifications"
-                onClick={() => onNavigate('notifications')}
-            >
-                <i className="fas fa-bell"></i>
-            </button>
-        </header>
-    );
-};
+            <span className="topbar-avatar" title="Guest demo" aria-hidden="true">
+              RS
+            </span>
+          </>
+        )}
+      </div>
+    </header>
+  );
+}
 
-export default Topbar;
+function SearchIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" />
+      <path d="M20 20L16 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}

@@ -13,6 +13,10 @@
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -20,33 +24,27 @@
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="layout-rhythm.css">
 </head>
 
 <body>
-
-  <!-- Announcement Bar -->
-  <div class="announcement-bar">
-    🚀 AI-powered root cause analysis for manufacturing teams.
-    <a href="signup.html">Get started free</a>
-  </div>
-
   <div class="page-shell">
 
     <!-- Navigation -->
     <header class="site-nav" id="site-nav">
       <div class="nav-inner">
-        <a class="nav-brand" href="#">
-          <span class="nav-brand-icon">
-            <img src="assets/qualityiq-mark.svg" width="16" height="16" alt="" aria-hidden="true">
-          </span>
-          <span>QualityIQ</span>
+        <a class="nav-brand" href="index.html">
+          <span class="nav-brand-icon" aria-hidden="true"><img src="assets/rootskew-logo-star.svg" width="28" height="28" alt=""></span>
+          <span class="nav-brand-wordmark">RootSkew</span>
+          <span class="nav-brand-divider" aria-hidden="true"></span>
         </a>
 
         <nav class="nav-links" id="nav-links" aria-label="Main navigation">
-          <a href="#features">Product</a>
+          <a href="#capabilities">Product</a>
+          <a href="#askskew">AskSkew</a>
           <a href="#pricing">Pricing</a>
           <a href="#case-studies">Customers</a>
-          <a href="#workflow">Resources</a>
+          <a href="#workflow">How it works</a>
           <div class="nav-drawer-actions">
             <a class="btn btn--primary btn--sm" href="signup.html">Start for free</a>
             <a class="btn btn--ghost btn--sm" href="demo.html">Book a demo</a>
@@ -66,12 +64,13 @@
     </header>
 
 
-    <main>
+    <main id="main-content">
 
       <!-- Hero -->
       <section class="hero" id="hero">
         <div class="container">
-          <div class="hero-pixel-mosaic" id="hero-pixel-mosaic" aria-hidden="true"></div>
+          <img class="mosaic-art mosaic-art--hero" src="assets/mosaic-hero.png" width="452" height="560" alt=""
+          aria-hidden="true">
 
           <div class="hero-content">
             <h1 class="hero-headline">
@@ -85,15 +84,18 @@
 
             <div class="btn-group">
               <a class="btn btn--violet btn--lg" href="signup.html">Start for free</a>
-              <a class="btn btn--ghost btn--lg" href="dashboard/">Try live demo</a>
+              <a class="btn btn--ghost btn--lg" href="dashboard/brief">Try live demo</a>
+            </div>
             </div>
           </div>
 
           <div class="hero-product">
             <div class="tab-toggle">
-              <div class="tab-toggle-container">
-                <button class="tab-toggle-btn active" data-tab="engineers">For quality engineers</button>
-                <button class="tab-toggle-btn" data-tab="leaders">For operations leaders</button>
+              <div class="tab-toggle-container" role="tablist" aria-label="Dashboard audience">
+                <button type="button" class="tab-toggle-btn active" data-tab="engineers" role="tab"
+                  aria-selected="true" aria-controls="tab-engineers" id="tab-btn-engineers">For quality engineers</button>
+                <button type="button" class="tab-toggle-btn" data-tab="leaders" role="tab"
+                  aria-selected="false" aria-controls="tab-leaders" id="tab-btn-leaders">For operations leaders</button>
               </div>
             </div>
 
@@ -270,13 +272,13 @@
       </section>
 
 
-      <!-- Big heading + Agentic — Lightdash "What modern BI should look like" block -->
-      <section class="platform-spotlight" id="features">
+      <!-- Big Heading -->
+      <section class="big-heading-section" id="features">
         <div class="section-pixel section-pixel--bottom-right" aria-hidden="true">
-          <span class="pixel-icon"><span></span><span></span><span></span><span></span></span>
+          <img class="mosaic-art mosaic-art--warm" src="assets/mosaic-warm.png" width="324" height="322" alt="">
         </div>
 
-        <div class="container platform-spotlight__heading">
+        <div class="container">
           <h2 class="big-heading">What modern quality intelligence should look like<svg class="pixel-glyph"
               viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <rect class="pg-b" x="6" y="0" width="2" height="2" />
@@ -290,8 +292,13 @@
               <rect class="pg-b" x="6" y="12" width="2" height="2" />
             </svg></h2>
         </div>
+      </section>
 
-        <div class="container platform-spotlight__card">
+      <hr class="section-divider">
+
+      <!-- Agentic AI -->
+      <section class="agentic-section">
+        <div class="container agentic-section__inner">
           <div class="agentic-card">
             <div class="agentic-content">
               <h2 class="stacked-heading" style="font-size:48px;margin-bottom:24px;">
@@ -315,18 +322,21 @@
                 <a class="btn" href="#ai">Learn about Quality AI</a>
               </div>
 
-              <div class="agentic-tabs">
-                <button class="agentic-tab active" data-agentic="agents">
+              <div class="agentic-tabs" role="tablist" aria-label="AI capabilities">
+                <button type="button" class="agentic-tab active" data-agentic="agents" role="tab"
+                  aria-selected="true" aria-controls="agentic-pane-agents" id="agentic-tab-agents">
                   <div class="agentic-tab-title">Use AI to cluster defects</div>
                   <div class="agentic-tab-desc">Semantic clustering groups similar complaints regardless of phrasing,
                     powered by sentence transformers and DBSCAN.</div>
                 </button>
-                <button class="agentic-tab" data-agentic="answers">
+                <button type="button" class="agentic-tab" data-agentic="answers" role="tab"
+                  aria-selected="false" aria-controls="agentic-pane-answers" id="agentic-tab-answers">
                   <div class="agentic-tab-title">Get instant root cause analysis</div>
-                  <div class="agentic-tab-desc">Ask questions in plain English. Claude 3.5 Sonnet generates structured,
+                  <div class="agentic-tab-desc">Ask questions in plain English. Claude generates structured,
                     data-backed answers from your quality data.</div>
                 </button>
-                <button class="agentic-tab" data-agentic="trust">
+                <button type="button" class="agentic-tab" data-agentic="trust" role="tab"
+                  aria-selected="false" aria-controls="agentic-pane-trust" id="agentic-tab-trust">
                   <div class="agentic-tab-title">Trust your quality metrics from day one</div>
                   <div class="agentic-tab-desc">Every query runs through validated statistical models. Isolation Forest,
                     XGBoost, and DBSCAN ensure accuracy.</div>
@@ -338,7 +348,8 @@
               <p class="agentic-preview-label"><span class="agentic-preview-label__dot" aria-hidden="true"></span>Live preview — updates when you pick an option above</p>
               <div class="agentic-preview__dots" aria-hidden="true"></div>
               <!-- Pane 1: agents (Use AI to cluster defects) -->
-              <div class="agentic-preview-pane active" data-pane="agents">
+              <div class="agentic-preview-pane active" data-pane="agents" id="agentic-pane-agents" role="tabpanel"
+                aria-labelledby="agentic-tab-agents">
                 <div class="hero-dashboard-card" style="width:100%;margin-top:16px;">
                   <div class="hero-dashboard-chrome">
                     <span class="chrome-dot chrome-dot--red"></span>
@@ -441,7 +452,8 @@
               </div>
 
               <!-- Pane 2: answers (Get instant root cause analysis) -->
-              <div class="agentic-preview-pane" data-pane="answers">
+              <div class="agentic-preview-pane" data-pane="answers" id="agentic-pane-answers" role="tabpanel"
+                aria-labelledby="agentic-tab-answers">
                 <div class="hero-dashboard-card" style="width:100%;margin-top:16px;">
                   <div class="hero-dashboard-chrome">
                     <span class="chrome-dot chrome-dot--red"></span>
@@ -520,7 +532,8 @@
               </div>
 
               <!-- Pane 3: trust (Trust your quality metrics from day one) -->
-              <div class="agentic-preview-pane" data-pane="trust">
+              <div class="agentic-preview-pane" data-pane="trust" id="agentic-pane-trust" role="tabpanel"
+                aria-labelledby="agentic-tab-trust">
                 <div class="hero-dashboard-card" style="width:100%;margin-top:16px;">
                   <div class="hero-dashboard-chrome">
                     <span class="chrome-dot chrome-dot--red"></span>
@@ -600,7 +613,7 @@
         <div class="container">
           <div class="section-header--centered">
             <span class="eyebrow">Capabilities</span>
-            <h2>Everything You Need to Power Quality Intelligence<svg class="pixel-glyph" viewBox="0 0 14 14"
+            <h2>What Modern Quality Intelligence Should Look Like<svg class="pixel-glyph" viewBox="0 0 14 14"
                 fill="none" aria-hidden="true">
                 <rect class="pg-b" x="6" y="0" width="2" height="2" />
                 <rect class="pg-a" x="6" y="3" width="2" height="2" />
@@ -613,7 +626,7 @@
                 <rect class="pg-b" x="6" y="12" width="2" height="2" />
               </svg></h2>
             <p>Purpose-built intelligence tools that turn unstructured complaint data into clear, actionable defect
-              insights.</p>
+              insights — from ingestion through root cause synthesis.</p>
           </div>
 
           <div class="benefits-board">
@@ -709,7 +722,12 @@
          ═══════════════════════════════════════════════════ -->
       <section class="section section-module section-module--alt" id="product">
         <div class="container">
-          <div class="section-header--centered">
+          <div class="product-section-header">
+            <div class="section-pixel section-pixel--bottom-right" aria-hidden="true">
+              <img class="mosaic-art mosaic-art--cyan" src="assets/mosaic-cyan.png" width="326" height="322" alt="">
+            </div>
+
+            <div class="section-header--centered">
             <span class="eyebrow">Platform</span>
             <h2>A Command Center For Operational Excellence<svg class="pixel-glyph" viewBox="0 0 14 14" fill="none"
                 aria-hidden="true">
@@ -723,9 +741,8 @@
                 <rect class="pg-a" x="9" y="9" width="2" height="2" />
                 <rect class="pg-a" x="6" y="12" width="2" height="2" />
               </svg></h2>
-            <p>Explore defect clusters, anomaly spikes, and AI-generated root cause reports — all from a single
-              interactive
-              dashboard.</p>
+            <p>Explore defect clusters, anomaly spikes, and triage metrics — all from a single command-center dashboard.
+              Ask questions in the AskSkew section below.</p>
           </div>
 
           <div class="module-board module-board--showcase">
@@ -840,7 +857,7 @@
                   </div>
                   <div class="ai-panel-foot">
                     <img src="assets/qualityiq-mark.svg" width="10" height="10" alt="" aria-hidden="true">
-                    Powered by Claude 3.5 Sonnet
+                    Powered by Claude
                   </div>
                 </div>
               </div>
@@ -1052,6 +1069,429 @@
                 <span class="ai-stat__value">&lt;30s</span>
                 <span class="ai-stat__label">Structured answer latency</span>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ═══════════════════════════════════════════════════
+         ASKSKEW — Ask Data Agent (powered by Qubot)
+         ═══════════════════════════════════════════════════ -->
+      <section class="qubot-section" id="askskew">
+        <div class="container qubot-section__inner">
+          <div class="qubot-board">
+          <div class="qubot-card">
+            <div class="qubot-content">
+              <span class="eyebrow">AskSkew</span>
+              <p class="qubot-powered-by">Powered by <span>Qubot</span> architecture</p>
+              <h2 class="qubot-heading">
+                <span>Ask anything about</span>
+                <span>your quality data<svg class="pixel-glyph" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <rect class="pg-b" x="6" y="0" width="2" height="2" />
+                    <rect class="pg-a" x="6" y="3" width="2" height="2" />
+                    <rect class="pg-b" x="0" y="6" width="2" height="2" />
+                    <rect class="pg-a" x="3" y="6" width="2" height="2" />
+                    <rect class="pg-a" x="6" y="6" width="2" height="2" />
+                    <rect class="pg-a" x="9" y="6" width="2" height="2" />
+                    <rect class="pg-b" x="12" y="6" width="2" height="2" />
+                    <rect class="pg-a" x="6" y="9" width="2" height="2" />
+                    <rect class="pg-b" x="6" y="12" width="2" height="2" />
+                  </svg></span>
+              </h2>
+              <p class="qubot-lede">AskSkew is RootSkew's grounded analytics agent — route natural-language questions to
+                the right pipeline data, run multi-step investigation playbooks, and return cited answers. The database
+                computes the numbers; AI only narrates them.</p>
+
+              <div class="qubot-principle">
+                <span class="qubot-principle__dot" aria-hidden="true"></span>
+                Inspired by GitHub's internal Qubot architecture — rebuilt for quality intelligence on real NHTSA data.
+              </div>
+
+              <div class="qubot-tabs" role="tablist" aria-label="AskSkew capabilities">
+                <button type="button" class="qubot-tab active" data-qubot="omnibox" role="tab"
+                  aria-selected="true" aria-controls="qubot-pane-omnibox" id="qubot-tab-omnibox">
+                  <div class="qubot-tab-title">Ask Data omnibox</div>
+                  <div class="qubot-tab-desc">Type any quality question in the dashboard. AskSkew routes to the right
+                    retriever — counts, spikes, clusters, or backtest proof.</div>
+                </button>
+                <button type="button" class="qubot-tab" data-qubot="playbook" role="tab"
+                  aria-selected="false" aria-controls="qubot-pane-playbook" id="qubot-tab-playbook">
+                  <div class="qubot-tab-title">Multi-step investigation playbooks</div>
+                  <div class="qubot-tab-desc">Complex questions like "why did brakes spike before the recall?" trigger
+                    ordered playbook steps — not a single lookup.</div>
+                </button>
+                <button type="button" class="qubot-tab" data-qubot="digest" role="tab"
+                  aria-selected="false" aria-controls="qubot-pane-digest" id="qubot-tab-digest">
+                  <div class="qubot-tab-title">Proactive weekly digest</div>
+                  <div class="qubot-tab-desc">A scheduled agent runs fixed playbooks each week — what's spiking, what
+                    recalls landed, and lead-time scoreboard — without a human prompt.</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="qubot-preview">
+              <p class="qubot-preview-label">Preview — updates when you pick an option above</p>
+
+              <!-- Pane 1: Omnibox -->
+              <div class="qubot-preview-pane active" data-qubot-pane="omnibox" id="qubot-pane-omnibox" role="tabpanel"
+                aria-labelledby="qubot-tab-omnibox">
+                <div class="hero-dashboard-card" style="width:100%;">
+                  <div class="hero-dashboard-chrome">
+                    <span class="chrome-dot chrome-dot--red"></span>
+                    <span class="chrome-dot chrome-dot--yellow"></span>
+                    <span class="chrome-dot chrome-dot--green"></span>
+                    <span class="chrome-url">rootskew.ai/ask</span>
+                  </div>
+                  <div class="hero-dashboard-body qubot-pane-body qubot-pane-body--fill">
+                    <div class="qubot-omnibox ui-preview-static">
+                      <span class="qubot-omnibox__icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2">
+                          <circle cx="11" cy="11" r="8" />
+                          <path d="m21 21-4.35-4.35" />
+                        </svg>
+                      </span>
+                      <span class="qubot-omnibox__placeholder">Ask anything about your quality data…</span>
+                      <span class="qubot-omnibox__btn">Ask</span>
+                    </div>
+
+                    <div class="qubot-thread">
+                      <div class="qubot-bubble qubot-bubble--user">
+                        <span class="qubot-bubble__label">You</span>
+                        <p>What's spiking this month?</p>
+                      </div>
+                      <div class="qubot-bubble qubot-bubble--agent">
+                        <span class="qubot-bubble__label">AskSkew</span>
+                        <p><strong>3 components</strong> exceeded a <strong>3.2σ</strong> threshold in the last 30 days.
+                          Top spike: <code>brake pedal</code> on 2017–2019 Bolt EV models (+412% vs. baseline).</p>
+                        <div class="qubot-meta-row">
+                          <span class="qubot-chip">strategy: spike_scan</span>
+                          <span class="qubot-chip">depth: fast</span>
+                          <span class="qubot-chip qubot-chip--ok">4 citations verified</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="qubot-evidence-table">
+                      <div class="qubot-evidence-row qubot-evidence-row--head">
+                        <span>Component</span><span>Model</span><span>Z-score</span><span>Δ volume</span>
+                      </div>
+                      <div class="qubot-evidence-row">
+                        <span>Brake pedal</span><span>Bolt EV</span><span>4.1σ</span><span>+412%</span>
+                      </div>
+                      <div class="qubot-evidence-row">
+                        <span>Compressor noise</span><span>Fridge X200</span><span>3.6σ</span><span>+187%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pane 2: Playbook -->
+              <div class="qubot-preview-pane" data-qubot-pane="playbook" id="qubot-pane-playbook" role="tabpanel"
+                aria-labelledby="qubot-tab-playbook">
+                <div class="hero-dashboard-card" style="width:100%;">
+                  <div class="hero-dashboard-chrome">
+                    <span class="chrome-dot chrome-dot--red"></span>
+                    <span class="chrome-dot chrome-dot--yellow"></span>
+                    <span class="chrome-dot chrome-dot--green"></span>
+                    <span class="chrome-url">rootskew.ai/playbook</span>
+                  </div>
+                  <div class="hero-dashboard-body qubot-pane-body qubot-pane-body--fill">
+                    <div class="qubot-playbook-head">
+                      <span class="qubot-playbook-id">spike_before_recall</span>
+                      <span class="qubot-playbook-depth">depth: deep · 4 steps</span>
+                    </div>
+
+                    <div class="qubot-steps">
+                      <div class="qubot-step qubot-step--done">
+                        <span class="qubot-step__num">01</span>
+                        <div>
+                          <strong>locate_recall</strong>
+                          <span>Found NHTSA campaign · first alert May 12</span>
+                        </div>
+                      </div>
+                      <div class="qubot-step qubot-step--done">
+                        <span class="qubot-step__num">02</span>
+                        <div>
+                          <strong>pre_recall_spikes</strong>
+                          <span>90-day window · brake complaints +318%</span>
+                        </div>
+                      </div>
+                      <div class="qubot-step qubot-step--done">
+                        <span class="qubot-step__num">03</span>
+                        <div>
+                          <strong>cluster_themes</strong>
+                          <span>Dominant theme: soft / spongy pedal feel</span>
+                        </div>
+                      </div>
+                      <div class="qubot-step qubot-step--active">
+                        <span class="qubot-step__num">04</span>
+                        <div>
+                          <strong>similar_complaints</strong>
+                          <span>Sampling 5 representative ODI records…</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="qubot-bubble qubot-bubble--agent">
+                      <span class="qubot-bubble__label">AskSkew · narrative synthesis</span>
+                      <p>Complaint volume for <code>brake pedal</code> on Bolt EV rose <strong>51 days before</strong>
+                        the official recall. Evidence cites ODI <strong>11488201</strong>, <strong>11490112</strong> —
+                        verified against warehouse IDs.</p>
+                      <div class="qubot-meta-row">
+                        <span class="qubot-chip">playbook: spike_before_recall</span>
+                        <span class="qubot-chip qubot-chip--ok">citations repaired · 1 retry</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pane 3: Digest -->
+              <div class="qubot-preview-pane" data-qubot-pane="digest" id="qubot-pane-digest" role="tabpanel"
+                aria-labelledby="qubot-tab-digest">
+                <div class="hero-dashboard-card" style="width:100%;">
+                  <div class="hero-dashboard-chrome">
+                    <span class="chrome-dot chrome-dot--red"></span>
+                    <span class="chrome-dot chrome-dot--yellow"></span>
+                    <span class="chrome-dot chrome-dot--green"></span>
+                    <span class="chrome-url">reports/askskew/digest_2026-W26.md</span>
+                  </div>
+                  <div class="hero-dashboard-body qubot-pane-body qubot-pane-body--fill">
+                    <div class="qubot-digest">
+                      <div class="qubot-digest__head">
+                        <span class="qubot-digest__id">weekly_digest · W26</span>
+                        <span class="qubot-digest__meta">proactive agent · Sun 06:00 UTC</span>
+                      </div>
+
+                      <p class="qubot-digest__section-label">What's spiking</p>
+                      <div class="qubot-digest__steps">
+                        <div class="qubot-digest__step qubot-digest__step--critical">
+                          <span class="qubot-digest__step-num">01</span>
+                          <div>
+                            <strong>Brake pedal</strong>
+                            <span>Bolt EV · +412% vs baseline</span>
+                          </div>
+                          <span class="qubot-digest__step-badge">4.1σ</span>
+                        </div>
+                        <div class="qubot-digest__step qubot-digest__step--warn">
+                          <span class="qubot-digest__step-num">02</span>
+                          <div>
+                            <strong>Compressor noise</strong>
+                            <span>Fridge X200 · +187% vs baseline</span>
+                          </div>
+                          <span class="qubot-digest__step-badge">3.6σ</span>
+                        </div>
+                      </div>
+
+                      <div class="qubot-digest__split">
+                        <div class="qubot-digest__panel qubot-digest__panel--accent">
+                          <span class="qubot-digest__panel-label">Recalls early</span>
+                          <strong class="qubot-digest__panel-title">Campaign 22V123</strong>
+                          <span class="qubot-digest__panel-stat"><em>51</em> days lead · 4/6 hits</span>
+                        </div>
+                        <div class="qubot-digest__panel">
+                          <span class="qubot-digest__panel-label">New clusters</span>
+                          <div class="qubot-digest__mini-row">
+                            <span>Cluster 47 · WiFi OTA</span>
+                            <strong>612</strong>
+                          </div>
+                          <div class="qubot-digest__mini-row qubot-digest__mini-row--muted">
+                            <span>Cluster 12 · Bearing</span>
+                            <strong>154</strong>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="qubot-digest__summary">
+                        <div class="qubot-digest__mix-bar" aria-hidden="true">
+                          <span class="qubot-digest__mix-fast" style="width: 62%;"></span>
+                          <span class="qubot-digest__mix-deep" style="width: 38%;"></span>
+                        </div>
+                        <p class="qubot-digest__summary-text">62% fast · 38% deep · <strong>$0.14</strong> cost · 2
+                          refused · 41 questions</p>
+                      </div>
+
+                      <div class="qubot-bubble qubot-bubble--agent qubot-digest__note">
+                        <span class="qubot-bubble__label">AskSkew · digest synthesis</span>
+                        <p>Proactive run completed — markdown artifact saved to <code>reports/askskew/digest_2026-W26.md</code>
+                          with cited ODI evidence and backtest proof.</p>
+                      </div>
+
+                      <div class="qubot-meta-row">
+                        <span class="qubot-chip">scheduled · GitHub Action</span>
+                        <span class="qubot-chip">artifact: markdown report</span>
+                        <span class="qubot-chip qubot-chip--ok">shareable finding</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="qubot-stats" aria-label="AskSkew capabilities">
+            <div class="qubot-stat">
+              <span class="qubot-stat__value">Fast / Deep</span>
+              <span class="qubot-stat__label">Router picks query profile — recent views or full-history scans</span>
+            </div>
+            <div class="qubot-stat">
+              <span class="qubot-stat__value">Cited</span>
+              <span class="qubot-stat__label">Every answer links ODI numbers &amp; recall IDs from the warehouse</span>
+            </div>
+            <div class="qubot-stat">
+              <span class="qubot-stat__value">Refusal</span>
+              <span class="qubot-stat__label">Out-of-scope questions blocked before synthesis — no hallucinated metrics</span>
+            </div>
+            <div class="qubot-stat">
+              <span class="qubot-stat__value">Eval gate</span>
+              <span class="qubot-stat__label">Context lint + CI regression check before every context change</span>
+            </div>
+          </div>
+          </div>
+
+          <!-- Qubot architecture — Lightdash-style semantic layer diagram -->
+          <div class="qubot-arch fade-up">
+            <div class="qubot-arch__header">
+              <span class="eyebrow">Architecture</span>
+              <h3 class="qubot-arch__title">A grounded context layer you can trust</h3>
+              <p class="qubot-arch__lede">Like an open semantic layer for BI — but built for quality intelligence. Every
+                question routes through governed context, parameterized retrievers, and citation verification before
+                any answer reaches the dashboard.</p>
+            </div>
+
+            <div class="qubot-arch__diagram">
+            <div class="qubot-arch__canvas">
+              <svg class="qubot-arch__wires" viewBox="0 0 1100 420" fill="none" aria-hidden="true"
+                preserveAspectRatio="none">
+                <path d="M195 95 H320" stroke="#CDD2D9" stroke-width="1.5" stroke-dasharray="5 4" />
+                <path d="M480 95 H600" stroke="#CDD2D9" stroke-width="1.5" stroke-dasharray="5 4" />
+                <path d="M760 95 H880" stroke="#CDD2D9" stroke-width="1.5" stroke-dasharray="5 4" />
+                <path d="M350 200 V280" stroke="#CDD2D9" stroke-width="1.5" stroke-dasharray="5 4" />
+                <path d="M550 200 V280" stroke="#5E4CFF" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.55" />
+                <path d="M750 200 V280" stroke="#CDD2D9" stroke-width="1.5" stroke-dasharray="5 4" />
+                <path d="M200 330 H900" stroke="#CDD2D9" stroke-width="1.5" stroke-dasharray="5 4" />
+                <polygon points="318,95 312,92 312,98" fill="#CDD2D9" />
+                <polygon points="598,95 592,92 592,98" fill="#CDD2D9" />
+                <polygon points="878,95 872,92 872,98" fill="#CDD2D9" />
+              </svg>
+
+              <div class="qubot-arch__row qubot-arch__row--actors">
+                <div class="qubot-arch__actor">
+                  <span class="qubot-arch__actor-icon" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M3 14c0-3 2.2-5 5-5s5 2 5 5" stroke="currentColor" stroke-width="1.5"/></svg>
+                  </span>
+                  <span class="qubot-arch__actor-label">Quality analyst</span>
+                </div>
+                <div class="qubot-arch__actor">
+                  <span class="qubot-arch__actor-icon" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 4v4l2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </span>
+                  <span class="qubot-arch__actor-label">Weekly scheduler</span>
+                </div>
+              </div>
+
+              <div class="qubot-arch__row qubot-arch__row--main">
+                <article class="qubot-arch__column">
+                  <header class="qubot-arch__col-head">
+                    <span class="qubot-arch__col-eyebrow">Context layer</span>
+                    <h4>context/</h4>
+                  </header>
+                  <div class="qubot-arch__stack">
+                    <div class="qubot-arch__layer qubot-arch__layer--bronze">
+                      <span>bronze/</span>
+                      <small>schemas · grain · PK</small>
+                    </div>
+                    <div class="qubot-arch__layer qubot-arch__layer--silver">
+                      <span>silver/</span>
+                      <small>examples · filters · entities</small>
+                    </div>
+                    <div class="qubot-arch__layer qubot-arch__layer--gold">
+                      <span>gold/</span>
+                      <small>metrics · glossary · caveats</small>
+                    </div>
+                  </div>
+                  <div class="qubot-arch__mini-node">context_lint.py · eval gate</div>
+                </article>
+
+                <article class="qubot-arch__column qubot-arch__column--agent">
+                  <header class="qubot-arch__col-head">
+                    <span class="qubot-arch__col-eyebrow">Agent core</span>
+                    <h4>Qubot agent</h4>
+                  </header>
+                  <div class="qubot-arch__agent-grid">
+                    <div class="qubot-arch__agent-cell">policy.py<span>refusal gate</span></div>
+                    <div class="qubot-arch__agent-cell qubot-arch__agent-cell--accent">router.py<span>fast / deep</span>
+                    </div>
+                    <div class="qubot-arch__agent-cell">playbooks.py<span>multi-step</span></div>
+                    <div class="qubot-arch__agent-cell qubot-arch__agent-cell--accent">synthesize.py<span>verify +
+                        repair</span></div>
+                  </div>
+                  <div class="qubot-arch__mini-node">session.py · 1-hop follow-up</div>
+                </article>
+
+                <article class="qubot-arch__column">
+                  <header class="qubot-arch__col-head">
+                    <span class="qubot-arch__col-eyebrow">Warehouse</span>
+                    <h4>nhtsa.duckdb</h4>
+                  </header>
+                  <div class="qubot-arch__retriever-list">
+                    <div class="qubot-arch__retriever qubot-arch__retriever--fast">v_recent_90d_*<span>fast path</span>
+                    </div>
+                    <div class="qubot-arch__retriever">sql_aggregate</div>
+                    <div class="qubot-arch__retriever">recent_spikes</div>
+                    <div class="qubot-arch__retriever">cluster_themes</div>
+                    <div class="qubot-arch__retriever">similar_complaints</div>
+                    <div class="qubot-arch__retriever qubot-arch__retriever--accent">backtest_proof</div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="qubot-arch__row qubot-arch__row--outputs">
+                <div class="qubot-arch__output-group">
+                  <span class="qubot-arch__output-label">Inputs</span>
+                  <div class="qubot-arch__output-chips">
+                    <span>Omnibox</span><span>POST /api/ask</span><span>CLI</span><span>digest.py</span>
+                  </div>
+                </div>
+                <div class="qubot-arch__output-arrow" aria-hidden="true">→</div>
+                <div class="qubot-arch__output-group qubot-arch__output-group--accent">
+                  <span class="qubot-arch__output-label">Outputs</span>
+                  <div class="qubot-arch__output-chips">
+                    <span>Cited JSON answer</span><span>reports/qubot/*.md</span><span>Datadog metrics</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="qubot-arch__explain">
+              <article class="qubot-arch__explain-card">
+                <span class="qubot-arch__explain-num">01</span>
+                <h5>Context as code</h5>
+                <p>Bronze, silver, and gold markdown files define schemas, example questions, and metric formulas —
+                  versioned in-repo like a semantic layer.</p>
+              </article>
+              <article class="qubot-arch__explain-card">
+                <span class="qubot-arch__explain-num">02</span>
+                <h5>Route, don't guess</h5>
+                <p>The router picks strategy and depth (fast recent views vs. deep history), then runs playbooks for
+                  multi-step investigations.</p>
+              </article>
+              <article class="qubot-arch__explain-card">
+                <span class="qubot-arch__explain-num">03</span>
+                <h5>Retrieve safely</h5>
+                <p>Parameterized retrievers query DuckDB directly — no free-form SQL from the LLM. Numbers come from
+                  the warehouse.</p>
+              </article>
+              <article class="qubot-arch__explain-card">
+                <span class="qubot-arch__explain-num">04</span>
+                <h5>Verify before ship</h5>
+                <p>Synthesis cites ODI numbers and recall IDs, repairs once on failure, and refuses honestly when
+                  evidence is insufficient.</p>
+              </article>
+            </div>
             </div>
           </div>
         </div>
@@ -1325,7 +1765,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
           </div>
 
           <div class="case-board">
-            <article class="case-cell">
+            <article class="case-cell" id="case-manufacturing">
               <div class="case-cell__icon" aria-hidden="true">
                 <svg viewBox="0 0 32 32" fill="none">
                   <rect x="9" y="9" width="14" height="14" rx="2" fill="#C8CCF3" stroke="#272835" stroke-width="2" />
@@ -1351,7 +1791,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
               </div>
             </article>
 
-            <article class="case-cell">
+            <article class="case-cell" id="case-iot">
               <div class="case-cell__icon" aria-hidden="true">
                 <svg viewBox="0 0 32 32" fill="none">
                   <path d="M5 13a16 16 0 0 1 22 0" stroke="#C8CCF3" stroke-width="2.5" stroke-linecap="round" />
@@ -1386,8 +1826,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
       <section class="quotes-section section-module section-module--alt">
         <div class="quotes-section__dots" aria-hidden="true"></div>
 
-        <div class="container">
-          <div class="quotes-section__header">
+        <div class="quotes-section__header">
             <div class="quotes-pixel-icon" aria-hidden="true">
             <svg width="48" height="48" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect x="4" y="2" width="2" height="2" fill="#8B6914" />
@@ -1415,10 +1854,8 @@ print(f"Loaded {len(df)} records from DuckDB.")
             <span class="quotes-heading-line">Things you won't hear</span>
             <span class="quotes-heading-line quotes-heading-line--muted">anymore</span>
           </h2>
-          </div>
         </div>
 
-        <div class="quotes-marquee-stage">
         <!-- Row 1: scrolls left → right -->
         <div class="quotes-marquee quotes-marquee--ltr">
           <div class="quotes-marquee__track">
@@ -1576,7 +2013,6 @@ print(f"Loaded {len(df)} records from DuckDB.")
             </div>
           </div>
         </div>
-        </div><!-- /.quotes-marquee-stage -->
       </section>
 
 
@@ -1819,7 +2255,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
       <div class="container">
         <!-- Newsletter row -->
         <div class="footer-newsletter">
-          <a class="nav-brand" href="#">
+          <a class="nav-brand" href="index.html">
             <span class="nav-brand-icon">
               <img src="assets/qualityiq-mark.svg" width="16" height="16" alt="" aria-hidden="true">
             </span>
@@ -1845,7 +2281,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
               <a href="https://rahulkumarsingh-portfolio.vercel.app/" target="_blank"
                 rel="noopener noreferrer">Portfolio</a>
               <a href="https://www.linkedin.com/in/rahulx2001" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a href="https://github.com/rahulkumarsinghj" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://github.com/rahulx2001" target="_blank" rel="noopener noreferrer">GitHub</a>
               <a href="mailto:rahulsinghx2001@gmail.com">Email</a>
             </div>
           </div>
@@ -1853,7 +2289,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
           <div>
             <div class="footer-col-title">Platform</div>
             <ul class="footer-links">
-              <li><a href="#features">Features</a></li>
+              <li><a href="#capabilities">Features</a></li>
               <li><a href="#product">Dashboard</a></li>
               <li><a href="#workflow">Pipeline</a></li>
               <li><a href="#pricing">Pricing</a></li>
@@ -1873,9 +2309,9 @@ print(f"Loaded {len(df)} records from DuckDB.")
           <div>
             <div class="footer-col-title">Resources</div>
             <ul class="footer-links">
-              <li><a href="https://github.com/rahulkumarsinghj/ai_rca_platform" target="_blank"
+              <li><a href="https://github.com/rahulx2001" target="_blank"
                   rel="noopener noreferrer">Documentation</a></li>
-              <li><a href="https://github.com/rahulkumarsinghj/ai_rca_platform" target="_blank"
+              <li><a href="https://github.com/rahulx2001" target="_blank"
                   rel="noopener noreferrer">GitHub</a></li>
               <li><a href="#case-studies">Case Studies</a></li>
               <li><a href="#workflow">Architecture</a></li>
@@ -1947,16 +2383,6 @@ print(f"Loaded {len(df)} records from DuckDB.")
 
       // ─── Pixel mosaic generator ───
       const pixelClasses = ["px--empty", "px--violet", "px--lavender", "px--lilac", "px--white", "px--stripe-violet", "px--stripe-lilac"];
-      const heroPattern = [
-        5, 1, 3, 2, 1, 6,
-        0, 2, 1, 5, 3, 2,
-        0, 0, 5, 2, 6, 1,
-        0, 0, 0, 3, 2, 5,
-        0, 0, 0, 0, 6, 3,
-        0, 0, 0, 0, 1, 2,
-        0, 0, 0, 0, 0, 5,
-        0, 0, 0, 0, 0, 3
-      ];
       function buildMosaic(containerId, pattern) {
         const el = document.getElementById(containerId);
         if (!el) return;
@@ -1966,7 +2392,6 @@ print(f"Loaded {len(df)} records from DuckDB.")
           el.appendChild(tile);
         });
       }
-      buildMosaic("hero-pixel-mosaic", heroPattern);
       const aiPattern = [
         0, 0, 0, 2, 1, 3,
         0, 0, 5, 2, 1, 0,
@@ -1975,65 +2400,194 @@ print(f"Loaded {len(df)} records from DuckDB.")
       ];
       buildMosaic("ai-section-pixels", aiPattern);
 
-      // ─── CTA pixel snake + chasing food blocks ───
+      // ─── CTA snake: one cube design, hunts one food cube ───
       (function () {
-        const snakeEl = document.getElementById("cta-snake");
-        if (!snakeEl) return;
-        const COLS = 8, ROWS = 5, SNAKE_LEN = 7, NUM_FOOD = 2;
-        const cells = [];
-        for (let i = 0; i < COLS * ROWS; i++) {
-          const cell = document.createElement("span");
-          cell.className = "cs-cell";
-          snakeEl.appendChild(cell);
-          cells.push(cell);
-        }
-        const path = [
-          [0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[7,0],
-          [7,1],[7,2],[7,3],[7,4],
-          [6,4],[6,3],[6,2],[6,1],
-          [5,1],[5,2],[5,3],[5,4],
-          [4,4],[4,3],[4,2],[4,1],
-          [3,1],[3,2],[3,3],[3,4],
-          [2,4],[2,3],[2,2],[2,1],
-          [1,1],[1,2],[1,3],[1,4],
-          [0,4],[0,3],[0,2],[0,1]
+        const host = document.getElementById("cta-snake");
+        if (!host) return;
+
+        const COLS = 7;
+        const ROWS = 4;
+        const SIZE = 42;
+        const GAP = 5;
+        const TICK_MS = 240;
+        const INIT_LEN = 4;
+        const MAX_LEN = 12;
+        const DIRS = [
+          { x: 1, y: 0 },
+          { x: -1, y: 0 },
+          { x: 0, y: 1 },
+          { x: 0, y: -1 },
         ];
-        const PL = path.length;
-        const ci = (c, r) => r * COLS + c;
-        const wrap = (i) => ((i % PL) + PL) % PL;
-        const segClass = (k) => {
-          if (k === 0) return "cs-head";
-          if (k <= 2) return "cs-body";
-          if (k === 3) return "cs-stripe";
-          if (k === 4) return "cs-lav";
-          return "cs-lilac";
+
+        const board = document.createElement("div");
+        board.className = "cta-snake-board";
+        host.appendChild(board);
+        board.style.width = `${COLS * SIZE + (COLS - 1) * GAP}px`;
+        board.style.height = `${ROWS * SIZE + (ROWS - 1) * GAP}px`;
+
+        const toPx = (x, y) => ({
+          left: x * (SIZE + GAP),
+          top: y * (SIZE + GAP),
+        });
+
+        const key = (p) => `${p.x},${p.y}`;
+        const kxy = (x, y) => `${x},${y}`;
+
+        let snake = [];
+        let dir = { x: 1, y: 0 };
+        let food = null;
+        let segEls = [];
+        let foodEl = null;
+        let eating = false;
+
+        const mkCube = () => {
+          const el = document.createElement("span");
+          el.className = "snake-cube";
+          board.appendChild(el);
+          return el;
         };
-        let head = 0, foods = [];
-        const snakeSet = () => { const set = new Set(); for (let k = 0; k < SNAKE_LEN; k++) set.add(wrap(head - k)); return set; };
+
+        const resetSnake = () => {
+          const mid = Math.floor(ROWS / 2);
+          snake = [];
+          for (let i = INIT_LEN - 1; i >= 0; i--) snake.push({ x: i + 1, y: mid });
+          dir = { x: 1, y: 0 };
+        };
+
         const spawnFood = () => {
-          const taken = new Set([...snakeSet(), ...foods]);
+          const taken = new Set(snake.map(key));
           const free = [];
-          for (let i = 0; i < PL; i++) if (!taken.has(i)) free.push(i);
+          for (let y = 0; y < ROWS; y++)
+            for (let x = 0; x < COLS; x++)
+              if (!taken.has(kxy(x, y))) free.push({ x, y });
           if (!free.length) return;
-          foods.push(free[Math.floor(Math.random() * free.length)]);
+          const spot = free[Math.floor(Math.random() * free.length)];
+          food = { x: spot.x, y: spot.y };
         };
-        for (let f = 0; f < NUM_FOOD; f++) spawnFood();
-        const render = (ate) => {
-          cells.forEach(c => (c.className = "cs-cell"));
-          foods.forEach(fi => { const p = path[fi]; const cell = cells[ci(p[0], p[1])]; if (cell) cell.classList.add("cs-food"); });
-          for (let k = 0; k < SNAKE_LEN; k++) { const p = path[wrap(head - k)]; const cell = cells[ci(p[0], p[1])]; if (cell) cell.classList.add(segClass(k)); }
-          if (ate) { const hc = cells[ci(path[head][0], path[head][1])]; if (hc) { hc.classList.add("cs-ate"); setTimeout(() => hc.classList.remove("cs-ate"), 380); } }
+
+        const occupied = (x, y, body, skipTail) => {
+          const limit = skipTail ? body.length - 1 : body.length;
+          for (let i = 0; i < limit; i++)
+            if (body[i].x === x && body[i].y === y) return true;
+          return false;
         };
-        render(false);
+
+        const inBounds = (x, y) => x >= 0 && x < COLS && y >= 0 && y < ROWS;
+
+        const canEnter = (x, y, body) =>
+          inBounds(x, y) && (!occupied(x, y, body, true) || (food && x === food.x && y === food.y));
+
+        const pickDir = () => {
+          const head = snake[0];
+          if (!food) return dir;
+
+          const queue = [{ x: head.x, y: head.y, path: [] }];
+          const seen = new Set([kxy(head.x, head.y)]);
+
+          while (queue.length) {
+            const node = queue.shift();
+            if (node.x === food.x && node.y === food.y && node.path.length) return node.path[0];
+
+            for (const d of DIRS) {
+              const nx = node.x + d.x;
+              const ny = node.y + d.y;
+              const id = kxy(nx, ny);
+              if (seen.has(id) || !canEnter(nx, ny, snake)) continue;
+              seen.add(id);
+              queue.push({ x: nx, y: ny, path: [...node.path, d] });
+            }
+          }
+
+          const safe = DIRS.filter((d) => {
+            if (d.x === -dir.x && d.y === -dir.y) return false;
+            return canEnter(head.x + d.x, head.y + d.y, snake);
+          });
+          if (!safe.length) return dir;
+          safe.sort((a, b) => {
+            const da = Math.abs(head.x + a.x - food.x) + Math.abs(head.y + a.y - food.y);
+            const db = Math.abs(head.x + b.x - food.x) + Math.abs(head.y + b.y - food.y);
+            return da - db;
+          });
+          return safe[0];
+        };
+
+        const placeCube = (el, x, y, cls) => {
+          const px = toPx(x, y);
+          el.className = `snake-cube ${cls}`;
+          el.style.width = `${SIZE}px`;
+          el.style.height = `${SIZE}px`;
+          el.style.left = `${px.left}px`;
+          el.style.top = `${px.top}px`;
+        };
+
+        const render = () => {
+          while (segEls.length < snake.length) segEls.push(mkCube());
+          while (segEls.length > snake.length) segEls.pop().remove();
+
+          snake.forEach((seg, i) => {
+            let cls = "snake-cube--seg";
+            if (i === 0) cls = eating ? "snake-cube--seg snake-cube--head snake-cube--ate" : "snake-cube--seg snake-cube--head";
+            placeCube(segEls[i], seg.x, seg.y, cls);
+          });
+
+          if (food) {
+            if (!foodEl) foodEl = mkCube();
+            placeCube(foodEl, food.x, food.y, "snake-cube--food");
+            foodEl.style.display = "block";
+          } else if (foodEl) {
+            foodEl.style.display = "none";
+          }
+        };
+
+        const step = () => {
+          dir = pickDir();
+          const head = snake[0];
+          const nx = head.x + dir.x;
+          const ny = head.y + dir.y;
+          if (!canEnter(nx, ny, snake)) {
+            resetSnake();
+            spawnFood();
+            render();
+            return;
+          }
+
+          snake.unshift({ x: nx, y: ny });
+          const ate = food && nx === food.x && ny === food.y;
+          if (ate) {
+            eating = true;
+            setTimeout(() => { eating = false; render(); }, 280);
+            spawnFood();
+            if (snake.length > MAX_LEN) snake.pop();
+          } else {
+            snake.pop();
+          }
+          render();
+        };
+
+        resetSnake();
+        spawnFood();
+        render();
+
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (!reduce) {
-          setInterval(() => {
-            head = wrap(head + 1);
-            const eaten = foods.filter(fi => fi === head);
-            foods = foods.filter(fi => fi !== head);
-            eaten.forEach(() => setTimeout(spawnFood, 480));
-            render(eaten.length > 0);
-          }, 200);
+        if (reduce) return;
+
+        let timer = null;
+        const start = () => {
+          if (timer) return;
+          timer = setInterval(step, TICK_MS);
+        };
+        const stop = () => {
+          if (!timer) return;
+          clearInterval(timer);
+          timer = null;
+        };
+
+        start();
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(
+            (entries) => (entries[0]?.isIntersecting ? start() : stop()),
+            { threshold: 0.08 },
+          ).observe(host.closest(".cta-frame") || host);
         }
       })();
 
@@ -2092,14 +2646,388 @@ print(f"Loaded {len(df)} records from DuckDB.")
       const tabContents = document.querySelectorAll(".tab-content");
       tabBtns.forEach(btn => {
         btn.addEventListener("click", () => {
-          tabBtns.forEach(b => b.classList.remove("active"));
+          tabBtns.forEach(b => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
           btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
           const tabId = btn.getAttribute("data-tab");
           tabContents.forEach(tc => tc.classList.remove("active"));
           const target = document.getElementById("tab-" + tabId);
           if (target) target.classList.add("active");
         });
       });
+
+      // ─── Hero dashboard — interactive chart + period filters ───
+      const HERO_DASH_CONFIGS = {
+        engineers: {
+          defaultPeriod: "90d",
+          volumeUnit: "tickets",
+          periods: {
+            "7d": {
+              updated: "Updated just now",
+              yTop: "400", yMid: "200",
+              xLabels: ["24", "25", "26", "27", "28", "29", "30"],
+              kpis: { quality: "95.1%", defect: "0.6%", anomalies: "8", uptime: "99.8%" },
+              kpiTrends: { quality: "↑ 1.4%", defect: "↓ 0.2%", anomalies: "1 spike", uptime: "Stable" },
+              points: [
+                { x: 72, y: 94, date: "Jun 24", volume: 98, pct: "+4%", anomaly: false, label: "Monitoring", title: "Volume stable", desc: "Complaint volume within expected range for the last 24 hours.", statA: "+4%", statB: "—", meter: 18, cta: "View details →" },
+                { x: 128, y: 88, date: "Jun 25", volume: 112, pct: "+8%", anomaly: false, label: "Monitoring", title: "Gradual uptick", desc: "Slight increase detected — still below σ threshold.", statA: "+8%", statB: "—", meter: 24, cta: "View details →" },
+                { x: 184, y: 78, date: "Jun 26", volume: 156, pct: "+22%", anomaly: false, label: "Monitoring", title: "Rising trend", desc: "Volume climbing toward baseline band — watchlist enabled.", statA: "+22%", statB: "—", meter: 38, cta: "View details →" },
+                { x: 240, y: 70, date: "Jun 27", volume: 198, pct: "+38%", anomaly: false, label: "Watchlist", title: "Approaching threshold", desc: "Compressor noise cluster gaining share in the South region.", statA: "+38%", statB: "2d", meter: 52, cta: "Add to watchlist →" },
+                { x: 296, y: 42, date: "Jun 28", volume: 412, pct: "+112%", sigma: "3.8σ", anomaly: true, label: "Active anomaly", title: "Compressor noise uptick", desc: "Short-window spike on Fridge X200 — flagged for playbook review.", statA: "+112%", statB: "6h", meter: 76, cta: "Open investigation →" },
+                { x: 352, y: 54, date: "Jun 29", volume: 324, pct: "+78%", anomaly: false, label: "Monitoring", title: "Post-spike cooldown", desc: "Volume easing after Jun 28 trigger — monitoring for recurrence.", statA: "+78%", statB: "—", meter: 48, cta: "View details →" },
+                { x: 408, y: 48, date: "Jun 30", volume: 289, pct: "+61%", anomaly: false, label: "Monitoring", title: "Normalizing", desc: "Rolling 7-day window trending back toward baseline.", statA: "+61%", statB: "—", meter: 42, cta: "View details →" }
+              ]
+            },
+            "30d": {
+              updated: "Updated 1m ago",
+              yTop: "800", yMid: "400",
+              xLabels: ["W1", "W2", "W3", "W4", "W5", "W6"],
+              kpis: { quality: "94.8%", defect: "0.7%", anomalies: "14", uptime: "99.7%" },
+              kpiTrends: { quality: "↑ 1.8%", defect: "↓ 0.2%", anomalies: "2 spikes", uptime: "Stable" },
+              points: [
+                { x: 72, y: 90, date: "Jun 1", volume: 214, pct: "+18%", anomaly: false, label: "Monitoring", title: "Baseline hold", desc: "Monthly window opens within normal complaint band.", statA: "+18%", statB: "—", meter: 28, cta: "View details →" },
+                { x: 144, y: 82, date: "Jun 8", volume: 298, pct: "+34%", anomaly: false, label: "Monitoring", title: "Steady climb", desc: "WiFi timeout cluster contributing incremental volume in West.", statA: "+34%", statB: "—", meter: 36, cta: "View details →" },
+                { x: 216, y: 74, date: "Jun 15", volume: 385, pct: "+52%", anomaly: false, label: "Watchlist", title: "Drum vibration watch", desc: "Central region bearing complaints trending above 30-day mean.", statA: "+52%", statB: "4d", meter: 48, cta: "Add to watchlist →" },
+                { x: 288, y: 58, date: "Jun 22", volume: 512, pct: "+94%", sigma: "3.4σ", anomaly: true, label: "Active anomaly", title: "WiFi timeout surge", desc: "Cluster 47 crossed σ threshold — OTA regression suspected.", statA: "+94%", statB: "12d", meter: 68, cta: "Open investigation →" },
+                { x: 360, y: 48, date: "Jun 26", volume: 612, pct: "+128%", anomaly: false, label: "Monitoring", title: "Peak volume", desc: "Highest 30-day reading driven by WiFi OTA cluster growth.", statA: "+128%", statB: "—", meter: 58, cta: "View details →" },
+                { x: 420, y: 62, date: "Jun 30", volume: 478, pct: "+86%", anomaly: false, label: "Monitoring", title: "Cooling off", desc: "Volume declining from Jun 26 peak but remains elevated.", statA: "+86%", statB: "—", meter: 44, cta: "View details →" }
+              ]
+            },
+            "90d": {
+              updated: "Updated 2m ago",
+              yTop: "1k", yMid: "500",
+              xLabels: ["Mar", "Apr", "May", "Jun"],
+              kpis: { quality: "94.2%", defect: "0.8%", anomalies: "23", uptime: "99.7%" },
+              kpiTrends: { quality: "↑ 2.1%", defect: "↓ 0.3%", anomalies: "3 spikes", uptime: "Stable" },
+              points: [
+                { x: 72, y: 88, date: "Mar 3", volume: 312, pct: "+12%", anomaly: false, label: "Monitoring", title: "Quarter start", desc: "Q2 opens with stable complaint volume across all regions.", statA: "+12%", statB: "—", meter: 22, cta: "View details →" },
+                { x: 144, y: 72, date: "Apr 12", volume: 468, pct: "+41%", anomaly: false, label: "Monitoring", title: "Spring uptick", desc: "Bolt EV brake complaints beginning to separate from baseline.", statA: "+41%", statB: "—", meter: 34, cta: "View details →" },
+                { x: 216, y: 66, date: "Apr 29", volume: 521, pct: "+58%", anomaly: false, label: "Watchlist", title: "Pre-spike pattern", desc: "Brake pedal theme strengthening ahead of May anomaly.", statA: "+58%", statB: "17d", meter: 46, cta: "Add to watchlist →" },
+                { x: 288, y: 66, date: "May 2", volume: 548, pct: "+64%", anomaly: false, label: "Watchlist", title: "Elevated baseline", desc: "Volume holding above 60-day moving average.", statA: "+64%", statB: "—", meter: 50, cta: "Add to watchlist →" },
+                { x: 324, y: 28, date: "May 15", volume: 892, pct: "+412%", sigma: "4.1σ", anomaly: true, label: "Active anomaly", title: "Brake pedal spike", desc: "Complaint volume exceeded baseline on May 15 — flagged before official recall window.", statA: "+412%", statB: "51d", meter: 82, cta: "Open investigation →" },
+                { x: 384, y: 42, date: "May 28", volume: 734, pct: "+186%", anomaly: false, label: "Monitoring", title: "Post-recall signal", desc: "Volume remains high following May 15 trigger event.", statA: "+186%", statB: "—", meter: 56, cta: "View details →" },
+                { x: 420, y: 44, date: "Jun 18", volume: 698, pct: "+142%", anomaly: false, label: "Monitoring", title: "Sustained elevation", desc: "90-day window still above historical norm.", statA: "+142%", statB: "—", meter: 48, cta: "View details →" }
+              ]
+            }
+          }
+        },
+        executive: {
+          defaultPeriod: "12m",
+          volumeUnit: "CoQ",
+          periods: {
+            "6m": {
+              updated: "Updated 4m ago",
+              yTop: "$3M", yMid: "$1.5M",
+              xLabels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+              kpis: { coq: "$2.7M", mttr: "5.1h", yield: "95.9%", sla: "98.8%" },
+              kpiTrends: { coq: "↓ 9% H1", mttr: "↓ 48%", yield: "↑ 2.4%", sla: "Review" },
+              points: [
+                { x: 84, y: 52, date: "Jan", volume: "$2.9M", pct: "↓ 4% MoM", anomaly: false, label: "Tracking", title: "H1 baseline", desc: "CoQ spend elevated entering the half — packaging line under review.", statA: "↓ 4%", statB: "$2.9M", meter: 42, cta: "View breakdown →" },
+                { x: 156, y: 58, date: "Feb", volume: "$2.8M", pct: "↓ 6% MoM", anomaly: false, label: "Tracking", title: "Early savings", desc: "Scrap reduction program showing first results on Line A.", statA: "↓ 6%", statB: "$2.8M", meter: 48, cta: "View breakdown →" },
+                { x: 228, y: 64, date: "Mar", volume: "$2.7M", pct: "↓ 9% MoM", anomaly: false, label: "Tracking", title: "MTTR improving", desc: "Faster triage on anomaly alerts reducing downtime cost.", statA: "↓ 9%", statB: "5.1h", meter: 54, cta: "View breakdown →" },
+                { x: 300, y: 68, date: "Apr", volume: "$2.6M", pct: "↓ 11% MoM", anomaly: false, label: "Tracking", title: "Yield gains", desc: "First pass yield climbing on Testing Bay C.", statA: "↓ 11%", statB: "95.9%", meter: 58, cta: "View breakdown →" },
+                { x: 372, y: 72, date: "May", volume: "$2.5M", pct: "↓ 14% MoM", sigma: "Target", anomaly: true, label: "Savings highlight", title: "$180K recovered", desc: "Packaging Unit B playbook cut rework spend month-over-month.", statA: "↓ 14%", statB: "$180K", meter: 64, cta: "View board report →" },
+                { x: 420, y: 76, date: "Jun", volume: "$2.4M", pct: "↓ 18% YoY", anomaly: false, label: "Tracking", title: "On trajectory", desc: "Six-month trend holding below FY target.", statA: "↓ 18%", statB: "$2.4M", meter: 60, cta: "View breakdown →" }
+              ]
+            },
+            "12m": {
+              updated: "Board-ready report",
+              yTop: "$2M", yMid: "$1M",
+              xLabels: ["Q3", "Q4", "Q1", "Q2"],
+              kpis: { coq: "$2.4M", mttr: "4.2h", yield: "96.8%", sla: "99.2%" },
+              kpiTrends: { coq: "↓ 18% YoY", mttr: "↓ 62%", yield: "↑ 3.1%", sla: "On target" },
+              points: [
+                { x: 108, y: 44, date: "Q3", volume: "$3.1M", pct: "FY peak", anomaly: false, label: "Tracking", title: "Prior year high", desc: "CoQ peaked before RootSkew deployment across plants.", statA: "$3.1M", statB: "—", meter: 38, cta: "View breakdown →" },
+                { x: 180, y: 50, date: "Q4", volume: "$2.9M", pct: "↓ 6%", anomaly: false, label: "Tracking", title: "Pilot savings", desc: "Early anomaly detection pilot on Assembly Line A.", statA: "↓ 6%", statB: "—", meter: 44, cta: "View breakdown →" },
+                { x: 252, y: 56, date: "Q1", volume: "$2.7M", pct: "↓ 12%", anomaly: false, label: "Tracking", title: "Rollout phase", desc: "Platform expanded to Packaging Unit B and Testing Bay C.", statA: "↓ 12%", statB: "—", meter: 52, cta: "View breakdown →" },
+                { x: 324, y: 64, date: "Q2", volume: "$2.4M", pct: "↓ 18% YoY", sigma: "Goal", anomaly: true, label: "Savings highlight", title: "$440K recovered", desc: "Early anomaly detection reduced scrap and rework across Assembly Line A and Testing Bay C.", statA: "18%", statB: "62%", meter: 72, cta: "View board report →" },
+                { x: 396, y: 70, date: "Jun", volume: "$2.3M", pct: "↓ 21% YoY", anomaly: false, label: "Tracking", title: "Best month", desc: "Lowest CoQ month in trailing twelve — board target exceeded.", statA: "↓ 21%", statB: "$2.3M", meter: 78, cta: "View breakdown →" }
+              ]
+            },
+            ytd: {
+              updated: "Updated 1m ago",
+              yTop: "$2.5M", yMid: "$1.2M",
+              xLabels: ["Jan", "Mar", "May", "Jun"],
+              kpis: { coq: "$2.5M", mttr: "4.6h", yield: "96.2%", sla: "99.0%" },
+              kpiTrends: { coq: "↓ 14% YTD", mttr: "↓ 55%", yield: "↑ 2.8%", sla: "On target" },
+              points: [
+                { x: 96, y: 48, date: "Jan", volume: "$2.8M", pct: "YTD open", anomaly: false, label: "Tracking", title: "Year start", desc: "FY26 CoQ baseline established across all production lines.", statA: "$2.8M", statB: "—", meter: 40, cta: "View breakdown →" },
+                { x: 192, y: 58, date: "Mar", volume: "$2.7M", pct: "↓ 8% YTD", anomaly: false, label: "Tracking", title: "Q1 close", desc: "Steady improvement from anomaly-driven triage.", statA: "↓ 8%", statB: "—", meter: 48, cta: "View breakdown →" },
+                { x: 288, y: 66, date: "May", volume: "$2.5M", pct: "↓ 12% YTD", anomaly: false, label: "Tracking", title: "Mid-year pace", desc: "On track for annual CoQ reduction target.", statA: "↓ 12%", statB: "—", meter: 56, cta: "View breakdown →" },
+                { x: 372, y: 72, date: "Jun", volume: "$2.4M", pct: "↓ 14% YTD", sigma: "Goal", anomaly: true, label: "Savings highlight", title: "$310K YTD saved", desc: "Cumulative savings from proactive quality intelligence workflows.", statA: "14%", statB: "$310K", meter: 68, cta: "View board report →" },
+                { x: 420, y: 74, date: "Jun 30", volume: "$2.4M", pct: "↓ 14% YTD", anomaly: false, label: "Tracking", title: "Current run rate", desc: "YTD spend tracking below board forecast.", statA: "↓ 14%", statB: "$2.4M", meter: 62, cta: "View breakdown →" }
+              ]
+            }
+          }
+        }
+      };
+
+      function buildHeroPath(points, closeArea, baselineY = 108) {
+        if (!points.length) return "";
+        let d = `M${points[0].x} ${points[0].y}`;
+        for (let i = 1; i < points.length; i++) {
+          const prev = points[i - 1];
+          const curr = points[i];
+          const cpx = (prev.x + curr.x) / 2;
+          d += ` C${cpx} ${prev.y} ${cpx} ${curr.y} ${curr.x} ${curr.y}`;
+        }
+        if (closeArea) {
+          const last = points[points.length - 1];
+          d += ` L${last.x} ${baselineY} L${points[0].x} ${baselineY} Z`;
+        }
+        return d;
+      }
+
+      function initHeroDashboard(root) {
+        const dashId = root.getAttribute("data-hero-dash");
+        const config = HERO_DASH_CONFIGS[dashId];
+        if (!config) return;
+
+        const wrap = root.querySelector("[data-hero-chart-wrap]");
+        const svg = root.querySelector("[data-hero-chart-svg]");
+        if (!wrap || !svg) return;
+
+        const els = {
+          area: svg.querySelector("[data-hero-chart-area]"),
+          line: svg.querySelector("[data-hero-chart-line]"),
+          dots: svg.querySelector("[data-hero-chart-dots]"),
+          peak: svg.querySelector("[data-hero-chart-peak]"),
+          xlabels: svg.querySelector("[data-hero-chart-xlabels]"),
+          crosshair: svg.querySelector("[data-hero-chart-crosshair]"),
+          hover: svg.querySelector("[data-hero-chart-hover]"),
+          hit: svg.querySelector("[data-hero-chart-hit]"),
+          yTop: svg.querySelector("[data-hero-y-top]"),
+          yMid: svg.querySelector("[data-hero-y-mid]"),
+          tooltip: wrap.querySelector("[data-hero-tooltip]"),
+          tooltipDate: wrap.querySelector("[data-hero-tooltip-date]"),
+          tooltipVolume: wrap.querySelector("[data-hero-tooltip-volume]"),
+          tooltipPct: wrap.querySelector("[data-hero-tooltip-pct]"),
+          alert: root.querySelector("[data-hero-alert]"),
+          alertLabel: root.querySelector("[data-hero-alert-label]"),
+          alertTitle: root.querySelector("[data-hero-alert-title]"),
+          alertDesc: root.querySelector("[data-hero-alert-desc]"),
+          alertMeter: root.querySelector("[data-hero-alert-meter]"),
+          alertStatA: root.querySelector("[data-hero-alert-stat-a]"),
+          alertStatB: root.querySelector("[data-hero-alert-stat-b]"),
+          alertStatALabel: root.querySelector("[data-hero-alert-stat-a-label]"),
+          alertStatBLabel: root.querySelector("[data-hero-alert-stat-b-label]"),
+          alertCta: root.querySelector("[data-hero-alert-cta]"),
+          updated: root.querySelector("[data-hero-updated]"),
+          periods: root.querySelector("[data-hero-periods]"),
+          chartCard: root.querySelector("[data-hero-chart-card]"),
+        };
+
+        let currentPeriod = config.defaultPeriod;
+        let activePoint = null;
+        let points = [];
+
+        const setKpis = (periodData) => {
+          Object.entries(periodData.kpis || {}).forEach(([key, val]) => {
+            const node = root.querySelector(`[data-hero-kpi="${key}"]`);
+            if (node) node.textContent = val;
+          });
+          Object.entries(periodData.kpiTrends || {}).forEach(([key, val]) => {
+            const node = root.querySelector(`[data-hero-kpi-trend="${key}"]`);
+            if (node) {
+              node.textContent = val;
+              node.classList.toggle("hero-dash__trend-pill--alert", /spike/i.test(val));
+              node.classList.toggle("hero-dash__trend-pill--neutral", /stable|target|review/i.test(val));
+            }
+          });
+          if (els.updated && periodData.updated) els.updated.textContent = periodData.updated;
+          if (els.yTop && periodData.yTop) els.yTop.textContent = periodData.yTop;
+          if (els.yMid && periodData.yMid) els.yMid.textContent = periodData.yMid;
+        };
+
+        const renderXLabels = (labels) => {
+          if (!els.xlabels) return;
+          const slots = [72, 152, 252, 352, 420];
+          els.xlabels.innerHTML = labels.map((label, i) => {
+            const x = slots[i] ?? (72 + i * 68);
+            return `<text x="${x}" y="122" fill="#a4abb8" font-size="7" font-family="IBM Plex Mono">${label}</text>`;
+          }).join("");
+        };
+
+        const renderDots = () => {
+          if (!els.dots) return;
+          els.dots.innerHTML = points.map((p, i) => {
+            const r = activePoint === i ? 0 : 2.5;
+            const fill = p.anomaly ? "#dc2626" : (dashId === "executive" ? "#10b981" : "#5e4cff");
+            return `<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${fill}" stroke="#fff" stroke-width="1" data-hero-dot="${i}" />`;
+          }).join("");
+        };
+
+        const renderPeak = () => {
+          if (!els.peak) return;
+          const peak = points.find(p => p.anomaly) || points[points.length - 1];
+          if (!peak) { els.peak.innerHTML = ""; return; }
+          const isExec = dashId === "executive";
+          const color = isExec ? "#059669" : "#dc2626";
+          const stroke = isExec ? "#a7f3d0" : "#fecaca";
+          const badge = peak.sigma ? `${peak.date} · ${peak.sigma}` : `${peak.date} · ${peak.pct}`;
+          const bw = Math.max(54, badge.length * 5.8);
+          els.peak.innerHTML = peak.anomaly ? `
+            <line x1="${peak.x}" y1="18" x2="${peak.x}" y2="108" stroke="${color}" stroke-width="1" stroke-dasharray="3 3" opacity="0.45" />
+            <circle cx="${peak.x}" cy="${peak.y}" r="5.5" fill="${color}" stroke="#fff" stroke-width="2" />
+            <rect x="${peak.x - bw / 2}" y="4" width="${bw}" height="16" rx="5" fill="#fff" stroke="${stroke}" stroke-width="1" />
+            <text x="${peak.x - bw / 2 + 8}" y="15" fill="${color}" font-size="8" font-weight="600" font-family="IBM Plex Mono">${badge}</text>
+          ` : "";
+        };
+
+        const applyAlert = (point) => {
+          if (!point || !els.alert) return;
+          const isAnomaly = !!point.anomaly;
+          els.alert.classList.toggle("hero-dash__alert--idle", !isAnomaly);
+          if (els.alertLabel) els.alertLabel.textContent = point.label || "Monitoring";
+          if (els.alertTitle) els.alertTitle.textContent = point.title || "—";
+          if (els.alertDesc) els.alertDesc.textContent = point.desc || "";
+          if (els.alertMeter) els.alertMeter.style.setProperty("--meter", `${point.meter || 30}%`);
+          if (els.alertStatA) els.alertStatA.textContent = point.statA || "—";
+          if (els.alertStatB) els.alertStatB.textContent = point.statB || "—";
+          if (els.alertStatALabel) {
+            els.alertStatALabel.textContent = dashId === "executive"
+              ? (isAnomaly ? "CoQ reduction" : "change")
+              : (isAnomaly ? "vs baseline" : "vs baseline");
+          }
+          if (els.alertStatBLabel) {
+            els.alertStatBLabel.textContent = dashId === "executive"
+              ? (isAnomaly ? "faster MTTR" : "value")
+              : (isAnomaly ? "lead time" : "window");
+          }
+          if (els.alertCta) els.alertCta.textContent = point.cta || "View details →";
+        };
+
+        const showTooltip = (point, clientX) => {
+          if (!els.tooltip || !point) return;
+          const rect = wrap.getBoundingClientRect();
+          const x = clientX - rect.left;
+          els.tooltip.hidden = false;
+          els.tooltip.style.left = `${Math.min(Math.max(x, 72), rect.width - 72)}px`;
+          if (els.tooltipDate) els.tooltipDate.textContent = point.date;
+          if (els.tooltipVolume) {
+            els.tooltipVolume.textContent = dashId === "executive"
+              ? `${point.volume} CoQ`
+              : `${point.volume} tickets`;
+          }
+          if (els.tooltipPct) els.tooltipPct.textContent = point.sigma ? `${point.pct} · ${point.sigma}` : point.pct;
+        };
+
+        const hideTooltip = () => {
+          if (els.tooltip) els.tooltip.hidden = true;
+        };
+
+        const setActivePoint = (index, clientX) => {
+          if (index < 0 || index >= points.length) return;
+          activePoint = index;
+          const point = points[index];
+          if (els.crosshair) {
+            els.crosshair.setAttribute("x1", point.x);
+            els.crosshair.setAttribute("x2", point.x);
+            els.crosshair.setAttribute("visibility", "visible");
+          }
+          if (els.hover) {
+            els.hover.setAttribute("cx", point.x);
+            els.hover.setAttribute("cy", point.y);
+            els.hover.setAttribute("visibility", "visible");
+            els.hover.setAttribute("fill", point.anomaly ? "#dc2626" : (dashId === "executive" ? "#10b981" : "#5e4cff"));
+          }
+          renderDots();
+          applyAlert(point);
+          if (clientX != null) showTooltip(point, clientX);
+        };
+
+        const clearHover = () => {
+          activePoint = null;
+          if (els.crosshair) els.crosshair.setAttribute("visibility", "hidden");
+          if (els.hover) els.hover.setAttribute("visibility", "hidden");
+          hideTooltip();
+          renderDots();
+          const peak = points.find(p => p.anomaly);
+          if (peak) applyAlert(peak);
+        };
+
+        const renderPeriod = (periodKey) => {
+          const periodData = config.periods[periodKey];
+          if (!periodData) return;
+          currentPeriod = periodKey;
+          points = periodData.points;
+          setKpis(periodData);
+          renderXLabels(periodData.xLabels);
+          if (els.area) els.area.setAttribute("d", buildHeroPath(points, true));
+          if (els.line) els.line.setAttribute("d", buildHeroPath(points, false));
+          renderDots();
+          renderPeak();
+          if (els.periods) {
+            els.periods.querySelectorAll(".hero-dash__period").forEach(btn => {
+              const isActive = btn.getAttribute("data-period") === periodKey;
+              btn.classList.toggle("hero-dash__period--active", isActive);
+              btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+            });
+          }
+          const peakIdx = points.findIndex(p => p.anomaly);
+          const defaultPoint = points[peakIdx >= 0 ? peakIdx : points.length - 1];
+          activePoint = null;
+          applyAlert(defaultPoint);
+          if (els.crosshair) els.crosshair.setAttribute("visibility", "hidden");
+          if (els.hover) els.hover.setAttribute("visibility", "hidden");
+          hideTooltip();
+        };
+
+        const nearestPoint = (svgX) => {
+          let best = 0;
+          let bestDist = Infinity;
+          points.forEach((p, i) => {
+            const d = Math.abs(p.x - svgX);
+            if (d < bestDist) { bestDist = d; best = i; }
+          });
+          return best;
+        };
+
+        const svgXFromEvent = (e) => {
+          const pt = svg.createSVGPoint();
+          pt.x = e.clientX;
+          pt.y = e.clientY;
+          const ctm = svg.getScreenCTM();
+          if (!ctm) return 36;
+          const svgPt = pt.matrixTransform(ctm.inverse());
+          return Math.min(448, Math.max(36, svgPt.x));
+        };
+
+        if (els.hit) {
+          els.hit.addEventListener("mousemove", (e) => {
+            const x = svgXFromEvent(e);
+            setActivePoint(nearestPoint(x), e.clientX);
+          });
+          els.hit.addEventListener("mouseleave", clearHover);
+          els.hit.addEventListener("touchstart", (e) => {
+            const touch = e.touches[0];
+            if (!touch) return;
+            const x = svgXFromEvent(touch);
+            setActivePoint(nearestPoint(x), touch.clientX);
+          }, { passive: true });
+          els.hit.addEventListener("touchmove", (e) => {
+            const touch = e.touches[0];
+            if (!touch) return;
+            const x = svgXFromEvent(touch);
+            setActivePoint(nearestPoint(x), touch.clientX);
+          }, { passive: true });
+        }
+
+        if (els.periods) {
+          els.periods.querySelectorAll(".hero-dash__period").forEach(btn => {
+            btn.addEventListener("click", () => {
+              renderPeriod(btn.getAttribute("data-period"));
+            });
+          });
+        }
+
+        renderPeriod(config.defaultPeriod);
+      }
+
+      document.querySelectorAll("[data-hero-dash]").forEach(initHeroDashboard);
 
       // ─── Agentic Tabs (one-by-one reveal + auto-advance) ───
       const agenticTabs = Array.from(document.querySelectorAll(".agentic-tab"));
@@ -2120,8 +3048,12 @@ print(f"Loaded {len(df)} records from DuckDB.")
         agIndex = ((index % agenticTabs.length) + agenticTabs.length) % agenticTabs.length;
         const tab = agenticTabs[agIndex];
         const paneId = tab.getAttribute("data-agentic");
-        agenticTabs.forEach(t => t.classList.remove("active"));
+        agenticTabs.forEach(t => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
         tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
         let active = null;
         agenticPanes.forEach(p => { const on = p.getAttribute("data-pane") === paneId; p.classList.toggle("active", on); if (on) active = p; });
         revealAg(active);
@@ -2139,86 +3071,192 @@ print(f"Loaded {len(df)} records from DuckDB.")
       agenticTabs.forEach((tab, i) => tab.addEventListener("click", () => { agManual = true; stopAg(); activateAg(i); }));
       const agenticCard = document.querySelector(".agentic-card");
       if (agenticCard) {
-        agenticCard.addEventListener("mouseenter", stopAg);
-        agenticCard.addEventListener("mouseleave", () => { if (!agManual) startAg(); });
-        const agObs = new IntersectionObserver((es, o) => { es.forEach(e => { if (e.isIntersecting) { activateAg(0); startAg(); o.disconnect(); } }); }, { threshold: 0.35 });
+        const agObs = new IntersectionObserver((es, o) => { es.forEach(e => { if (e.isIntersecting) { activateAg(0); o.disconnect(); } }); }, { threshold: 0.35 });
         agObs.observe(agenticCard);
       }
 
       // ─── Scenario Switcher ───
+      const scReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const scenarioOrder = ["compressor", "bearing", "firmware"];
+      let scIndex = 0;
+      let scManual = false;
+      let scAuto = null;
+
+      const updateSpikeCallout = (cx, cy, text) => {
+        const marker = document.getElementById("s-marker");
+        const label = document.getElementById("s-label");
+        const labelBg = document.getElementById("s-label-bg");
+        const markerLine = document.getElementById("s-marker-line");
+        if (!marker || !label || !labelBg || !markerLine) return;
+        const textWidth = Math.max(72, text.length * 6.2 + 18);
+        const bgX = cx - textWidth / 2;
+        marker.setAttribute("cx", cx);
+        marker.setAttribute("cy", cy);
+        label.textContent = text;
+        labelBg.setAttribute("x", bgX);
+        labelBg.setAttribute("width", textWidth);
+        label.setAttribute("x", bgX + 8);
+        label.setAttribute("y", 12);
+        markerLine.setAttribute("x1", cx);
+        markerLine.setAttribute("x2", cx);
+        markerLine.setAttribute("y1", cy + 4);
+        markerLine.setAttribute("y2", cy - 7);
+      };
+
+      const animateKpiValue = (el, nextText) => {
+        if (!el) return;
+        const nextNum = parseInt(String(nextText).replace(/,/g, ""), 10);
+        const prevNum = parseInt(el.dataset.value || "0", 10);
+        if (scReduce || Number.isNaN(nextNum) || Number.isNaN(prevNum)) {
+          el.textContent = nextText;
+          el.dataset.value = String(nextNum);
+          return;
+        }
+        const start = performance.now();
+        const duration = 520;
+        const tick = (now) => {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const val = Math.round(prevNum + (nextNum - prevNum) * eased);
+          el.textContent = val.toLocaleString();
+          if (t < 1) requestAnimationFrame(tick);
+          else {
+            el.textContent = nextText;
+            el.dataset.value = String(nextNum);
+          }
+        };
+        requestAnimationFrame(tick);
+      };
+
+      const setDelta = (id, text, type) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = text;
+        el.className = "showcase-kpi-delta showcase-kpi-delta--" + type;
+      };
+
+      const moveScenarioIndicator = (tab) => {
+        const indicator = document.getElementById("scenario-indicator");
+        const tabsWrap = document.getElementById("scenario-tabs");
+        if (!indicator || !tab || !tabsWrap) return;
+        const wrapRect = tabsWrap.getBoundingClientRect();
+        const tabRect = tab.getBoundingClientRect();
+        indicator.style.width = tabRect.width + "px";
+        indicator.style.transform = `translateX(${tabRect.left - wrapRect.left}px)`;
+      };
+
       const scenarios = {
         compressor: {
-          total: "10,432", totalTrend: "Raw log payload",
-          anomalies: "23", anomaliesTrend: "3 volume spikes",
-          clusters: "47", clustersTrend: "Semantic boundaries",
-          risk: "1,247", riskTrend: "Triage severity",
-          chartTitle: "Daily Complaint Volume — Compressor Defect",
-          markerText: "May 15 Spike", markerCx: 260, markerCy: 15,
-          area: "M0 95 C50 85 70 90 110 80 S170 75 200 68 S260 15 280 35 S330 68 380 55 S440 48 490 42 S540 32 560 25 L560 120 L0 120 Z",
-          line: "M0 95 C50 85 70 90 110 80 S170 75 200 68 S260 15 280 35 S330 68 380 55 S440 48 490 42 S540 32 560 25",
+          total: "10,432", totalTrend: "Raw log payload", totalDelta: "+8.2%", totalDeltaType: "up",
+          anomalies: "23", anomaliesTrend: "3 volume spikes", anomaliesDelta: "+3", anomaliesDeltaType: "alert",
+          clusters: "47", clustersTrend: "Semantic boundaries", clustersDelta: "+2", clustersDeltaType: "neutral",
+          risk: "1,247", riskTrend: "Triage severity", riskDelta: "+18%", riskDeltaType: "alert",
+          hint: "Compressor noise · South region · Batch B-204",
+          insight: "Peak volume on May 15 correlates with Batch B-204 — compressor noise cluster in the South region.",
+          chartTitle: "Daily complaint volume — compressor defect",
+          markerText: "May 15 Spike", markerCx: 312, markerCy: 22,
+          tooltipDate: "May 15", tooltipValue: "247 tickets",
+          area: "M44 95 C94 85 114 90 154 80 S214 75 244 68 S304 15 324 35 S374 68 424 55 S484 48 534 42 S554 32 560 25 L560 120 L44 120 Z",
+          line: "M44 95 C94 85 114 90 154 80 S214 75 244 68 S304 15 324 35 S374 68 424 55 S484 48 534 42 S554 32 560 25",
           chat: [
             { role: "user", text: "Which region has the most critical failures?" },
             { role: "system", text: "<strong>South Region</strong> accounts for <strong>63% of anomalies</strong>. The pattern strongly correlates with Refrigerator Compressor models manufactured in Batch B-204." }
           ]
         },
         bearing: {
-          total: "8,104", totalTrend: "Raw log payload",
-          anomalies: "14", anomaliesTrend: "1 volume spike",
-          clusters: "32", clustersTrend: "Semantic boundaries",
-          risk: "812", riskTrend: "Triage severity",
-          chartTitle: "Daily Complaint Volume — Drum Bearing Wear",
-          markerText: "Apr 22 Outlier", markerCx: 180, markerCy: 20,
-          area: "M0 100 C50 98 80 95 110 97 S160 90 180 20 S200 85 220 98 S280 95 340 93 S400 100 460 98 S520 99 560 97 L560 120 L0 120 Z",
-          line: "M0 100 C50 98 80 95 110 97 S160 90 180 20 S200 85 220 98 S280 95 340 93 S400 100 460 98 S520 99 560 97",
+          total: "8,104", totalTrend: "Raw log payload", totalDelta: "-4.1%", totalDeltaType: "down",
+          anomalies: "14", anomaliesTrend: "1 volume spike", anomaliesDelta: "-9", anomaliesDeltaType: "down",
+          clusters: "32", clustersTrend: "Semantic boundaries", clustersDelta: "-15", clustersDeltaType: "down",
+          risk: "812", riskTrend: "Triage severity", riskDelta: "-6%", riskDeltaType: "down",
+          hint: "Drum bearing wear · Central region · Batch B22",
+          insight: "Apr 22 outlier maps to friction fatigue on batch B22 across Central region washing machine models.",
+          chartTitle: "Daily complaint volume — drum bearing wear",
+          markerText: "Apr 22 Outlier", markerCx: 224, markerCy: 27,
+          tooltipDate: "Apr 22", tooltipValue: "154 tickets",
+          area: "M44 100 C94 98 124 95 154 97 S204 90 224 20 S244 85 264 98 S324 95 384 93 S444 100 504 98 S564 99 560 97 L560 120 L44 120 Z",
+          line: "M44 100 C94 98 124 95 154 97 S204 90 224 20 S244 85 264 98 S324 95 384 93 S444 100 504 98 S564 99 560 97",
           chat: [
             { role: "user", text: "Isolate the root cause of the drum anomalies." },
             { role: "system", text: "Proximity mapping isolates 154 tickets to <strong>Drum Bearing wear</strong>. Analysis details friction fatigue on <strong>batch B22</strong> within Central region washing machine models." }
           ]
         },
         firmware: {
-          total: "12,940", totalTrend: "Raw log payload",
-          anomalies: "31", anomaliesTrend: "4 volume spikes",
-          clusters: "55", clustersTrend: "Semantic boundaries",
-          risk: "2,109", riskTrend: "Triage severity",
-          chartTitle: "Daily Complaint Volume — Firmware Regression",
-          markerText: "Jun 01 Spike", markerCx: 460, markerCy: 18,
-          area: "M0 100 C50 98 100 99 160 97 S220 100 280 98 S340 100 400 99 S430 95 460 18 S490 30 520 28 S545 25 560 22 L560 120 L0 120 Z",
-          line: "M0 100 C50 98 100 99 160 97 S220 100 280 98 S340 100 400 99 S430 95 460 18 S490 30 520 28 S545 25 560 22",
+          total: "12,940", totalTrend: "Raw log payload", totalDelta: "+12.4%", totalDeltaType: "up",
+          anomalies: "31", anomaliesTrend: "4 volume spikes", anomaliesDelta: "+8", anomaliesDeltaType: "alert",
+          clusters: "55", clustersTrend: "Semantic boundaries", clustersDelta: "+8", clustersDeltaType: "up",
+          risk: "2,109", riskTrend: "Triage severity", riskDelta: "+34%", riskDeltaType: "alert",
+          hint: "Firmware v2.1.4 · West region · Wi-Fi dropouts",
+          insight: "Jun 01 spike follows v2.1.4 deployment — 400% increase in Wi-Fi disconnections across West region models.",
+          chartTitle: "Daily complaint volume — firmware regression",
+          markerText: "Jun 01 Spike", markerCx: 504, markerCy: 25,
+          tooltipDate: "Jun 01", tooltipValue: "412 tickets",
+          area: "M44 100 C94 98 144 99 204 97 S264 100 324 98 S384 100 444 99 S474 95 504 18 S534 30 556 28 S560 25 560 22 L560 120 L44 120 Z",
+          line: "M44 100 C94 98 144 99 204 97 S264 100 324 98 S384 100 444 99 S474 95 504 18 S534 30 556 28 S560 25 560 22",
           chat: [
             { role: "user", text: "Identify failures correlated with v2.1.4 software." },
             { role: "system", text: "IoT <strong>Firmware v2.1.4</strong> has introduced a <strong>400% spike</strong> in Wi-Fi disconnections across West region models since deployment at 02:00 UTC." }
           ]
         }
       };
-      const scenarioTabs = document.querySelectorAll(".scenario-tab");
-      scenarioTabs.forEach(tab => {
-        tab.addEventListener("click", () => {
-          scenarioTabs.forEach(t => t.classList.remove("active"));
-          tab.classList.add("active");
-          const key = tab.getAttribute("data-scenario");
-          const d = scenarios[key];
-          if (!d) return;
-          document.getElementById("s-kpi-total").textContent = d.total;
-          document.getElementById("s-kpi-total-trend").textContent = d.totalTrend;
-          document.getElementById("s-kpi-anomalies").textContent = d.anomalies;
-          document.getElementById("s-kpi-anomalies-trend").textContent = d.anomaliesTrend;
-          document.getElementById("s-kpi-clusters").textContent = d.clusters;
-          document.getElementById("s-kpi-clusters-trend").textContent = d.clustersTrend;
-          document.getElementById("s-kpi-risk").textContent = d.risk;
-          document.getElementById("s-kpi-risk-trend").textContent = d.riskTrend;
-          document.getElementById("s-chart-title").textContent = d.chartTitle;
-          document.getElementById("s-area").setAttribute("d", d.area);
-          const sLine = document.getElementById("s-line");
-          sLine.setAttribute("d", d.line);
+
+      const applyScenario = (key, isManual = false) => {
+        const d = scenarios[key];
+        if (!d) return;
+        scIndex = scenarioOrder.indexOf(key);
+        const activeTab = document.querySelector(`.scenario-tab[data-scenario="${key}"]`);
+        document.querySelectorAll(".scenario-tab").forEach(t => {
+          const on = t.getAttribute("data-scenario") === key;
+          t.classList.toggle("active", on);
+          t.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        if (activeTab) {
+          moveScenarioIndicator(activeTab);
+          if (isManual && window.matchMedia("(max-width: 768px)").matches) {
+            activeTab.scrollIntoView({ behavior: scReduce ? "auto" : "smooth", inline: "nearest", block: "nearest" });
+          }
+        }
+
+        const chartArea = document.getElementById("showcase-chart-area");
+        if (chartArea) {
+          chartArea.classList.remove("is-updating");
+          void chartArea.offsetWidth;
+          chartArea.classList.add("is-updating");
+        }
+
+        animateKpiValue(document.getElementById("s-kpi-total"), d.total);
+        animateKpiValue(document.getElementById("s-kpi-anomalies"), d.anomalies);
+        animateKpiValue(document.getElementById("s-kpi-clusters"), d.clusters);
+        animateKpiValue(document.getElementById("s-kpi-risk"), d.risk);
+        document.getElementById("s-kpi-total-trend").textContent = d.totalTrend;
+        document.getElementById("s-kpi-anomalies-trend").textContent = d.anomaliesTrend;
+        document.getElementById("s-kpi-clusters-trend").textContent = d.clustersTrend;
+        document.getElementById("s-kpi-risk-trend").textContent = d.riskTrend;
+        setDelta("s-kpi-total-delta", d.totalDelta, d.totalDeltaType);
+        setDelta("s-kpi-anomalies-delta", d.anomaliesDelta, d.anomaliesDeltaType);
+        setDelta("s-kpi-clusters-delta", d.clustersDelta, d.clustersDeltaType);
+        setDelta("s-kpi-risk-delta", d.riskDelta, d.riskDeltaType);
+
+        const hint = document.getElementById("s-scenario-hint");
+        const insight = document.getElementById("s-chart-insight");
+        if (hint) hint.textContent = d.hint;
+        if (insight) insight.querySelector(".showcase-chart-insight__text").textContent = d.insight;
+
+        document.getElementById("s-chart-title").textContent = d.chartTitle;
+        document.getElementById("s-chart-tooltip-date").textContent = d.tooltipDate;
+        document.getElementById("s-chart-tooltip-value").textContent = d.tooltipValue;
+
+        document.getElementById("s-area").setAttribute("d", d.area);
+        const sLine = document.getElementById("s-line");
+        sLine.setAttribute("d", d.line);
+        if (!scReduce) {
           sLine.style.animation = "none";
           void sLine.getBoundingClientRect();
           sLine.style.animation = "";
-          document.getElementById("s-marker").setAttribute("cx", d.markerCx);
-          document.getElementById("s-marker").setAttribute("cy", d.markerCy);
-          document.getElementById("s-label").setAttribute("x", d.markerCx - 30);
-          document.getElementById("s-label").setAttribute("y", d.markerCy - 8);
-          document.getElementById("s-label").textContent = d.markerText;
-          const chat = document.getElementById("s-copilot-chat");
+        }
+        updateSpikeCallout(d.markerCx, d.markerCy, d.markerText);
+
+        const chat = document.getElementById("s-copilot-chat");
+        if (chat) {
           chat.innerHTML = "";
           d.chat.forEach((msg, i) => {
             const div = document.createElement("div");
@@ -2232,10 +3270,82 @@ print(f"Loaded {len(df)} records from DuckDB.")
           typing.setAttribute("aria-hidden", "true");
           typing.innerHTML = "<span></span><span></span><span></span>";
           chat.appendChild(typing);
+        }
+      };
+
+      const stopScAuto = () => { if (scAuto) { clearInterval(scAuto); scAuto = null; } };
+      const startScAuto = () => {
+        if (scReduce || scManual) return;
+        stopScAuto();
+        scAuto = setInterval(() => applyScenario(scenarioOrder[(scIndex + 1) % scenarioOrder.length]), 7000);
+      };
+
+      const scenarioTabs = document.querySelectorAll(".scenario-tab");
+      scenarioTabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => { scManual = true; stopScAuto(); applyScenario(tab.getAttribute("data-scenario"), true); });
+        tab.addEventListener("keydown", (e) => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          e.preventDefault();
+          scManual = true;
+          stopScAuto();
+          const next = e.key === "ArrowRight" ? (i + 1) % scenarioTabs.length : (i - 1 + scenarioTabs.length) % scenarioTabs.length;
+          scenarioTabs[next].focus();
+          applyScenario(scenarioTabs[next].getAttribute("data-scenario"), true);
         });
       });
 
-      // ─── Workflow Stepper (syntax highlight + typing + auto-advance) ───
+      const chartHit = document.getElementById("s-chart-hit");
+      const chartCanvas = document.getElementById("showcase-chart-canvas");
+      const chartTooltip = document.getElementById("s-chart-tooltip");
+      const crosshair = document.getElementById("s-crosshair");
+      if (chartHit && chartCanvas && chartTooltip && crosshair) {
+        const showCrosshair = (clientX) => {
+          const svg = document.getElementById("showcase-chart");
+          const rect = svg.getBoundingClientRect();
+          const ratio = 560 / rect.width;
+          const x = Math.max(44, Math.min(560, (clientX - rect.left) * ratio));
+          crosshair.setAttribute("x1", x);
+          crosshair.setAttribute("x2", x);
+          crosshair.setAttribute("opacity", "1");
+          const tipX = ((x - 44) / 516) * 100;
+          chartTooltip.style.left = tipX + "%";
+          chartTooltip.hidden = false;
+        };
+        const hideCrosshair = () => {
+          crosshair.setAttribute("opacity", "0");
+          chartTooltip.hidden = true;
+        };
+        chartHit.addEventListener("mousemove", (e) => showCrosshair(e.clientX));
+        chartHit.addEventListener("mouseleave", hideCrosshair);
+        chartHit.addEventListener("touchmove", (e) => {
+          if (e.touches[0]) showCrosshair(e.touches[0].clientX);
+        }, { passive: true });
+        chartHit.addEventListener("touchend", hideCrosshair);
+      }
+
+      const showcaseCommand = document.getElementById("showcase-command");
+      if (showcaseCommand) {
+        showcaseCommand.addEventListener("mouseenter", stopScAuto);
+        showcaseCommand.addEventListener("mouseleave", () => { if (!scManual) startScAuto(); });
+        showcaseCommand.addEventListener("focusin", stopScAuto);
+        showcaseCommand.addEventListener("focusout", (e) => {
+          if (!scManual && !showcaseCommand.contains(e.relatedTarget)) startScAuto();
+        });
+        const scObs = new IntersectionObserver((es, o) => {
+          es.forEach(e => {
+            if (e.isIntersecting) {
+              applyScenario(scenarioOrder[0]);
+              moveScenarioIndicator(document.querySelector(".scenario-tab.active"));
+              startScAuto();
+              o.disconnect();
+            }
+          });
+        }, { threshold: 0.35 });
+        scObs.observe(showcaseCommand);
+        window.addEventListener("resize", () => moveScenarioIndicator(document.querySelector(".scenario-tab.active")));
+      }
+
+      // ─── Workflow Stepper (syntax highlight + auto-advance on first view) ───
       const storySteps = {
         "1": {
           title: "Complaint Data Ingestion",
@@ -2288,7 +3398,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
         },
         "8": {
           title: "Claude Report Synthesis",
-          code: `import anthropic\nclient = anthropic.Anthropic()\n\nprompt = f"Analyze clustered tickets: {cluster_sample}"\nmessage = client.messages.create(\n    model="claude-3-5-sonnet-20241022",\n    max_tokens=1000,\n    messages=[{"role": "user", "content": prompt}]\n)\n# [SUCCESS] Executive summary generated.`,
+          code: `import anthropic\nclient = anthropic.Anthropic()\n\nprompt = f"Analyze clustered tickets: {cluster_sample}"\nmessage = client.messages.create(\n    model="claude",\n    max_tokens=1000,\n    messages=[{"role": "user", "content": prompt}]\n)\n# [SUCCESS] Executive summary generated.`,
           header: "Generate Executive Root Cause Summaries",
           desc: "Feeds ticket logs from critical anomalous clusters to Claude 3.5 Sonnet, synthesizing raw incidents into a human-readable engineering report identifying batch IDs and defect root causes.",
           metricKey: "LLM", metricVal: "Claude 3.5 Sonnet"
@@ -2371,9 +3481,7 @@ print(f"Loaded {len(df)} records from DuckDB.")
       document.querySelector(".workflow-mobile-next")?.addEventListener("click", () => { wfManual = true; stopWf(); activateWf(wfIndex + 1); });
       const wfCard = document.querySelector(".workflow-card");
       if (wfCard) {
-        wfCard.addEventListener("mouseenter", stopWf);
-        wfCard.addEventListener("mouseleave", () => { if (!wfManual) startWf(); });
-        const wfObs = new IntersectionObserver((es, o) => { es.forEach(e => { if (e.isIntersecting) { activateWf(0); startWf(); o.disconnect(); } }); }, { threshold: 0.3 });
+        const wfObs = new IntersectionObserver((es, o) => { es.forEach(e => { if (e.isIntersecting) { activateWf(0); o.disconnect(); } }); }, { threshold: 0.3 });
         wfObs.observe(wfCard);
       }
 
@@ -2432,13 +3540,10 @@ print(f"Loaded {len(df)} records from DuckDB.")
 
       const aiBoard = document.querySelector(".ai-board");
       if (aiBoard) {
-        aiBoard.addEventListener("mouseenter", stopAi);
-        aiBoard.addEventListener("mouseleave", () => { if (!aiManual) startAi(); });
         const aiObs = new IntersectionObserver((entries, obs) => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
               activateAi(0);
-              startAi();
               obs.disconnect();
             }
           });
@@ -2446,11 +3551,61 @@ print(f"Loaded {len(df)} records from DuckDB.")
         aiObs.observe(aiBoard);
       }
 
+      // ─── AskSkew Tabs ───
+      const qubotTabs = Array.from(document.querySelectorAll(".qubot-tab"));
+      const qubotPanes = Array.from(document.querySelectorAll(".qubot-preview-pane"));
+      const qbReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let qbIndex = 0, qbAuto = null, qbManual = false;
+
+      const activateQb = (index, isManual = false) => {
+        if (!qubotTabs.length) return;
+        qbIndex = ((index % qubotTabs.length) + qubotTabs.length) % qubotTabs.length;
+        const tab = qubotTabs[qbIndex];
+        const paneId = tab.getAttribute("data-qubot");
+        qubotTabs.forEach(t => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        qubotPanes.forEach(p => {
+          p.classList.toggle("active", p.getAttribute("data-qubot-pane") === paneId);
+        });
+        if (isManual && window.matchMedia("(max-width: 768px)").matches) {
+          const preview = document.querySelector(".qubot-preview");
+          if (preview) requestAnimationFrame(() => preview.scrollIntoView({ behavior: qbReduce ? "auto" : "smooth", block: "nearest" }));
+        }
+      };
+
+      const startQb = () => {
+        if (qbReduce || qbManual) return;
+        stopQb();
+        qbAuto = setInterval(() => activateQb(qbIndex + 1, false), 4800);
+      };
+
+      const stopQb = () => {
+        if (qbAuto) { clearInterval(qbAuto); qbAuto = null; }
+      };
+
+      qubotTabs.forEach((tab, i) => tab.addEventListener("click", () => {
+        qbManual = true;
+        stopQb();
+        activateQb(i, true);
+      }));
+
+      const qubotBoard = document.querySelector(".qubot-board");
+      if (qubotBoard) {
+        const qbObs = new IntersectionObserver((es, o) => {
+          es.forEach(e => { if (e.isIntersecting) { activateQb(0); o.disconnect(); } });
+        }, { threshold: 0.35 });
+        qbObs.observe(qubotBoard);
+      }
+
       // ─── Scroll Fade Animations ───
       const fadeTargets = document.querySelectorAll(
         '.section-header--centered, .feature-card, .metric-card, .case-card, ' +
         '.showcase-card, .workflow-card, .ai-board, .section-card, ' +
-        '.pricing-card, .cta-section h2, .big-heading, .agentic-card, ' +
+        '.pricing-card, .cta-section h2, .big-heading, .agentic-card, .qubot-board, ' +
         '.benefit-cell, .benefits-heading, .quotes-section__header'
       );
       fadeTargets.forEach(el => el.classList.add('fade-up'));

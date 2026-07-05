@@ -1,342 +1,227 @@
+import { NavLink, useNavigate } from "react-router-dom";
+import { navigateToBriefHash } from "../lib/dashboardNav";
 import {
   LayoutDashboard,
-  BrainCircuit,
   ClipboardList,
   Boxes,
   Activity,
-  Fingerprint,
   FileText,
   BarChart3,
-  BookOpen,
-  Database,
+  Cpu,
   Network,
-  ShieldAlert,
-  Settings,
+  ChevronRight,
+  ArrowUpRight,
 } from "lucide-react";
+import { useQualityAlerts, useLedger } from "../hooks";
+import rootskewLogo from "../assets/rootskew-logo-star.svg";
+import { SkewAILogo } from "./SkewAILogo";
 
-const Sidebar = ({
-  currentSection,
-  onNavigate,
-  isActive,
-  onOpenCopilot,
-  isCopilotOpen,
-}) => {
+const WORKSPACE = [
+  { to: "/triage", label: "Investigations", icon: ClipboardList },
+  { to: "/quality", label: "Defect Clusters", icon: Boxes },
+  { to: "/health", label: "Anomaly Detection", icon: Activity },
+  { to: "/kg", label: "Knowledge Graph", icon: Network },
+];
+
+const ANALYSIS = [
+  { to: "/ledger", label: "Root Cause Reports", icon: FileText },
+  { to: "/agents", label: "Agent Console", icon: BarChart3 },
+  { to: "/ml", label: "ML Runtime", icon: Cpu },
+];
+
+function todayIso() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function SidebarLink({ to, label, icon: Icon, end, onMenuClose }) {
   return (
-    <aside className={`sidebar ${isActive ? "active" : ""}`} id="sidebar">
-      <div
-        className="brand"
-        style={{ cursor: "pointer" }}
-        onClick={(e) => {
-          e.preventDefault();
-          onNavigate("overview");
-        }}
-      >
-        <div className="brand-logo">
-          <img
-            src="/assets/qualityiq-mark.svg"
-            width="22"
-            height="22"
-            alt=""
-            aria-hidden="true"
-            style={{ display: "block" }}
-          />
-        </div>
-        <div className="brand-text">
-          <span className="brand-name">QualityIQ</span>
-        </div>
-      </div>
+    <NavLink
+      to={to}
+      end={end}
+      className={({ isActive }) =>
+        `rs-nav-link${isActive ? " rs-nav-link--active" : ""}`
+      }
+      onClick={onMenuClose}
+    >
+      <span className="rs-nav-link__icon">
+        <Icon size={15} strokeWidth={2} />
+      </span>
+      <span className="rs-nav-link__label">{label}</span>
+    </NavLink>
+  );
+}
 
-      <nav className="nav">
-        {/* PRIMARY NAVIGATION */}
-        <div className="nav-group">
-          <button
-            className={`nav-item ${currentSection === "overview" ? "active" : ""}`}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate("overview");
-            }}
-          >
-            <span className="nav-icon">
-              <LayoutDashboard size={15} />
-            </span>
-            <span className="nav-item-label">Dashboard</span>
-          </button>
+export function Sidebar({ onOpenCopilot, isCopilotOpen, isActive, onMenuClose }) {
+  const navigate = useNavigate();
+  const alerts = useQualityAlerts({
+    window_days: 60,
+    baseline_days: 180,
+    reference_date: todayIso(),
+  });
+  const ledger = useLedger({ limit: 12 });
 
-          <button
-            className={`nav-item nav-item-ai ${isCopilotOpen ? "active" : ""}`}
-            onClick={(e) => {
-              e.preventDefault();
-              if (onOpenCopilot) onOpenCopilot();
-            }}
-          >
-            <span className="nav-icon nav-icon-ai">
-              <BrainCircuit size={16} strokeWidth={2.2} />
-            </span>
-            <div className="nav-item-ai-content">
-              <span className="nav-item-label">Root Cause AI</span>
-              <span className="nav-item-sublabel">
-                Engineering Intelligence
-              </span>
-            </div>
-          </button>
-        </div>
+  const investigations = [
+    ...(alerts.data?.alerts || []).slice(0, 2).map((a) => ({
+      id: `${a.product_sku}-${a.component}`,
+      name: `${a.product_sku} / ${a.component}`,
+      meta: `${a.region} · ${a.ticket_count} tickets`,
+      status: "critical",
+      href: `/quality?product_sku=${a.product_sku}&component=${encodeURIComponent(a.component)}&region=${a.region}`,
+    })),
+    ...(ledger.data?.rows || []).slice(0, 1).map((r) => ({
+      id: r.ledger_id,
+      name: `${r.agent_name}/${r.workflow}`,
+      meta: r.subject_id || "agent decision",
+      status: "active",
+      href: `/ledger?subject_type=${r.subject_type}&subject_id=${r.subject_id}`,
+    })),
+  ].slice(0, 3);
 
-        <hr className="nav-divider" />
-
-        {/* INVESTIGATION WORKSPACE */}
-        <div className="nav-group">
-          <span className="nav-section-header">Investigation Workspace</span>
-
-          <button
-            className={`nav-item ${currentSection === "kanban" ? "active" : ""}`}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate("kanban");
-            }}
-          >
-            <span className="nav-icon">
-              <ClipboardList size={15} />
-            </span>
-            <span className="nav-item-label">Investigations</span>
-          </button>
-
-          <button
-            className={`nav-item ${currentSection === "clusters" ? "active" : ""}`}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate("clusters");
-            }}
-          >
-            <span className="nav-icon">
-              <Boxes size={15} />
-            </span>
-            <span className="nav-item-label">Defect Clusters</span>
-          </button>
-
-          <button
-            className={`nav-item ${currentSection === "alerts" ? "active" : ""}`}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate("alerts");
-            }}
-          >
-            <span className="nav-icon">
-              <Activity size={15} />
-            </span>
-            <span className="nav-item-label">Anomaly Detection</span>
-          </button>
-
-          <button
-            className={`nav-item ${currentSection === "predictor" ? "active" : ""}`}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate("predictor");
-            }}
-          >
-            <span className="nav-icon">
-              <Fingerprint size={15} />
-            </span>
-            <span className="nav-item-label">Failure Patterns</span>
-          </button>
-        </div>
-
-        <hr className="nav-divider" />
-
-        {/* ANALYSIS & REPORTING */}
-        <div className="nav-group">
-          <span className="nav-section-header">Analysis & Reporting</span>
-
-          <button
-            className={`nav-item ${currentSection === "rca" ? "active" : ""}`}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate("rca");
-            }}
-          >
-            <span className="nav-icon">
-              <FileText size={15} />
-            </span>
-            <span className="nav-item-label">Root Cause Reports</span>
-          </button>
-
-          <button
-            className={`nav-item ${currentSection === "crm" ? "active" : ""}`}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate("crm");
-            }}
-          >
-            <span className="nav-icon">
-              <BarChart3 size={15} />
-            </span>
-            <span className="nav-item-label">Trend Analysis</span>
-          </button>
-
-          <button
-            className={`nav-item ${currentSection === "user-reports" ? "active" : ""}`}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate("user-reports");
-            }}
-          >
-            <span className="nav-icon">
-              <BookOpen size={15} />
-            </span>
-            <span className="nav-item-label">Knowledge Base</span>
-          </button>
-        </div>
-
-        <hr className="nav-divider" />
-
-        {/* DATA MANAGEMENT */}
-        <div className="nav-group">
-          <span className="nav-section-header">Data Management</span>
-
-          <button
-            className={`nav-item ${currentSection === "datatables" ? "active" : ""}`}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate("datatables");
-            }}
-          >
-            <span className="nav-icon">
-              <Database size={15} />
-            </span>
-            <span className="nav-item-label">Datasets</span>
-          </button>
-
-          <button
-            className={`nav-item ${currentSection === "connect" ? "active" : ""}`}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate("connect");
-            }}
-          >
-            <span className="nav-icon">
-              <Network size={15} />
-            </span>
-            <span className="nav-item-label">Complaint Sources</span>
-          </button>
-
-          <button
-            className={`nav-item ${currentSection === "wizard" ? "active" : ""}`}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate("wizard");
-            }}
-          >
-            <span className="nav-icon">
-              <ShieldAlert size={15} />
-            </span>
-            <span className="nav-item-label">Warranty Claims</span>
-          </button>
-        </div>
-
-        <hr className="nav-divider" />
-
-        {/* SETTINGS */}
-        <div className="nav-group">
-          <button
-            className={`nav-item ${currentSection === "account-settings" ? "active" : ""}`}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate("account-settings");
-            }}
-          >
-            <span className="nav-icon">
-              <Settings size={15} />
-            </span>
-            <span className="nav-item-label">Settings</span>
-          </button>
-        </div>
-      </nav>
-
-      <div className="recent-investigations-section">
-        <div className="recent-investigations-header">
-          <h4 className="recent-investigations-title">Recent Investigations</h4>
-          <span className="recent-investigations-subtitle">
-            Continue where you left off
+  return (
+    <aside
+      className={`sidebar rs-sidebar${isActive ? " active" : ""}`}
+      id="sidebar"
+      aria-label="Main navigation"
+    >
+      <header className="rs-sidebar__brand">
+        <NavLink to="/brief" className="rs-sidebar__brand-link" onClick={onMenuClose}>
+          <span className="rs-sidebar__brand-mark">
+            <img src={rootskewLogo} width="26" height="26" alt="" aria-hidden="true" />
           </span>
-        </div>
+          <span className="rs-sidebar__brand-text">
+            <span className="rs-sidebar__brand-name">RootSkew</span>
+            <span className="rs-sidebar__brand-tag">NHTSA portfolio demo</span>
+          </span>
+        </NavLink>
+      </header>
 
-        <div className="recent-investigations-list">
-          <button
-            className="recent-investigation-item"
-            onClick={(e) => {
-              e.preventDefault();
-              if (onNavigate) onNavigate("rca");
-              if (onOpenCopilot) onOpenCopilot();
-            }}
-          >
-            <div className="recent-investigation-main">
-              <span className="recent-investigation-dot status-critical"></span>
-              <span className="recent-investigation-name">
-                Compressor Failure Spike
-              </span>
-            </div>
-            <div className="recent-investigation-meta">
-              <span>South Region</span>
-              <span className="meta-separator">•</span>
-              <span>Critical</span>
-            </div>
-          </button>
+      <div className="rs-sidebar__rule" aria-hidden="true" />
+
+      <div className="rs-sidebar__body">
+        <nav className="rs-sidebar__primary" aria-label="Primary">
+          <SidebarLink
+            to="/brief"
+            label="Dashboard"
+            icon={LayoutDashboard}
+            end
+            onMenuClose={onMenuClose}
+          />
 
           <button
-            className="recent-investigation-item"
-            onClick={(e) => {
-              e.preventDefault();
-              if (onNavigate) onNavigate("rca");
-              if (onOpenCopilot) onOpenCopilot();
+            type="button"
+            className={`rs-skewai-card${isCopilotOpen ? " rs-skewai-card--open" : ""}`}
+            onClick={() => {
+              onOpenCopilot?.();
+              onMenuClose?.();
             }}
           >
-            <div className="recent-investigation-main">
-              <span className="recent-investigation-dot status-investigating"></span>
-              <span className="recent-investigation-name">
-                Battery Overheating Pattern
-              </span>
-            </div>
-            <div className="recent-investigation-meta">
-              <span>Plant B-204</span>
-              <span className="meta-separator">•</span>
-              <span>Investigating</span>
-            </div>
+            <span className="rs-skewai-card__icon">
+              <SkewAILogo size={28} />
+            </span>
+            <span className="rs-skewai-card__copy">
+              <span className="rs-skewai-card__title">SkewAI</span>
+              <span className="rs-skewai-card__sub">NHTSA Investigation Copilot</span>
+            </span>
+            <ArrowUpRight size={14} className="rs-skewai-card__arrow" aria-hidden="true" />
           </button>
+        </nav>
 
+        <section className="rs-sidebar__section">
+          <h2 className="rs-sidebar__section-title">Investigation Workspace</h2>
+          <div className="rs-sidebar__section-links">
+            {WORKSPACE.map((item) => (
+              <SidebarLink key={item.to} {...item} onMenuClose={onMenuClose} />
+            ))}
+          </div>
+        </section>
+
+        <section className="rs-sidebar__section">
+          <h2 className="rs-sidebar__section-title">Analysis &amp; Reporting</h2>
+          <div className="rs-sidebar__section-links">
+            {ANALYSIS.map((item) => (
+              <SidebarLink key={item.to} {...item} onMenuClose={onMenuClose} />
+            ))}
+          </div>
+        </section>
+
+        <section className="rs-sidebar__recent" aria-label="Recent investigations">
+          <div className="rs-sidebar__recent-head">
+            <h3>Recent Investigations</h3>
+            <span>{investigations.length ? "Continue where you left off" : "No open cases"}</span>
+          </div>
+          <div className="rs-sidebar__recent-list">
+            {investigations.length === 0 ? (
+              <button
+                type="button"
+                className="rs-recent-item"
+                onClick={() => {
+                  onOpenCopilot?.();
+                  onMenuClose?.();
+                }}
+              >
+                <span className={`rs-recent-item__dot rs-recent-item__dot--active`} />
+                <span className="rs-recent-item__copy">
+                  <strong>Start with SkewAI</strong>
+                  <span>Ask about defects, regions, or spikes</span>
+                </span>
+                <ChevronRight size={14} aria-hidden="true" />
+              </button>
+            ) : (
+              investigations.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="rs-recent-item"
+                  onClick={() => {
+                    navigate(item.href);
+                    onMenuClose?.();
+                  }}
+                >
+                  <span className={`rs-recent-item__dot rs-recent-item__dot--${item.status}`} />
+                  <span className="rs-recent-item__copy">
+                    <strong>{item.name}</strong>
+                    <span>{item.meta}</span>
+                  </span>
+                  <ChevronRight size={14} aria-hidden="true" />
+                </button>
+              ))
+            )}
+          </div>
           <button
-            className="recent-investigation-item"
-            onClick={(e) => {
-              e.preventDefault();
-              if (onNavigate) onNavigate("rca");
-              if (onOpenCopilot) onOpenCopilot();
+            type="button"
+            className="rs-sidebar__recent-all"
+            onClick={() => {
+              navigate("/triage");
+              onMenuClose?.();
             }}
           >
-            <div className="recent-investigation-main">
-              <span className="recent-investigation-dot status-resolved"></span>
-              <span className="recent-investigation-name">
-                Motor Vibration Cluster
-              </span>
-            </div>
-            <div className="recent-investigation-meta">
-              <span>Supplier Group C</span>
-              <span className="meta-separator">•</span>
-              <span>Resolved</span>
-            </div>
+            View all investigations
+            <ChevronRight size={13} aria-hidden="true" />
           </button>
-        </div>
+        </section>
 
-        <a
-          href="#"
-          className="recent-investigations-footer-link"
-          onClick={(e) => {
-            e.preventDefault();
-            if (onNavigate) onNavigate("rca");
-          }}
-        >
-          View All Investigations <span className="arrow">→</span>
-        </a>
+        <footer className="rs-sidebar__foot">
+          <span className="rs-sidebar__foot-label">Quick links</span>
+          <nav className="rs-sidebar__foot-links" aria-label="Sidebar shortcuts">
+            <button
+              type="button"
+              className="rs-sidebar__foot-link"
+              onClick={() => {
+                navigateToBriefHash(navigate, "#qi-backtest");
+                onMenuClose?.();
+              }}
+            >
+              Backtest
+            </button>
+            <NavLink to="/health" className="rs-sidebar__foot-link" onClick={onMenuClose}>
+              Anomalies
+            </NavLink>
+            <NavLink to="/ml" className="rs-sidebar__foot-link" onClick={onMenuClose}>
+              ML runtime
+            </NavLink>
+          </nav>
+        </footer>
       </div>
     </aside>
   );
-};
-
-export default Sidebar;
+}

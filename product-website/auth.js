@@ -1,5 +1,5 @@
 (function () {
-  var SESSION_KEY = 'qualityiq_session';
+  var SESSION_KEY = 'rootskew_session';
 
   function saveSession(payload) {
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(payload));
@@ -22,7 +22,7 @@
     el.textContent = '';
   }
 
-  window.QualityIQAuth = {
+  window.RootSkewAuth = {
     saveSession: saveSession,
     goToDashboard: goToDashboard,
     showMessage: showMessage,

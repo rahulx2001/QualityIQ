@@ -35,7 +35,8 @@ body.nav-open {
     .tab-toggle-btn,
     .scenario-tab,
     .ai-prompt,
-    .agentic-tab {
+    .agentic-tab,
+    .qubot-tab {
         min-height: 44px;
     }
 }
@@ -83,8 +84,36 @@ body.nav-open {
         padding: 16px;
     }
 
+    .showcase-command {
+        padding: 14px;
+    }
+
+    .showcase-command__head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .showcase-command__meta {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .showcase-command__controls-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .showcase-kpi__value-row {
+        flex-wrap: wrap;
+    }
+
     .showcase-kpi-row {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .showcase-chart-header {
+        flex-direction: column;
+        align-items: flex-start;
     }
 
     .scenario-tabs {
@@ -153,13 +182,73 @@ body.nav-open {
         min-width: min(280px, 70vw);
     }
 
-    .platform-spotlight {
+    .big-heading-section {
         padding-top: 56px;
-        padding-bottom: 56px;
+        padding-bottom: 32px;
     }
 
-    .platform-spotlight__heading {
-        margin-bottom: 28px;
+    .mosaic-art--hero {
+        width: min(200px, 36vw);
+    }
+
+    .mosaic-art--warm {
+        width: min(150px, 30vw);
+    }
+
+    .mosaic-art--cyan {
+        width: min(140px, 28vw);
+    }
+
+    .section-pixel--bottom-right {
+        bottom: 12px;
+        right: 20px;
+    }
+
+    .product-section-header {
+        padding-bottom: 36px;
+    }
+
+    .agentic-section__inner {
+        padding-bottom: 40px;
+    }
+
+    .qubot-section__inner {
+        padding-bottom: 40px;
+    }
+
+    .qubot-card {
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .qubot-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .qubot-stat:nth-child(2) {
+        border-right: none;
+    }
+
+    .qubot-stat:nth-child(1),
+    .qubot-stat:nth-child(2) {
+        border-bottom: 1px solid var(--color-ash-border);
+    }
+
+    .qubot-arch__row--main {
+        grid-template-columns: 1fr;
+    }
+
+    .qubot-arch__explain {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .qubot-arch__explain-card:nth-child(2) {
+        border-right: none;
+    }
+
+    .qubot-arch__explain-card:nth-child(1),
+    .qubot-arch__explain-card:nth-child(2) {
+        border-bottom: 1px solid var(--color-ash-border);
     }
 }
 
@@ -294,6 +383,10 @@ body.nav-open {
         padding: 48px 0 56px;
     }
 
+    .mosaic-art--hero {
+        width: min(220px, 42vw);
+    }
+
     .hero-headline {
         font-size: clamp(28px, 8.5vw, 36px);
         line-height: 1.14;
@@ -353,9 +446,55 @@ body.nav-open {
         padding: 12px;
     }
 
+    .showcase-command__title {
+        font-size: 16px;
+    }
+
     .dash-kpi-value,
     .showcase-kpi-value {
         font-size: 18px;
+    }
+
+    .scenario-tabs {
+        width: 100%;
+    }
+
+    .showcase-chart-insight {
+        flex-direction: column;
+    }
+
+    .showcase-kpi-spark {
+        display: none;
+    }
+
+    .hero-dash__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-dash__chart-canvas {
+        min-height: 120px;
+    }
+
+    .hero-dash__alert {
+        min-height: 0;
+    }
+
+    .hero-dash__chart .dash-chart-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-dash__table .dash-table-row {
+        grid-template-columns: 1.6fr 1.2fr 0.8fr 0.9fr;
+        font-size: 11px;
+    }
+
+    .hero-dash__ticket-track {
+        max-width: 48px;
+    }
+
+    .hero-dash__kpi:hover {
+        transform: none;
     }
 
     .section-module,
@@ -509,16 +648,37 @@ body.nav-open {
         padding: 48px 0 0;
     }
 
+    .mosaic-art--hero {
+        width: min(170px, 46vw);
+    }
+
+    .mosaic-art--warm {
+        width: min(120px, 32vw);
+    }
+
+    .mosaic-art--cyan {
+        width: min(110px, 30vw);
+    }
+
     .hero-product {
         padding-bottom: 32px;
     }
 
-    .platform-spotlight {
-        padding: 48px 0 56px;
+    .big-heading-section {
+        padding: 48px 0 28px;
     }
 
-    .platform-spotlight__heading {
-        margin-bottom: 24px;
+    .section-pixel--bottom-right {
+        bottom: 8px;
+        right: 16px;
+    }
+
+    .product-section-header {
+        padding-bottom: 28px;
+    }
+
+    .agentic-section__inner {
+        padding-bottom: 32px;
     }
 
     .big-heading {
@@ -527,6 +687,18 @@ body.nav-open {
 
     .agentic-card {
         border-radius: 0;
+    }
+
+    .qubot-board {
+        border-radius: 0;
+    }
+
+    .qubot-content {
+        padding: 32px 20px;
+    }
+
+    .qubot-heading {
+        font-size: clamp(28px, 7vw, 36px);
     }
 
     .ai-section__heading {
@@ -562,6 +734,74 @@ body.nav-open {
 
 /* ─── Interactive sections — phone & small tablet (≤768px) ─── */
 @media (max-width: 768px) {
+    /* ── Qubot: preview directly under tabs ── */
+    .qubot-card {
+        display: flex;
+        flex-direction: column;
+        overflow: visible;
+        min-height: 0;
+    }
+
+    .qubot-content {
+        padding: 0;
+        min-height: 0;
+    }
+
+    .qubot-section {
+        padding: 56px 0 48px;
+    }
+
+    .qubot-content {
+        padding: 32px 20px 28px;
+    }
+
+    .qubot-brand {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .qubot-tab.active .qubot-tab-desc {
+        max-height: 160px;
+    }
+
+    .qubot-preview {
+        padding: 20px;
+        border-top: 1px solid rgba(94, 76, 255, 0.15);
+    }
+
+    .qubot-preview__hint {
+        display: none;
+    }
+
+    .qubot-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .qubot-stat {
+        border-right: none;
+        border-bottom: 1px solid var(--color-ash-border);
+    }
+
+    .qubot-stat:last-child {
+        border-bottom: none;
+    }
+
+    .qubot-evidence-row {
+        grid-template-columns: 1.1fr 0.9fr 0.65fr 0.65fr;
+        font-size: 10px;
+        gap: 6px;
+        padding: 10px 8px;
+    }
+
+    .qubot-digest__split {
+        grid-template-columns: 1fr;
+    }
+
+    .qubot-digest__head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
     /* ── Agentic AI: preview directly under tabs ── */
     .agentic-card {
         display: flex;

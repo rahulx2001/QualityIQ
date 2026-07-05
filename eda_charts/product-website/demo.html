@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Book a demo — QualityIQ</title>
+  <meta name="description" content="Schedule a QualityIQ demo with our team.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+  <div class="auth-page">
+    <div class="auth-page__dots" aria-hidden="true"></div>
+
+    <header class="auth-nav">
+      <div class="auth-nav__inner">
+        <div class="auth-nav__left">
+          <a class="auth-back" href="index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            <span class="auth-back__label">Back</span>
+          </a>
+          <a class="nav-brand" href="index.html">
+            <span class="nav-brand-icon">
+              <img src="assets/qualityiq-mark.svg" width="16" height="16" alt="" aria-hidden="true">
+            </span>
+            <span>QualityIQ</span>
+          </a>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="login.html">Login</a>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <div class="auth-layout">
+        <aside class="auth-aside">
+          <div>
+            <span class="auth-aside__eyebrow">Book a demo</span>
+            <h1>See QualityIQ on your data</h1>
+            <p>Walk through anomaly detection, semantic clustering, and AI-generated RCA with a product specialist tailored to your manufacturing or IoT workflow.</p>
+            <ul class="auth-aside__list">
+              <li>30-minute live product walkthrough</li>
+              <li>Deployment options for cloud or on-premise</li>
+              <li>Enterprise security and RBAC overview</li>
+            </ul>
+          </div>
+        </aside>
+
+        <section class="auth-panel">
+          <div id="demo-panel">
+            <div class="auth-panel__header">
+              <h2>Request a demo</h2>
+              <p>Tell us about your team and we will follow up within one business day.</p>
+            </div>
+
+            <div id="auth-message" class="auth-message" role="alert"></div>
+
+            <form id="demo-form" class="auth-form">
+              <div class="auth-row">
+                <div class="auth-field">
+                  <label for="demo-name">Full name</label>
+                  <input id="demo-name" name="name" type="text" autocomplete="name" placeholder="Alex Rivera" required>
+                </div>
+                <div class="auth-field">
+                  <label for="demo-company">Company</label>
+                  <input id="demo-company" name="company" type="text" autocomplete="organization" placeholder="Acme Manufacturing" required>
+                </div>
+              </div>
+              <div class="auth-field">
+                <label for="demo-email">Email</label>
+                <input id="demo-email" name="email" type="email" autocomplete="email" placeholder="you@gmail.com or you@company.com" required>
+                <p class="auth-field__hint">Any email works — we support MSMEs and enterprise teams alike.</p>
+              </div>
+              <div class="auth-field">
+                <label for="demo-team">Team size</label>
+                <select id="demo-team" name="team">
+                  <option value="1-10">1–10 people</option>
+                  <option value="11-50">11–50 people</option>
+                  <option value="51-200">51–200 people</option>
+                  <option value="200+">200+ people</option>
+                </select>
+              </div>
+              <div class="auth-field">
+                <label for="demo-notes">What would you like to see?</label>
+                <textarea id="demo-notes" name="notes" placeholder="Anomaly detection, RCA workflows, executive dashboards…"></textarea>
+              </div>
+              <div class="auth-actions">
+                <button class="btn btn--primary btn--lg" type="submit">Book a demo</button>
+                <a class="btn btn--ghost btn--lg" href="signup.html">Start for free instead</a>
+              </div>
+            </form>
+          </div>
+
+          <div id="demo-success" class="auth-success" hidden>
+            <div class="auth-success__icon" aria-hidden="true">✓</div>
+            <div class="auth-panel__header">
+              <h2>Demo request received</h2>
+              <p>Thanks for reaching out. Our team will contact you within one business day to schedule your walkthrough.</p>
+            </div>
+            <div class="auth-actions">
+              <a class="btn btn--violet btn--lg" href="signup.html">Start for free while you wait</a>
+              <a class="btn btn--ghost btn--lg" href="index.html">Back to homepage</a>
+            </div>
+          </div>
+
+          <p class="auth-footnote">
+            Prefer email?
+            <a href="mailto:rahulsinghx2001@gmail.com?subject=QualityIQ%20Demo%20Request">rahulsinghx2001@gmail.com</a>
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+
+</html>

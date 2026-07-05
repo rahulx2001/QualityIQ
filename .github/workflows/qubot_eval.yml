@@ -13,7 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Offline CI runs against the committed fixture — zero API spend, reproducible.
+      APP_ENV: development
+      DASHBOARD_API_KEY: ci-dev-key
       QUBOT_DB: eval/qubot/fixtures/eval.duckdb
+      QUBOT_SKIP_REPORT: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,5 +27,9 @@ jobs:
         run: python -m src.qubot.context_lint
       - name: Offline eval (fixture DB, N=3, zero API spend)
         run: python -m eval.qubot.run_eval --offline --trials 3
+      - name: Context ON/OFF ablation (sidecar only — does not overwrite offline_latest)
+        run: python -m eval.qubot.run_eval --offline --trials 3 --context-ablation
       - name: Check ship gates vs baseline
         run: python -m eval.qubot.report --mode offline --check-gates --baseline eval/qubot/baseline.json
+      - name: Publish offline eval table (after ablation so doc is fresh)
+        run: python -m eval.qubot.report --mode offline --publish-offline --baseline eval/qubot/baseline.json

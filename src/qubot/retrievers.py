@@ -8,23 +8,22 @@ Discipline enforced here:
 """
 from __future__ import annotations
 
-import os
 import re
 import time
 from datetime import date, timedelta
-from functools import lru_cache
 from pathlib import Path
 from typing import Callable
 
 import duckdb
 from pydantic import BaseModel, Field
 
+from src.qubot.db_paths import qubot_db_path
 from src.qubot.schemas import Evidence, Filters
-
-# QUBOT_DB lets the eval point at the committed fixture (§10.1) without code changes.
-DB_PATH = os.getenv("QUBOT_DB", "data/nhtsa.duckdb")
 _SCHEMA_DIR = Path(__file__).resolve().parents[2] / "context" / "schemas"
 _COL_ROW = re.compile(r"^\|\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\|")
+_DESCRIBE_ROW = re.compile(
+    r"^([a-zA-Z_][a-zA-Z0-9_]*)\s+(BIGINT|INTEGER|VARCHAR|BOOLEAN|DATE|DOUBLE)\b"
+)
 ANALYSIS_FLOOR = date(2015, 1, 1)  # mandatory_filters.md
 
 
@@ -32,7 +31,7 @@ ANALYSIS_FLOOR = date(2015, 1, 1)  # mandatory_filters.md
 
 
 def _conn() -> duckdb.DuckDBPyConnection:
-    return duckdb.connect(DB_PATH, read_only=True)  # ALWAYS read-only (§5.3)
+    return duckdb.connect(qubot_db_path(), read_only=True)  # ALWAYS read-only (§5.3)
 
 
 def load_columns_from_context_schemas() -> dict[str, set[str]]:
@@ -41,8 +40,9 @@ def load_columns_from_context_schemas() -> dict[str, set[str]]:
     for md in _SCHEMA_DIR.glob("*.md"):
         cols: set[str] = set()
         for line in md.read_text(encoding="utf-8").splitlines():
-            m = _COL_ROW.match(line.strip())
-            if m and m.group(1).lower() != "column":
+            stripped = line.strip()
+            m = _COL_ROW.match(stripped) or _DESCRIBE_ROW.match(stripped)
+            if m and m.group(1).lower() not in ("column", "column_name"):
                 cols.add(m.group(1))
         out[md.stem] = cols
     return out
@@ -58,15 +58,46 @@ def _safe_ident(col: str) -> str:
     return col
 
 
-@lru_cache(maxsize=1)
+_DAO_CACHE: tuple[date, float] | None = None
+_DAO_TTL_SEC = 300.0
+
+
+def invalidate_data_as_of_cache() -> None:
+    """Call after warehouse re-ingest so staleness disclosure stays honest (§8.3)."""
+    global _DAO_CACHE
+    _DAO_CACHE = None
+
+
 def data_as_of() -> date:
-    """Max ingest date — stamped on EVERY answer (§8.3). One cached query."""
+    """Max ingest date — stamped on EVERY answer (§8.3). TTL cache (5 min)."""
+    import time
+
+    global _DAO_CACHE
+    now = time.time()
+    if _DAO_CACHE is not None and now - _DAO_CACHE[1] < _DAO_TTL_SEC:
+        return _DAO_CACHE[0]
     con = _conn()
     try:
         val = con.execute("SELECT max(date_received) FROM complaints").fetchone()[0]
     finally:
         con.close()
-    return val if isinstance(val, date) else date.fromisoformat(str(val)[:10])
+    dao = val if isinstance(val, date) else date.fromisoformat(str(val)[:10])
+    _DAO_CACHE = (dao, now)
+    return dao
+
+
+def staleness_warning() -> str:
+    """Prepend when warehouse lag exceeds 14 days (architecture review §4.1 #16)."""
+    from datetime import date as date_cls
+
+    dao = data_as_of()
+    lag = (date_cls.today() - dao).days
+    if lag > 14:
+        return (
+            f"Note: NHTSA warehouse data may be up to {lag} days behind today "
+            f"(latest complaint date: {dao}).\n\n"
+        )
+    return ""
 
 
 def _ids(rows: list[dict], col: str) -> list[str]:
@@ -86,6 +117,7 @@ class SqlAggregateParams(BaseModel):
     filters: Filters = Field(default_factory=Filters)
     group_by: list[str] = Field(default_factory=lambda: ["component"])
     limit: int = Field(10, le=50)
+    total_only: bool = False
 
 
 class SpikesInWindowParams(BaseModel):
@@ -114,6 +146,14 @@ class BacktestProofParams(BaseModel):
     component: str | None = None
     model: str | None = None
     only_caught: bool = False
+    limit: int = Field(50, le=50)
+
+
+class ComparisonDeltaParams(BaseModel):
+    """Year-over-year comparison (v3 §7.6): SQL computes counts and deltas."""
+    filters: Filters = Field(default_factory=Filters)
+    year_a: int = Field(..., ge=1990, le=2100)
+    year_b: int = Field(..., ge=1990, le=2100)
 
 
 # ───────────────────────── filter WHERE builder ───────────────────────────
@@ -143,8 +183,23 @@ def _complaint_where(f: Filters) -> tuple[str, list]:
 
 
 def sql_aggregate(params: SqlAggregateParams) -> Evidence:
-    group_cols = [_safe_ident(c) for c in (params.group_by or ["component"])]
     where, wparams = _complaint_where(params.filters)
+    if params.total_only:
+        sql = f"SELECT count(*) AS complaint_count FROM complaints WHERE {where}"
+        con = _conn()
+        try:
+            n = int(con.execute(sql, wparams).fetchone()[0])
+            rows = [{"complaint_count": n}]
+            sample_sql = (
+                f"SELECT odi_number FROM complaints WHERE {where} "
+                f"ORDER BY date_received DESC LIMIT 5"
+            )
+            sample = [str(r[0]) for r in con.execute(sample_sql, wparams).fetchall()]
+        finally:
+            con.close()
+        return Evidence(retriever="sql_aggregate", rows=rows, citable_ids=sample, sql=sql)
+
+    group_cols = [_safe_ident(c) for c in (params.group_by or ["component"])]
     gsql = ", ".join(group_cols)
     sql = (
         f"SELECT {gsql}, count(*) AS complaint_count "
@@ -155,7 +210,6 @@ def sql_aggregate(params: SqlAggregateParams) -> Evidence:
     try:
         rows = [dict(zip([*group_cols, "complaint_count"], r))
                 for r in con.execute(sql, [*wparams, params.limit]).fetchall()]
-        # Sample citable ODI numbers for the same filter (so the narrator can cite).
         sample_sql = (
             f"SELECT odi_number FROM complaints WHERE {where} "
             f"ORDER BY date_received DESC LIMIT 10"
@@ -168,9 +222,8 @@ def sql_aggregate(params: SqlAggregateParams) -> Evidence:
 
 def spikes_in_window(params: SpikesInWindowParams) -> Evidence:
     date_to = params.date_to or data_as_of()
-    # Default "recent" window = 90 days. NHTSA ingestion lag makes a 30-day window frequently
-    # empty; 90d matches the v_recent_90d_spikes view and is what "recent" honestly means here.
-    date_from = params.date_from or (date_to - timedelta(days=90))
+    # Default recent window = 30 days (spike_scan playbook §7.2; v_recent_30d_spikes view).
+    date_from = params.date_from or (date_to - timedelta(days=30))
     clauses = ["week >= ?", "week <= ?", "z_score >= ?"]
     wparams: list = [date_from, date_to, params.min_zscore]
     if params.make:
@@ -226,14 +279,14 @@ def similar_complaints(params: SimilarComplaintsParams) -> Evidence:
         if cluster_id is None:
             return Evidence(retriever="similar_complaints", rows=[], citable_ids=[], sql="")
         sql = (
-            "SELECT c.odi_number, c.make, c.model, c.component, "
+            "SELECT c.odi_number, c.make, c.model, c.component, c.date_received, "
             "substr(c.summary,1,160) AS summary "
             "FROM complaints c JOIN cluster_assignments a USING (odi_number) "
             "WHERE a.cluster_id = ? AND c.odi_number <> ? "
             "ORDER BY c.date_received DESC LIMIT ?"
         )
         anchor = int(params.anchor_odi) if params.anchor_odi else -1
-        cols = ["odi_number", "make", "model", "component", "summary"]
+        cols = ["odi_number", "make", "model", "component", "date_received", "summary"]
         rows = [dict(zip(cols, r))
                 for r in con.execute(sql, [cluster_id, anchor, params.limit]).fetchall()]
     finally:
@@ -294,13 +347,13 @@ def backtest_proof(params: BacktestProofParams) -> Evidence:
     sql = (
         "SELECT recall_id, make, model, component, alert_date, recall_date, "
         "lead_days, caught FROM backtest_results "
-        f"WHERE {where} ORDER BY caught DESC, lead_days DESC NULLS LAST LIMIT 50"
+        f"WHERE {where} ORDER BY caught DESC, lead_days DESC NULLS LAST LIMIT ?"
     )
     con = _conn()
     try:
         cols = ["recall_id", "make", "model", "component", "alert_date",
                 "recall_date", "lead_days", "caught"]
-        rows = [dict(zip(cols, r)) for r in con.execute(sql, wparams).fetchall()]
+        rows = [dict(zip(cols, r)) for r in con.execute(sql, [*wparams, params.limit]).fetchall()]
         # Scoreboard: let the DB (not the LLM) compute the summary statistics.
         if params.only_caught:
             stat = con.execute(
@@ -320,6 +373,42 @@ def backtest_proof(params: BacktestProofParams) -> Evidence:
                     citable_ids=_ids(rows, "recall_id"), sql=sql)
 
 
+def comparison_delta(params: ComparisonDeltaParams) -> Evidence:
+    """Third comparison statement (§7.6): DB computes counts + absolute/percent deltas."""
+    from datetime import date
+
+    ya, yb = params.year_a, params.year_b
+    base = params.filters.model_copy(update={"date_from": None, "date_to": None})
+    where, wparams = _complaint_where(base)
+    sql = (
+        "WITH count_a AS ("
+        f"  SELECT count(*)::BIGINT AS c FROM complaints WHERE {where} "
+        "  AND date_received >= ? AND date_received <= ?"
+        "), count_b AS ("
+        f"  SELECT count(*)::BIGINT AS c FROM complaints WHERE {where} "
+        "  AND date_received >= ? AND date_received <= ?"
+        ") "
+        "SELECT ? AS period_a, count_a.c AS count_a, "
+        "? AS period_b, count_b.c AS count_b, "
+        "(count_b.c - count_a.c) AS delta_absolute, "
+        "CASE WHEN count_a.c > 0 "
+        "THEN round(100.0 * (count_b.c - count_a.c) / count_a.c, 1) END AS delta_percent "
+        "FROM count_a, count_b"
+    )
+    a_from, a_to = date(ya, 1, 1), date(ya, 12, 31)
+    b_from, b_to = date(yb, 1, 1), date(yb, 12, 31)
+    bind = [*wparams, a_from, a_to, *wparams, b_from, b_to, ya, yb]
+    con = _conn()
+    try:
+        row = con.execute(sql, bind).fetchone()
+        cols = ["period_a", "count_a", "period_b", "count_b",
+                "delta_absolute", "delta_percent"]
+        rows = [dict(zip(cols, row))]
+    finally:
+        con.close()
+    return Evidence(retriever="comparison_delta", rows=rows, citable_ids=[], sql=sql)
+
+
 # ───────────────────────────────── registry ───────────────────────────────
 
 RETRIEVERS: dict[str, tuple[type[BaseModel], Callable[..., Evidence]]] = {
@@ -328,6 +417,7 @@ RETRIEVERS: dict[str, tuple[type[BaseModel], Callable[..., Evidence]]] = {
     "similar_complaints": (SimilarComplaintsParams, similar_complaints),
     "cluster_themes":     (ClusterThemesParams,     cluster_themes),
     "backtest_proof":     (BacktestProofParams,     backtest_proof),
+    "comparison_delta":   (ComparisonDeltaParams,   comparison_delta),
 }
 
 

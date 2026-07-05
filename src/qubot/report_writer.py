@@ -1,19 +1,24 @@
 """Markdown report per answer (v3 §9.1). The report IS the case-study artifact.
 
+Set ``QUBOT_SKIP_REPORT=1`` to suppress writes (eval harness, bulk CI).
+
 Contains: question, answer, evidence tables, citations as NHTSA links, the FULL Plan
 (route, triggers, steps with row counts, context resources with hashes, repair record),
 cost, latency, data_as_of, context_version.
 """
 from __future__ import annotations
 
+import os
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from src.qubot.schemas import QubotAnswer
 
 REPORT_DIR = Path(__file__).resolve().parents[2] / "reports" / "qubot"
-NHTSA_COMPLAINT = "https://www.nhtsa.gov/?nhtsaId={id}"
+# NHTSA public link patterns (PRD OQ2), kept consistent with the dashboard citationHref():
+# complaints deep-link by ODI complaint id; recalls by campaign number.
+NHTSA_COMPLAINT = "https://www.nhtsa.gov/vehiclecomplaints?complaintId={id}"
 NHTSA_RECALL = "https://www.nhtsa.gov/recalls?nhtsaId={id}"
 
 
@@ -64,6 +69,10 @@ def _plan_block(ans: QubotAnswer) -> str:
         f"- **context_version**: `{p.context_version[:12]}`",
         f"- **context_resources**: {p.context_resources}",
     ]
+    if p.parent_plan_id:
+        lines.append(f"- **parent_plan_id**: `{p.parent_plan_id}`")
+    if p.followup_changes:
+        lines.append(f"- **followup_changes**: {p.followup_changes}")
     if p.steps:
         lines.append("- **steps**:")
         for s in p.steps:
@@ -79,10 +88,12 @@ def _plan_block(ans: QubotAnswer) -> str:
     return "\n".join(lines)
 
 
-def write_report(ans: QubotAnswer, question: str, now: datetime | None = None) -> str:
+def write_report(ans: QubotAnswer, question: str, now: datetime | None = None) -> str | None:
+    if os.getenv("QUBOT_SKIP_REPORT", "").strip().lower() in ("1", "true", "yes"):
+        return None
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
-    now = now or datetime.now()
-    fname = f"{now:%Y%m%d-%H%M%S}_{_slug(question)}.md"
+    now = now or datetime.now(timezone.utc)
+    fname = f"{now:%Y%m%d-%H%M%S%f}_{_slug(question)}.md"
     path = REPORT_DIR / fname
     body = f"""# Qubot answer
 

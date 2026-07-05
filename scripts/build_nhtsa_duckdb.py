@@ -18,6 +18,7 @@ Run:  .venv/bin/python -m scripts.build_nhtsa_duckdb
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
 import duckdb
 import numpy as np
@@ -25,16 +26,14 @@ import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.feature_extraction.text import TfidfVectorizer
 
+from src.backtest.engine import replay_backtest, weekly_anomalies
+
 SRC_DB = "v2/data/quality_intelligence.db"
 OUT_DB = "data/nhtsa.duckdb"
 
 # Analysis window: NHTSA data has garbage dates (year 1917). Keep a sane modern window.
 MIN_DATE = "2015-01-01"
-ROLLING_WEEKS = 8          # Phase-3 trailing window
-MIN_HISTORY = 4            # need >= this many prior weeks before we trust a z-score
 N_CLUSTERS = 14            # Phase-5 doc: "HDBSCAN found ~14 clusters"; we fix K for determinism
-BACKTEST_LOOKBACK_DAYS = 365
-BACKTEST_ZSCORE = 3.0
 
 
 def _load_source(cap_per_model: int | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -94,48 +93,6 @@ def _load_source(cap_per_model: int | None = None) -> tuple[pd.DataFrame, pd.Dat
     return complaints, recalls
 
 
-def _weekly_anomalies(complaints: pd.DataFrame) -> pd.DataFrame:
-    """Phase-3: per (make, model, component) weekly counts + trailing rolling z-score."""
-    df = complaints.copy()
-    df["date_received"] = pd.to_datetime(df["date_received"])
-    # Snap to Monday of the week (matches date_trunc('week') in the phase doc).
-    df["week"] = df["date_received"].dt.to_period("W-MON").dt.start_time.dt.date
-    grp = (
-        df.groupby(["make", "model", "component", "week"])
-        .size()
-        .reset_index(name="complaint_count")
-        .sort_values(["make", "model", "component", "week"])
-    )
-    out_rows = []
-    for (make, model, component), g in grp.groupby(["make", "model", "component"]):
-        g = g.sort_values("week").reset_index(drop=True)
-        counts = g["complaint_count"].astype(float)
-        # Trailing window EXCLUDING the current week (shift(1)) so a spike can't hide itself.
-        roll = counts.shift(1).rolling(ROLLING_WEEKS, min_periods=MIN_HISTORY)
-        mean = roll.mean()
-        std = roll.std(ddof=0)
-        for i in range(len(g)):
-            m, s = mean.iloc[i], std.iloc[i]
-            if pd.isna(m) or pd.isna(s):
-                continue
-            # Noise floor: low-volume series have near-zero std, which turns a jump from
-            # 0->2 complaints into an astronomically large z. Flooring std at 1.0 keeps
-            # z-scores honest (a real spike still clears z=3 comfortably).
-            s_eff = max(s, 1.0)
-            z = float((counts.iloc[i] - m) / s_eff)
-            out_rows.append(
-                {
-                    "make": make, "model": model, "component": component,
-                    "week": g["week"].iloc[i],
-                    "complaint_count": int(counts.iloc[i]),
-                    "rolling_mean": round(float(m), 4),
-                    "rolling_std": round(float(s), 4),
-                    "z_score": round(z, 4),
-                }
-            )
-    return pd.DataFrame(out_rows)
-
-
 def _clusters(complaints: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Phase-5: TF-IDF over complaint summaries -> KMeans(K=14) -> theme labels."""
     df = complaints[complaints["summary"].str.len() > 0].copy()
@@ -163,42 +120,6 @@ def _clusters(complaints: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     return pd.DataFrame(cluster_rows), assignments
 
 
-def _backtest(recalls: pd.DataFrame, anomalies: pd.DataFrame) -> pd.DataFrame:
-    """Phase-7 replay: for each recall, earliest qualifying anomaly STRICTLY before the
-    recall date (make+model+component match, z >= threshold, within lookback) = a catch."""
-    an = anomalies.copy()
-    an["week"] = pd.to_datetime(an["week"])
-    an = an[an["z_score"] >= BACKTEST_ZSCORE]
-    rows = []
-    for _, rec in recalls.iterrows():
-        rdate = pd.to_datetime(rec["recall_date"])
-        if pd.isna(rdate):
-            continue
-        window_start = rdate - pd.Timedelta(days=BACKTEST_LOOKBACK_DAYS)
-        cand = an[
-            (an["make"] == rec["make"])
-            & (an["model"] == rec["model"])
-            & (an["component"] == rec["component"])
-            & (an["week"] < rdate)          # STRICTLY before — post-recall surges don't count
-            & (an["week"] >= window_start)
-        ]
-        if len(cand):
-            alert = cand.sort_values("week").iloc[0]["week"]
-            lead = int((rdate - alert).days)
-            rows.append({
-                "recall_id": rec["recall_id"], "make": rec["make"], "model": rec["model"],
-                "component": rec["component"], "alert_date": alert.date(),
-                "recall_date": rdate.date(), "lead_days": lead, "caught": True,
-            })
-        else:
-            rows.append({
-                "recall_id": rec["recall_id"], "make": rec["make"], "model": rec["model"],
-                "component": rec["component"], "alert_date": None,
-                "recall_date": rdate.date(), "lead_days": None, "caught": False,
-            })
-    return pd.DataFrame(rows)
-
-
 def build(out_db: str = OUT_DB, cap_per_model: int | None = None) -> None:
     os.makedirs(os.path.dirname(out_db) or ".", exist_ok=True)
     tag = "FIXTURE" if cap_per_model else "G0"
@@ -207,7 +128,7 @@ def build(out_db: str = OUT_DB, cap_per_model: int | None = None) -> None:
     print(f"     complaints={len(complaints)}  recalls={len(recalls)}")
 
     print(f"[{tag}] computing weekly_anomalies (Phase-3 rolling z-score) ...")
-    anomalies = _weekly_anomalies(complaints)
+    anomalies = weekly_anomalies(complaints)
     print(f"     weekly_anomalies rows={len(anomalies)}  "
           f"spikes(z>=3)={int((anomalies['z_score'] >= 3).sum())}")
 
@@ -215,7 +136,7 @@ def build(out_db: str = OUT_DB, cap_per_model: int | None = None) -> None:
     clusters, assignments = _clusters(complaints)
 
     print(f"[{tag}] computing backtest_results (Phase-7 replay) ...")
-    backtest = _backtest(recalls, anomalies)
+    backtest = replay_backtest(recalls, anomalies)
     print(f"     recalls caught={int(backtest['caught'].sum())} / {len(backtest)}")
 
     if os.path.exists(out_db):
@@ -242,6 +163,15 @@ def build(out_db: str = OUT_DB, cap_per_model: int | None = None) -> None:
     con.execute("CREATE TABLE clusters AS SELECT * FROM clusters_df")
     con.execute("CREATE TABLE cluster_assignments AS SELECT * FROM cluster_assignments_df")
     con.execute("CREATE TABLE backtest_results AS SELECT * FROM backtest_results_df")
+
+    views_sql = (
+        Path(__file__).resolve().parents[1] / "src" / "qubot" / "views.sql"
+    )
+    if views_sql.exists():
+        for stmt in views_sql.read_text(encoding="utf-8").split(";"):
+            stmt = stmt.strip()
+            if stmt and not stmt.startswith("--"):
+                con.execute(stmt)
 
     print(f"\n[{tag}] SHOW TABLES:")
     for (t,) in con.execute("SHOW TABLES").fetchall():

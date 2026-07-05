@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "synthetic": true,
+    "purpose": "Knowledge Graph dimension data — fills columns not present in the demo ticket CSV. Flagged synthetic so the graph layer can never confuse these rows with real intel.",
+    "generated_for": "TASK 5 — Knowledge Graph"
+  },
+  "suppliers": [
+    {"supplier_id": "SUP-AC-01",  "name": "BharatCompressorCo",  "product_categories": ["Air Conditioner", "Refrigerator"], "region": "South",     "tier": "primary", "onboarded": "2018-04-12"},
+    {"supplier_id": "SUP-AC-02",  "name": "EastAsiaPartsLtd",    "product_categories": ["Air Conditioner"],                  "region": "East",      "tier": "secondary", "onboarded": "2020-09-30"},
+    {"supplier_id": "SUP-WM-01",  "name": "PuneMotorWorks",      "product_categories": ["Washing Machine"],                  "region": "West",      "tier": "primary", "onboarded": "2017-06-01"},
+    {"supplier_id": "SUP-TV-01",  "name": "ShenzhenDisplayCo",   "product_categories": ["Smart TV"],                         "region": "East",      "tier": "primary", "onboarded": "2019-02-18"},
+    {"supplier_id": "SUP-PH-01",  "name": "HyderabadElectronics","product_categories": ["Smartphone"],                       "region": "South",     "tier": "primary", "onboarded": "2021-01-05"},
+    {"supplier_id": "SUP-DW-01",  "name": "NorthApplainceParts", "product_categories": ["Dishwasher", "Microwave"],          "region": "North",     "tier": "secondary", "onboarded": "2022-03-22"}
+  ],
+  "facilities": [
+    {"facility_id": "FAC-NORTH", "name": "North Service Hub",  "region": "North",   "city": "Lucknow",    "capacity_per_day": 80},
+    {"facility_id": "FAC-SOUTH", "name": "South Service Hub",  "region": "South",   "city": "Hyderabad",  "capacity_per_day": 120},
+    {"facility_id": "FAC-EAST",  "name": "East Service Hub",   "region": "East",    "city": "Kolkata",    "capacity_per_day": 100},
+    {"facility_id": "FAC-WEST",  "name": "West Service Hub",   "region": "West",    "city": "Mumbai",     "capacity_per_day": 110},
+    {"facility_id": "FAC-CENT",  "name": "Central Service Hub","region": "Central", "city": "Indore",     "capacity_per_day": 70}
+  ],
+  "technicians": [
+    {"technician_id": "TEC-N01", "name": "Anil Sharma",      "facility_id": "FAC-NORTH", "specialty": ["Compressor", "PCB"],            "tenure_months": 48, "cert_level": "L3"},
+    {"technician_id": "TEC-N02", "name": "Priya Verma",      "facility_id": "FAC-NORTH", "specialty": ["Motor", "Door Lock"],           "tenure_months": 24, "cert_level": "L2"},
+    {"technician_id": "TEC-N03", "name": "Rohit Yadav",      "facility_id": "FAC-NORTH", "specialty": ["Display Panel", "LED Backlight"], "tenure_months": 12, "cert_level": "L2"},
+    {"technician_id": "TEC-N04", "name": "Sneha Pandey",     "facility_id": "FAC-NORTH", "specialty": ["Wi-Fi Module", "Power Supply"], "tenure_months": 36, "cert_level": "L3"},
+    {"technician_id": "TEC-N05", "name": "Vikram Singh",     "facility_id": "FAC-NORTH", "specialty": ["Thermostat", "Fan Motor"],     "tenure_months": 60, "cert_level": "L4"},
+
+    {"technician_id": "TEC-S01", "name": "Karthik Reddy",    "facility_id": "FAC-SOUTH", "specialty": ["Compressor", "PCB"],            "tenure_months": 30, "cert_level": "L3"},
+    {"technician_id": "TEC-S02", "name": "Meena Krishnan",   "facility_id": "FAC-SOUTH", "specialty": ["Motor", "Fan Motor"],          "tenure_months": 18, "cert_level": "L2"},
+    {"technician_id": "TEC-S03", "name": "Suresh Babu",      "facility_id": "FAC-SOUTH", "specialty": ["Display Panel"],              "tenure_months": 42, "cert_level": "L3"},
+    {"technician_id": "TEC-S04", "name": "Lakshmi Devi",     "facility_id": "FAC-SOUTH", "specialty": ["Speaker", "Wi-Fi Module"],    "tenure_months": 6,  "cert_level": "L1"},
+    {"technician_id": "TEC-S05", "name": "Ramesh Naidu",     "facility_id": "FAC-SOUTH", "specialty": ["Door Switch", "Transformer"],  "tenure_months": 54, "cert_level": "L4"},
+
+    {"technician_id": "TEC-E01", "name": "Debashis Roy",     "facility_id": "FAC-EAST",  "specialty": ["Compressor", "Ice Maker"],      "tenure_months": 22, "cert_level": "L2"},
+    {"technician_id": "TEC-E02", "name": "Anita Das",        "facility_id": "FAC-EAST",  "specialty": ["Motor", "PCB"],                "tenure_months": 14, "cert_level": "L2"},
+    {"technician_id": "TEC-E03", "name": "Subroto Sen",      "facility_id": "FAC-EAST",  "specialty": ["Power Supply", "LED Backlight"], "tenure_months": 33, "cert_level": "L3"},
+    {"technician_id": "TEC-E04", "name": "Tania Mukherjee",  "facility_id": "FAC-EAST",  "specialty": ["Door Latch", "Display Panel"], "tenure_months": 9,  "cert_level": "L1"},
+    {"technician_id": "TEC-E05", "name": "Pranab Ghosh",     "facility_id": "FAC-EAST",  "specialty": ["Water Dispenser", "Fan Motor"], "tenure_months": 45, "cert_level": "L4"},
+
+    {"technician_id": "TEC-W01", "name": "Sanjay Patil",     "facility_id": "FAC-WEST",  "specialty": ["Motor", "Compressor"],         "tenure_months": 26, "cert_level": "L3"},
+    {"technician_id": "TEC-W02", "name": "Pooja Desai",      "facility_id": "FAC-WEST",  "specialty": ["PCB", "Transformer"],          "tenure_months": 11, "cert_level": "L2"},
+    {"technician_id": "TEC-W03", "name": "Aditya Joshi",     "facility_id": "FAC-WEST",  "specialty": ["Display Panel", "Wi-Fi Module"], "tenure_months": 38, "cert_level": "L3"},
+    {"technician_id": "TEC-W04", "name": "Kavita Kulkarni",  "facility_id": "FAC-WEST",  "specialty": ["Door Lock", "Door Latch"],     "tenure_months": 7,  "cert_level": "L1"},
+    {"technician_id": "TEC-W05", "name": "Manoj Kadam",      "facility_id": "FAC-WEST",  "specialty": ["Fan Motor", "Thermostat"],    "tenure_months": 51, "cert_level": "L4"},
+
+    {"technician_id": "TEC-C01", "name": "Rakesh Tiwari",    "facility_id": "FAC-CENT",  "specialty": ["Compressor", "Motor"],         "tenure_months": 19, "cert_level": "L2"},
+    {"technician_id": "TEC-C02", "name": "Sunita Sharma",    "facility_id": "FAC-CENT",  "specialty": ["PCB", "Ice Maker"],           "tenure_months": 28, "cert_level": "L3"},
+    {"technician_id": "TEC-C03", "name": "Amit Saxena",      "facility_id": "FAC-CENT",  "specialty": ["Display Panel", "Speaker"],   "tenure_months": 15, "cert_level": "L2"},
+    {"technician_id": "TEC-C04", "name": "Neha Agrawal",     "facility_id": "FAC-CENT",  "specialty": ["Water Dispenser", "Fan Motor"], "tenure_months": 5,  "cert_level": "L1"},
+    {"technician_id": "TEC-C05", "name": "Deepak Mishra",    "facility_id": "FAC-CENT",  "specialty": ["Power Supply", "Transformer"], "tenure_months": 40, "cert_level": "L3"}
+  ],
+  "parts": [
+    {"part_id": "PRT-CMP-001", "name": "Compressor unit (1.5T)",     "components": ["Compressor"],     "supplier_id": "SUP-AC-01", "unit_cost_inr": 4500, "lead_time_days": 7},
+    {"part_id": "PRT-CMP-002", "name": "Compressor unit (2.0T)",     "components": ["Compressor"],     "supplier_id": "SUP-AC-01", "unit_cost_inr": 6200, "lead_time_days": 10},
+    {"part_id": "PRT-PCB-001", "name": "Main control PCB",           "components": ["PCB"],            "supplier_id": "SUP-AC-02", "unit_cost_inr": 1800, "lead_time_days": 5},
+    {"part_id": "PRT-PCB-002", "name": "Display PCB",                "components": ["PCB"],            "supplier_id": "SUP-AC-02", "unit_cost_inr": 900,  "lead_time_days": 4},
+    {"part_id": "PRT-MTR-001", "name": "Drive motor assembly",       "components": ["Motor"],          "supplier_id": "SUP-WM-01", "unit_cost_inr": 2400, "lead_time_days": 6},
+    {"part_id": "PRT-MTR-002", "name": "Fan motor",                  "components": ["Fan Motor"],      "supplier_id": "SUP-WM-01", "unit_cost_inr": 700,  "lead_time_days": 3},
+    {"part_id": "PRT-DSP-001", "name": "LCD display panel 43\"",     "components": ["Display Panel"],  "supplier_id": "SUP-TV-01", "unit_cost_inr": 8500, "lead_time_days": 14},
+    {"part_id": "PRT-DSP-002", "name": "LED display panel 55\"",     "components": ["Display Panel"],  "supplier_id": "SUP-TV-01", "unit_cost_inr": 12000,"lead_time_days": 14},
+    {"part_id": "PRT-DSP-003", "name": "LED backlight strip",        "components": ["LED Backlight"],  "supplier_id": "SUP-TV-01", "unit_cost_inr": 450,  "lead_time_days": 4},
+    {"part_id": "PRT-WIF-001", "name": "Wi-Fi module",               "components": ["Wi-Fi Module"],   "supplier_id": "SUP-TV-01", "unit_cost_inr": 350,  "lead_time_days": 3},
+    {"part_id": "PRT-PWR-001", "name": "Power supply board",         "components": ["Power Supply"],   "supplier_id": "SUP-TV-01", "unit_cost_inr": 1100, "lead_time_days": 5},
+    {"part_id": "PRT-SPK-001", "name": "Speaker assembly",           "components": ["Speaker"],        "supplier_id": "SUP-PH-01", "unit_cost_inr": 280,  "lead_time_days": 3},
+    {"part_id": "PRT-DLK-001", "name": "Door latch assembly",        "components": ["Door Latch", "Door Lock"], "supplier_id": "SUP-DW-01", "unit_cost_inr": 600, "lead_time_days": 4},
+    {"part_id": "PRT-THM-001", "name": "Thermostat sensor",          "components": ["Thermostat"],     "supplier_id": "SUP-AC-01", "unit_cost_inr": 220,  "lead_time_days": 2},
+    {"part_id": "PRT-CDL-001", "name": "Condenser coil",             "components": ["Condenser Coil"], "supplier_id": "SUP-AC-01", "unit_cost_inr": 3200, "lead_time_days": 8},
+    {"part_id": "PRT-ICM-001", "name": "Ice maker module",           "components": ["Ice Maker"],      "supplier_id": "SUP-AC-01", "unit_cost_inr": 1500, "lead_time_days": 6},
+    {"part_id": "PRT-DSP-101", "name": "Water dispenser assembly",   "components": ["Water Dispenser"], "supplier_id": "SUP-AC-01", "unit_cost_inr": 780, "lead_time_days": 5},
+    {"part_id": "PRT-DSW-001", "name": "Door switch",                "components": ["Door Switch"],    "supplier_id": "SUP-DW-01", "unit_cost_inr": 180, "lead_time_days": 2},
+    {"part_id": "PRT-TRF-001", "name": "High-voltage transformer",   "components": ["Transformer"],    "supplier_id": "SUP-DW-01", "unit_cost_inr": 950, "lead_time_days": 5}
+  ]
+}

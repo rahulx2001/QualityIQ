@@ -21,15 +21,16 @@ SECRET_PATTERNS = [
 
 
 def require_api_key(api_key: Annotated[str | None, Depends(api_key_header)]) -> None:
-    """Protect API endpoints when an API key is configured.
-
-    Local development can run without a key, but production fails at config load
-    if DASHBOARD_API_KEY is missing.
-    """
+    """Fail closed unless APP_ENV=development with no key configured (local only)."""
     expected = settings.dashboard_api_key
-    if not expected and not settings.is_production:
+    if settings.is_development and not expected:
         return
-    if not api_key or not expected or not hmac.compare_digest(api_key, expected):
+    if not expected:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="DASHBOARD_API_KEY is not configured on the server",
+        )
+    if not api_key or not hmac.compare_digest(api_key, expected):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or missing API key",

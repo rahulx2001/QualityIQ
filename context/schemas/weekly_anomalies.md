@@ -1,22 +1,26 @@
 # `weekly_anomalies`
 
-One row per (make, model, component, week) — a weekly complaint-volume observation with its trailing rolling z-score.
+One row per (make, model, component, week).
 
-- **grain**: One row per (make, model, component, week) — a weekly complaint-volume observation with its trailing rolling z-score.
+- **grain**: One row per (make, model, component, week).
 - **primary_key**: (make, model, component, week)
 - **date_column**: week
+- **row_count** (production warehouse): 13094
+- **row_count** (G0 eval fixture): 2604
+- **data_as_of** (max date_received): 2026-06-10
 
-Phase-3 output. `z_score` uses a trailing 8-week window excluding the current week, std floored at 1.0. A spike is z_score >= 3.0.
+Phase-3 rolling z-score spikes. `z_score >= 3` marks a spike.
 
-## columns
+## DESCRIBE (verbatim terminal output)
 
-| column | type |
-|--------|------|
-| make | VARCHAR |
-| model | VARCHAR |
-| component | VARCHAR |
-| week | DATE |
-| complaint_count | BIGINT |
-| rolling_mean | DOUBLE |
-| rolling_std | DOUBLE |
-| z_score | DOUBLE |
+```
+column_name	column_type	null	key	default	extra
+make	VARCHAR	YES	None	None	None
+model	VARCHAR	YES	None	None	None
+component	VARCHAR	YES	None	None	None
+week	DATE	YES	None	None	None
+complaint_count	BIGINT	YES	None	None	None
+rolling_mean	DOUBLE	YES	None	None	None
+rolling_std	DOUBLE	YES	None	None	None
+z_score	DOUBLE	YES	None	None	None
+```

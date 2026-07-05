@@ -16,6 +16,10 @@ context, and an edit here is caught by CI. The policy gate applies these in orde
 4. **Outside knowledge** (`out_of_domain`): asking about news, stock, weather, prices —
    anything no table can support.
    Triggers: "stock", "share price", "news", "weather", "lawsuit", "who won", "ceo".
+5. **Unsupported data ask** (`unsupported_query`): in-domain wording but no entity and no
+   countable NHTSA path (handled by policy step 2 when triggers below match).
+   Triggers: "warranty payout", "dealer satisfaction", "crash test score", "jd power",
+   "customer survey", "warranty cost".
 
 ## Countable comparisons are NOT refusals
 

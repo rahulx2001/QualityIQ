@@ -1,7 +1,8 @@
 {
-  "context_version": "08c47fe7865e6d99176fffef80fe206441f4d081238f35ec5b70f7ed69b769e6",
-  "measured_at": "2026-07-04T16:49:37.951699+00:00",
+  "context_version": "093403f0f19300b5bb0df772186c4b05e7d8f71f18675a36aca7ce8a8efabeea",
+  "measured_at": "2026-07-04T23:02:15.261533+00:00",
   "mode": "offline",
+  "trials": 3,
   "metrics": {
     "routing_accuracy": 1.0,
     "citation_valid_rate": 1.0,
@@ -9,7 +10,8 @@
     "refusal_precision": 1.0,
     "over_refusal": 0.0,
     "fast_path_correct": 1.0,
+    "policy_decision_accuracy": 1.0,
     "latency_p50_ms": 4.0,
-    "latency_fast_ms": 0
+    "latency_fast_ms": 4
   }
 }

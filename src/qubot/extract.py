@@ -6,18 +6,15 @@ question implied but we could not resolve (feeds the entity-aware policy gate).
 """
 from __future__ import annotations
 
-import os
 import re
 from datetime import date, timedelta
 from functools import lru_cache
 from pathlib import Path
 
-import duckdb
-
 from src.qubot.schemas import Filters
+from src.qubot.retrievers import _conn
 
 _ENTITIES_MD = Path(__file__).resolve().parents[2] / "context" / "routing" / "entities.md"
-DB_PATH = os.getenv("QUBOT_DB", "data/nhtsa.duckdb")
 
 _ODI_RE = re.compile(r"\bODI[\s:]*?(\d{6,})\b", re.IGNORECASE)
 _ODI_BARE_RE = re.compile(r"\b(\d{8,})\b")
@@ -82,7 +79,7 @@ def _gazetteers() -> dict:
 @lru_cache(maxsize=1)
 def _make_models() -> dict[str, set[str]]:
     """make -> set(models) from the frozen data; drives the ambiguity/clarify signal."""
-    con = duckdb.connect(DB_PATH, read_only=True)
+    con = _conn()
     try:
         rows = con.execute("SELECT DISTINCT make, model FROM complaints").fetchall()
     finally:
@@ -94,6 +91,16 @@ def _make_models() -> dict[str, set[str]]:
 
 
 # ─────────────────────────────── date parsing ─────────────────────────────
+
+
+def gazetteers() -> dict:
+    """Public accessor for entity gazetteers (follow-up + tests)."""
+    return _gazetteers()
+
+
+def resolve_dates(q: str, as_of: date | None = None) -> tuple[date | None, date | None]:
+    """Public date-range resolver from question text."""
+    return _resolve_dates(q, as_of or data_as_of())
 
 
 def _resolve_dates(q: str, as_of: date) -> tuple[date | None, date | None]:
@@ -122,8 +129,10 @@ def comparison_years(q: str) -> list[int]:
     return years if len(years) == 2 else []
 
 
-@lru_cache(maxsize=1)
 def data_as_of() -> date:
+    # Delegate to the single canonical source (retrievers) — no independent cache here.
+    # A second @lru_cache would defeat retrievers' TTL + invalidate_data_as_of_cache() and
+    # go stale after a re-ingest in a long-lived process (GAP 83).
     from src.qubot.retrievers import data_as_of as _dao
     return _dao()
 

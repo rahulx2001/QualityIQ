@@ -1,18 +1,67 @@
 """Per-question metrics + one structured log line per answer (v3 §9.3).
 
-Lightweight in-process counters (no external deps). record_answer() is called from
-agent._emit for every answer on every surface.
+Lightweight in-process counters. Optional Sentry/Datadog hooks when env vars are set (GAP 62).
+record_answer() is called from agent._emit for every answer on every surface.
 """
 from __future__ import annotations
 
 import json
 import logging
+import os
+import time
+import urllib.request
 from collections import defaultdict
 from threading import Lock
 
 from src.qubot.schemas import QubotAnswer
 
 logger = logging.getLogger("qubot.metrics")
+_observability_ready = False
+_dd_key = os.getenv("DD_API_KEY", "").strip()
+
+
+def send_metric(name: str, value: float) -> None:
+    """Fire one gauge at Datadog. Fail silently — monitoring must never break the product."""
+    if not _dd_key:
+        return
+    try:
+        payload = json.dumps({
+            "series": [{
+                "metric": name,
+                "type": 3,
+                "points": [{"timestamp": int(time.time()), "value": value}],
+            }],
+        }).encode()
+        req = urllib.request.Request(
+            "https://api.datadoghq.com/api/v2/series",
+            data=payload,
+            headers={"DD-API-KEY": _dd_key, "Content-Type": "application/json"},
+            method="POST",
+        )
+        urllib.request.urlopen(req, timeout=2)  # noqa: S310
+    except Exception:
+        pass
+
+
+def init_observability() -> None:
+    """Best-effort external observability wiring (no hard dependency)."""
+    global _observability_ready
+    if _observability_ready:
+        return
+    dsn = os.getenv("SENTRY_DSN", "").strip()
+    if dsn:
+        try:
+            import sentry_sdk
+
+            sentry_sdk.init(dsn=dsn, traces_sample_rate=float(os.getenv("SENTRY_TRACES_RATE", "0.1")))
+            logger.info("sentry initialized")
+        except Exception as exc:
+            logger.warning("sentry init skipped: %s", exc)
+    if _dd_key:
+        logger.info("datadog HTTP metrics enabled")
+    elif os.getenv("DD_AGENT_HOST", "").strip():
+        logger.info("datadog agent host configured (metrics via structured logs)")
+    _observability_ready = True
 
 _lock = Lock()
 _counters: dict[str, float] = defaultdict(float)
@@ -25,6 +74,7 @@ def _incr(name: str, by: float = 1.0) -> None:
 
 
 def record_answer(ans: QubotAnswer) -> None:
+    init_observability()
     p = ans.plan
     with _lock:
         _incr("qubot.count")
@@ -48,7 +98,7 @@ def record_answer(ans: QubotAnswer) -> None:
             _incr("qubot.repair_invalid_ids", len(p.repair.invalid_ids))
         if ans.cache_hit:
             _incr("qubot.cache_hit")
-        if p.route_kind == "fast":
+        if p.llm_calls == 0 and not ans.refused and p.policy_decision in ("proceed", "fallback"):
             _incr("qubot.fast_path")
 
         _recent.append({"route": p.route_id, "kind": p.route_kind,
@@ -56,6 +106,15 @@ def record_answer(ans: QubotAnswer) -> None:
                         "latency_ms": ans.latency_ms})
         if len(_recent) > _MAX_RECENT:
             del _recent[0]
+
+    send_metric("qubot.latency_ms", ans.latency_ms)
+    send_metric("qubot.cost_usd", ans.cost_usd)
+    if ans.refused:
+        send_metric("qubot.refused", 1)
+    if ans.cache_hit:
+        send_metric("qubot.cache_hit", 1)
+    if p.llm_calls == 0 and not ans.refused and p.policy_decision in ("proceed", "fallback"):
+        send_metric("qubot.fast_path", 1)
 
     # One structured log line per question, carrying the serialized Plan (§9.3).
     logger.info("qubot_answer %s", json.dumps({

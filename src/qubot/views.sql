@@ -13,3 +13,9 @@ SELECT *
 FROM weekly_anomalies
 WHERE z_score >= 3.0
   AND week >= (SELECT max(date_received) FROM complaints) - INTERVAL 90 DAY;
+
+CREATE OR REPLACE VIEW v_recent_30d_spikes AS
+SELECT *
+FROM weekly_anomalies
+WHERE z_score >= 3.0
+  AND week >= (SELECT max(date_received) FROM complaints) - INTERVAL 30 DAY;
