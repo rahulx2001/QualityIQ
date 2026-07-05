@@ -719,13 +719,10 @@ ol {
         margin-bottom: 22px;
     }
 
-    .hero-proof {
-        margin-bottom: 26px;
-    }
-
-    .hero .mosaic-art--hero {
-        width: min(240px, 24vw);
-        opacity: 0.9;
+    .hero-pixel-mosaic {
+        top: 0;
+        right: 0;
+        width: 180px;
     }
 }
 
@@ -1000,6 +997,23 @@ h1,
 .mosaic-art--cyan {
     width: min(170px, 20vw);
     opacity: 0.92;
+}
+
+.hero-pixel-mosaic {
+    position: absolute;
+    top: -16px;
+    right: -8px;
+    width: 168px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hero-pixel-mosaic .px {
+    border-radius: 3px;
+    aspect-ratio: 1 / 1;
 }
 
 /* ─── Hero product column overrides ─── */
