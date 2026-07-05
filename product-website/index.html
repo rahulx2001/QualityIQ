@@ -20,9 +20,9 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=redesign-benefits-pricing-9">
-  <link rel="stylesheet" href="responsive.css?v=redesign-benefits-pricing-9">
-  <link rel="stylesheet" href="layout-rhythm.css?v=redesign-benefits-pricing-9">
+  <link rel="stylesheet" href="styles.css?v=hero-restore-12">
+  <link rel="stylesheet" href="responsive.css?v=hero-restore-12">
+  <link rel="stylesheet" href="layout-rhythm.css?v=hero-restore-12">
 </head>
 
 <body>
@@ -740,100 +740,163 @@
               </span>
             </div>
             <div class="showcase-body">
-              <div class="showcase-dash-grid">
-                <div>
-                  <!-- KPIs -->
-                  <div class="showcase-kpi-row" id="showcase-kpi-row">
-                    <div class="showcase-kpi">
-                      <div class="showcase-kpi-label">Complaints Ingested</div>
-                      <div class="showcase-kpi-value" id="s-kpi-total">10,432</div>
-                      <div class="showcase-kpi-trend" style="color: rgba(255,255,255,0.4);" id="s-kpi-total-trend">Raw
-                        log
-                        payload</div>
-                    </div>
-                    <div class="showcase-kpi">
-                      <div class="showcase-kpi-label">Anomaly Days</div>
-                      <div class="showcase-kpi-value" id="s-kpi-anomalies">23</div>
-                      <div class="showcase-kpi-trend" style="color: #ef4444;" id="s-kpi-anomalies-trend">3 volume spikes
-                      </div>
-                    </div>
-                    <div class="showcase-kpi">
-                      <div class="showcase-kpi-label">Clusters</div>
-                      <div class="showcase-kpi-value" id="s-kpi-clusters">47</div>
-                      <div class="showcase-kpi-trend" style="color: rgba(255,255,255,0.4);" id="s-kpi-clusters-trend">
-                        Semantic boundaries</div>
-                    </div>
-                    <div class="showcase-kpi">
-                      <div class="showcase-kpi-label">Critical Triage</div>
-                      <div class="showcase-kpi-value" id="s-kpi-risk">1,247</div>
-                      <div class="showcase-kpi-trend" style="color: #ef4444;" id="s-kpi-risk-trend">Triage severity
-                      </div>
-                    </div>
-                  </div>
+              <div class="showcase-command" id="showcase-command">
 
-                  <!-- Scenario Tabs -->
-                  <div class="scenario-tabs">
-                    <button class="scenario-tab active" data-scenario="bolt-brake">Bolt EV · Brakes</button>
-                    <button class="scenario-tab" data-scenario="civic-fuel">Civic · Fuel pump</button>
-                    <button class="scenario-tab" data-scenario="sonata-miss">Sonata · Miss</button>
+                <!-- Command header -->
+                <div class="showcase-command__head">
+                  <div class="showcase-command__title-wrap">
+                    <span class="showcase-command__title">Daily complaint monitor</span>
+                    <span class="showcase-command__sub">Grounded in NHTSA ODI · <span id="s-scenario-hint">Brake pedal · Bolt EV · recall 20V-701</span></span>
                   </div>
-
-                  <!-- Chart -->
-                  <div class="showcase-chart-area">
-                    <div class="showcase-chart-header">
-                      <span class="showcase-chart-title" id="s-chart-title">Daily Complaint Volume & Anomaly
-                        Triggers</span>
-                      <span class="showcase-chart-badge">Last 90 Days</span>
-                    </div>
-                    <svg id="showcase-chart" viewBox="0 0 560 120" fill="none">
-                      <defs>
-                        <linearGradient id="sg" x1="0" x2="0" y1="0" y2="1">
-                          <stop offset="0" stop-color="rgba(94,76,255,0.15)" />
-                          <stop offset="1" stop-color="rgba(94,76,255,0)" />
-                        </linearGradient>
-                      </defs>
-                      <path id="s-area"
-                        d="M0 95 C50 85 70 90 110 80 S170 75 200 68 S260 15 280 35 S330 68 380 55 S440 48 490 42 S540 32 560 25 L560 120 L0 120 Z"
-                        fill="url(#sg)" />
-                      <path id="s-line"
-                        d="M0 95 C50 85 70 90 110 80 S170 75 200 68 S260 15 280 35 S330 68 380 55 S440 48 490 42 S540 32 560 25"
-                        fill="none" stroke="#5e4cff" stroke-width="2" stroke-linecap="round" />
-                      <circle id="s-marker" cx="260" cy="15" r="4" fill="#ef4444" stroke="rgba(255,255,255,0.3)"
-                        stroke-width="1.5" />
-                      <text id="s-label" x="230" y="10" fill="#ef4444" font-size="9" font-weight="600"
-                        font-family="IBM Plex Mono">May 15 Spike</text>
-                    </svg>
+                  <div class="showcase-command__meta">
+                    <span class="showcase-live"><span class="showcase-live-dot"></span> Live</span>
+                    <span class="showcase-command__updated">updated 30s ago</span>
                   </div>
                 </div>
 
-                <!-- AI Copilot -->
-                <div class="showcase-ai-panel">
-                  <div class="ai-panel-header">
-                    <div class="ai-panel-icon">
-                      <img src="assets/qualityiq-mark.svg" width="12" height="12" alt="" aria-hidden="true">
+                <div class="showcase-dash-grid">
+                  <div class="showcase-dash-main">
+                    <!-- KPIs -->
+                    <div class="showcase-kpi-row" id="showcase-kpi-row">
+                      <div class="showcase-kpi">
+                        <div class="showcase-kpi-label">Complaints Ingested</div>
+                        <div class="showcase-kpi__value-row">
+                          <div class="showcase-kpi-value" id="s-kpi-total">10,432</div>
+                          <span class="showcase-kpi-delta showcase-kpi-delta--up" id="s-kpi-total-delta">+8.2%</span>
+                        </div>
+                        <div class="showcase-kpi-trend" id="s-kpi-total-trend">NHTSA ODI cohort</div>
+                      </div>
+                      <div class="showcase-kpi showcase-kpi--alert">
+                        <div class="showcase-kpi-label">Anomaly Days</div>
+                        <div class="showcase-kpi__value-row">
+                          <div class="showcase-kpi-value" id="s-kpi-anomalies">23</div>
+                          <span class="showcase-kpi-delta showcase-kpi-delta--alert" id="s-kpi-anomalies-delta">+3</span>
+                        </div>
+                        <div class="showcase-kpi-trend" id="s-kpi-anomalies-trend">3 volume spikes</div>
+                      </div>
+                      <div class="showcase-kpi">
+                        <div class="showcase-kpi-label">Clusters</div>
+                        <div class="showcase-kpi__value-row">
+                          <div class="showcase-kpi-value" id="s-kpi-clusters">47</div>
+                          <span class="showcase-kpi-delta showcase-kpi-delta--neutral" id="s-kpi-clusters-delta">+2</span>
+                        </div>
+                        <div class="showcase-kpi-trend" id="s-kpi-clusters-trend">Semantic boundaries</div>
+                      </div>
+                      <div class="showcase-kpi showcase-kpi--alert">
+                        <div class="showcase-kpi-label">Critical Triage</div>
+                        <div class="showcase-kpi__value-row">
+                          <div class="showcase-kpi-value" id="s-kpi-risk">1,247</div>
+                          <span class="showcase-kpi-delta showcase-kpi-delta--alert" id="s-kpi-risk-delta">+18%</span>
+                        </div>
+                        <div class="showcase-kpi-trend" id="s-kpi-risk-trend">Triage severity</div>
+                      </div>
                     </div>
-                    <div>
-                      <div class="ai-panel-title">SkewAI</div>
-                      <div class="ai-panel-status">NHTSA investigation</div>
+
+                    <!-- Scenario segmented control -->
+                    <div class="scenario-tabs" id="scenario-tabs" role="tablist" aria-label="Select investigation scenario">
+                      <span class="scenario-indicator" id="scenario-indicator" aria-hidden="true"></span>
+                      <button class="scenario-tab active" data-scenario="bolt-brake" role="tab" aria-selected="true">Bolt EV · Brakes</button>
+                      <button class="scenario-tab" data-scenario="civic-fuel" role="tab" aria-selected="false">Civic · Fuel pump</button>
+                      <button class="scenario-tab" data-scenario="sonata-miss" role="tab" aria-selected="false">Sonata · Miss</button>
+                    </div>
+
+                    <!-- Chart -->
+                    <div class="showcase-chart-area" id="showcase-chart-area">
+                      <div class="showcase-chart-header">
+                        <span class="showcase-chart-title" id="s-chart-title">Daily ODI volume — Bolt EV brakes</span>
+                        <span class="showcase-chart-badge">Last 90 Days</span>
+                      </div>
+                      <div class="showcase-chart-canvas" id="showcase-chart-canvas">
+                        <svg id="showcase-chart" viewBox="0 0 560 120" fill="none">
+                          <defs>
+                            <linearGradient id="sg" x1="0" x2="0" y1="0" y2="1">
+                              <stop offset="0" stop-color="rgba(94,76,255,0.22)" />
+                              <stop offset="1" stop-color="rgba(94,76,255,0)" />
+                            </linearGradient>
+                          </defs>
+                          <!-- gridlines -->
+                          <g stroke="rgba(255,255,255,0.055)" stroke-width="1">
+                            <line x1="44" y1="24" x2="560" y2="24" />
+                            <line x1="44" y1="60" x2="560" y2="60" />
+                            <line x1="44" y1="96" x2="560" y2="96" />
+                          </g>
+                          <!-- 3.2σ anomaly threshold -->
+                          <line x1="44" y1="40" x2="560" y2="40" stroke="rgba(239,68,68,0.4)" stroke-width="1" stroke-dasharray="4 4" />
+                          <text x="46" y="36" fill="rgba(239,68,68,0.75)" font-size="7.5" font-weight="600" font-family="IBM Plex Mono">3.2σ threshold</text>
+                          <path id="s-area"
+                            d="M44 95 C94 85 114 90 154 80 S214 75 244 68 S304 15 324 35 S374 68 424 55 S484 48 534 42 S554 32 560 25 L560 120 L44 120 Z"
+                            fill="url(#sg)" />
+                          <path id="s-line"
+                            d="M44 95 C94 85 114 90 154 80 S214 75 244 68 S304 15 324 35 S374 68 424 55 S484 48 534 42 S554 32 560 25"
+                            fill="none" stroke="#5e4cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                          <line id="s-marker-line" x1="312" y1="26" x2="312" y2="15" stroke="rgba(239,68,68,0.5)" stroke-width="1" />
+                          <rect id="s-label-bg" x="278" y="4" width="72" height="12" rx="3" fill="rgba(239,68,68,0.14)" stroke="rgba(239,68,68,0.35)" stroke-width="0.75" />
+                          <text id="s-label" x="286" y="12" fill="#ff6b6b" font-size="8" font-weight="600" font-family="IBM Plex Mono">Sep 18 Alert</text>
+                          <circle id="s-marker" cx="312" cy="22" r="4" fill="#ef4444" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" />
+                          <line id="s-crosshair" x1="0" y1="6" x2="0" y2="114" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-dasharray="3 3" opacity="0" />
+                          <rect id="s-chart-hit" x="44" y="0" width="516" height="120" fill="transparent" style="cursor:crosshair" />
+                        </svg>
+                        <div class="showcase-chart-tooltip" id="s-chart-tooltip" hidden>
+                          <span class="showcase-chart-tooltip__date" id="s-chart-tooltip-date">Sep 18</span>
+                          <span class="showcase-chart-tooltip__value" id="s-chart-tooltip-value">892 complaints</span>
+                        </div>
+                      </div>
+                      <div class="showcase-chart-insight" id="s-chart-insight">
+                        <span class="showcase-chart-insight__dot" aria-hidden="true"></span>
+                        <span class="showcase-chart-insight__text">Sep 18 alert preceded the Nov 13 recall by 56 days — brake pedal theme at +412% vs baseline.</span>
+                      </div>
                     </div>
                   </div>
-                  <div class="ai-panel-chat" id="s-copilot-chat">
-                    <div class="ai-bubble ai-bubble--user">Which component spiked before recall 20V-701?</div>
-                    <div class="ai-bubble ai-bubble--system"><strong>Brake pedal</strong> complaints on <strong>Chevrolet Bolt EV</strong> rose <strong>+412%</strong> vs baseline — first alert <strong>56 days</strong> before the official NHTSA recall.</div>
-                    <div class="ai-typing" aria-hidden="true"><span></span><span></span><span></span></div>
-                  </div>
-                  <div class="ai-panel-input">
-                    <input type="text" placeholder="Ask about this defect..." disabled>
-                    <button type="button" disabled aria-label="Ask">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z" />
+
+                  <!-- Anomaly triage rail -->
+                  <aside class="showcase-triage" aria-label="Anomaly triage queue">
+                    <div class="showcase-triage__head">
+                      <span class="showcase-triage__title">Anomaly triage</span>
+                      <span class="showcase-triage__count">3 flagged</span>
+                    </div>
+                    <div class="showcase-triage__list">
+                      <div class="triage-row is-active" data-triage="bolt-brake">
+                        <span class="triage-row__sev triage-row__sev--critical" aria-hidden="true"></span>
+                        <div class="triage-row__body">
+                          <span class="triage-row__name">Brake pedal</span>
+                          <span class="triage-row__meta">Chevrolet Bolt EV · 20V-701</span>
+                        </div>
+                        <div class="triage-row__stats">
+                          <span class="triage-row__sigma">4.1σ</span>
+                          <span class="triage-row__delta triage-row__delta--up">+412%</span>
+                        </div>
+                      </div>
+                      <div class="triage-row" data-triage="civic-fuel">
+                        <span class="triage-row__sev triage-row__sev--warn" aria-hidden="true"></span>
+                        <div class="triage-row__body">
+                          <span class="triage-row__name">Fuel pump</span>
+                          <span class="triage-row__meta">Honda Civic · 21V-456</span>
+                        </div>
+                        <div class="triage-row__stats">
+                          <span class="triage-row__sigma">3.4σ</span>
+                          <span class="triage-row__delta triage-row__delta--up">+94%</span>
+                        </div>
+                      </div>
+                      <div class="triage-row triage-row--miss" data-triage="sonata-miss">
+                        <span class="triage-row__sev triage-row__sev--miss" aria-hidden="true"></span>
+                        <div class="triage-row__body">
+                          <span class="triage-row__name">Engine knock</span>
+                          <span class="triage-row__meta">Hyundai Sonata · 22V-089 · missed</span>
+                        </div>
+                        <div class="triage-row__stats">
+                          <span class="triage-row__sigma">1.9σ</span>
+                          <span class="triage-row__delta">—</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="showcase-triage__foot">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 8v4l3 2" />
+                        <circle cx="12" cy="12" r="9" />
                       </svg>
-                    </button>
-                  </div>
-                  <div class="ai-panel-foot">
-                    <img src="assets/qualityiq-mark.svg" width="10" height="10" alt="" aria-hidden="true">
-                    Powered by Claude 3.5 Sonnet
-                  </div>
+                      First alert <strong>56 days</strong> before recall 20V-701
+                    </div>
+                  </aside>
                 </div>
               </div>
             </div>
@@ -1018,6 +1081,17 @@
                     </div>
                   </div>
 
+                  <div class="ai-terminal-ask" aria-hidden="true">
+                    <span class="ai-terminal-ask__icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                      </svg>
+                    </span>
+                    <span class="ai-terminal-ask__text">Ask about any recall, complaint, or component…</span>
+                    <span class="ai-terminal-ask__btn">Ask <kbd>↵</kbd></span>
+                  </div>
+
                   <div class="ai-terminal-footer">
                     <span class="ai-terminal-status">
                       <span class="ai-terminal-status__dot"></span>
@@ -1159,36 +1233,42 @@
                           <path d="m21 21-4.35-4.35" />
                         </svg>
                       </span>
-                      <span class="qubot-omnibox__placeholder">Ask anything about NHTSA complaints…</span>
+                      <span class="qubot-omnibox__placeholder">How many brake complaints on the 2019 Bolt EV?</span>
                       <span class="qubot-omnibox__btn">Ask</span>
                     </div>
 
+                    <div class="qubot-router" aria-hidden="true">
+                      <span class="qubot-router__q">"How many brake complaints on the 2019 Bolt EV?"</span>
+                      <span class="qubot-router__arrow">→</span>
+                      <span class="qubot-router__route">count_lookup</span>
+                    </div>
+
                     <div class="qubot-thread">
-                      <div class="qubot-bubble qubot-bubble--user">
-                        <span class="qubot-bubble__label">You</span>
-                        <p>What's spiking this month?</p>
-                      </div>
                       <div class="qubot-bubble qubot-bubble--agent">
                         <span class="qubot-bubble__label">SkewAI</span>
-                        <p><strong>3 components</strong> exceeded a <strong>3.2σ</strong> threshold in the last 30 days.
-                          Top spike: <code>brake pedal</code> on 2017–2019 Bolt EV models (+412% vs. baseline).</p>
+                        <p><strong>1,204</strong> ODI complaints match <code>brake pedal</code> on the 2019 Chevrolet
+                          Bolt EV — <strong>38%</strong> cite "loss of braking." The warehouse ran the count; SkewAI only
+                          narrates it.</p>
                         <div class="qubot-meta-row">
-                          <span class="qubot-chip">strategy: spike_scan</span>
+                          <span class="qubot-chip">strategy: count_lookup</span>
                           <span class="qubot-chip">depth: fast</span>
-                          <span class="qubot-chip qubot-chip--ok">4 citations verified</span>
+                          <span class="qubot-chip qubot-chip--ok">warehouse SQL · 0 hallucinated</span>
                         </div>
                       </div>
                     </div>
 
                     <div class="qubot-evidence-table">
                       <div class="qubot-evidence-row qubot-evidence-row--head">
-                        <span>Component</span><span>Model</span><span>Z-score</span><span>Δ volume</span>
+                        <span>Theme</span><span>Model</span><span>Records</span><span>Share</span>
                       </div>
                       <div class="qubot-evidence-row">
-                        <span>Brake pedal</span><span>Bolt EV</span><span>4.1σ</span><span>+412%</span>
+                        <span>Loss of braking</span><span>Bolt EV</span><span>458</span><span>38%</span>
                       </div>
                       <div class="qubot-evidence-row">
-                        <span>Fuel pump</span><span>Honda Civic</span><span>3.4σ</span><span>+94%</span>
+                        <span>Soft / spongy pedal</span><span>Bolt EV</span><span>331</span><span>27%</span>
+                      </div>
+                      <div class="qubot-evidence-row">
+                        <span>ABS warning light</span><span>Bolt EV</span><span>217</span><span>18%</span>
                       </div>
                     </div>
                   </div>
@@ -3171,22 +3251,9 @@ print(f"Loaded {len(df)} records from DuckDB.")
         }
         updateSpikeCallout(d.markerCx, d.markerCy, d.markerText);
 
-        const chat = document.getElementById("s-copilot-chat");
-        if (chat) {
-          chat.innerHTML = "";
-          d.chat.forEach((msg, i) => {
-            const div = document.createElement("div");
-            div.className = `ai-bubble ai-bubble--${msg.role}`;
-            div.style.animationDelay = (i * 0.18) + "s";
-            div.innerHTML = msg.text;
-            chat.appendChild(div);
-          });
-          const typing = document.createElement("div");
-          typing.className = "ai-typing";
-          typing.setAttribute("aria-hidden", "true");
-          typing.innerHTML = "<span></span><span></span><span></span>";
-          chat.appendChild(typing);
-        }
+        document.querySelectorAll(".triage-row").forEach((row, i) => {
+          row.classList.toggle("is-active", i === scIndex);
+        });
       };
 
       const stopScAuto = () => { if (scAuto) { clearInterval(scAuto); scAuto = null; } };

@@ -111,6 +111,14 @@ body.nav-open {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .showcase-dash-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .showcase-triage {
+        margin-top: 4px;
+    }
+
     .showcase-chart-header {
         flex-direction: column;
         align-items: flex-start;
