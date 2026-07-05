@@ -145,7 +145,19 @@ def execute_playbook(
             skipped.add(step.id)
             continue
 
-        ev, used_params, ms = run_retriever(step.retriever, params)
+        try:
+            ev, used_params, ms = run_retriever(step.retriever, params)
+        except Exception:
+            import logging
+
+            logging.getLogger(__name__).exception(
+                "playbook step %s retriever %s failed", step.id, step.retriever
+            )
+            records.append(StepRecord(
+                step_id=step.id, retriever=step.retriever, params=params,
+                on_empty_action="aborted",
+            ))
+            return evidence, records, f"step '{step.id}' ({step.retriever}) failed"
         results[step.id] = ev
         record = StepRecord(step_id=step.id, retriever=step.retriever,
                             params=used_params, row_count=len(ev.rows), elapsed_ms=ms)
@@ -165,7 +177,25 @@ def execute_playbook(
         evidence.append(ev)
         records.append(record)
 
-    return evidence, records, None
+    return _cap_evidence(evidence, pb.max_evidence), records, None
+
+
+def _cap_evidence(evidence: list[Evidence], max_evidence: int) -> list[Evidence]:
+    """Enforce the per-playbook evidence ceiling (§7.2, §3.2): trim cumulative rows across
+    all evidence sets to `max_evidence` (<=50). Bind resolution reads the untruncated
+    `results` dict, so trimming the emitted evidence never breaks downstream data flow."""
+    capped: list[Evidence] = []
+    budget = max_evidence
+    for e in evidence:
+        if budget <= 0:
+            break
+        if len(e.rows) <= budget:
+            capped.append(e)
+            budget -= len(e.rows)
+        else:
+            capped.append(e.model_copy(update={"rows": e.rows[:budget]}))
+            budget = 0
+    return capped
 
 
 def _retriever_param_model(name: str):

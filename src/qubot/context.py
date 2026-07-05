@@ -17,17 +17,19 @@ MAX_PACK_TOKENS = 3_000  # hard cap (§6.3)
 # route_id -> extra context files (schemas for touched tables are auto-included below).
 CONTEXT_MATRIX: dict[str, list[str]] = {
     "sql_aggregate":        ["routing/entities.md", "routing/mandatory_filters.md",
-                             "semantics/metric_definitions.md"],
+                             "routing/example_questions.md", "semantics/metric_definitions.md"],
+    "cluster_themes":       ["routing/entities.md", "routing/example_questions.md",
+                             "semantics/domain_glossary.md", "semantics/caveats.md"],
     "spikes_in_window":     ["routing/entities.md", "semantics/metric_definitions.md",
                              "semantics/caveats.md"],
     "similar_complaints":   ["routing/entities.md", "semantics/domain_glossary.md"],
-    "cluster_themes":       ["routing/entities.md", "semantics/domain_glossary.md",
-                             "semantics/caveats.md"],
+
     "backtest_proof":       ["semantics/metric_definitions.md", "semantics/caveats.md"],
     "spike_scan":           ["routing/entities.md", "semantics/metric_definitions.md"],
     "spike_before_recall":  ["routing/entities.md", "semantics/domain_glossary.md",
                              "semantics/caveats.md", "routing/join_keys.md"],
     "lead_time_scoreboard": ["semantics/metric_definitions.md", "semantics/caveats.md"],
+    "comparison":           ["routing/entities.md", "semantics/metric_definitions.md"],
     "__refusal__":          ["semantics/refusal_policy.md"],
 }
 
@@ -42,6 +44,7 @@ ROUTE_TABLES: dict[str, list[str]] = {
     "spike_before_recall":  ["backtest_results", "weekly_anomalies", "clusters",
                              "complaints", "recalls"],
     "lead_time_scoreboard": ["backtest_results"],
+    "comparison":           ["complaints"],
     "__refusal__":          [],
 }
 

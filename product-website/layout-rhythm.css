@@ -8,13 +8,66 @@
     --layout-section-gap-compact: 80px;
     --layout-heading-gap: 40px;
     --layout-card-padding: 24px;
-    --page-max-width: 1200px;
 }
 
-/* ─── Global container + section scale ─── */
-.container {
+/* ═══════════════════════════════════════════════════
+   SITE-WIDE CONTENT COLUMN — matches hero exactly
+   Single source of truth (loads last; wins cascade)
+   ═══════════════════════════════════════════════════ */
+.page-shell {
+    width: 100%;
     max-width: var(--page-max-width);
-    padding: 0 40px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+.site-nav {
+    width: 100%;
+}
+
+.container,
+.nav-inner,
+.ai-section__content.container,
+.agentic-section__inner.container,
+.qubot-section__inner.container,
+.site-footer > .container {
+    width: 100%;
+    max-width: var(--page-max-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--container-padding-x);
+    padding-right: var(--container-padding-x);
+    box-sizing: border-box;
+}
+
+/* Bordered modules fill the content column — same edges as hero dashboard */
+.container > .section-card,
+.container > .agentic-card,
+.container > .qubot-board,
+.container > .ai-section-card,
+.container > .footer-board,
+.container > .cta-frame,
+.container > .hero-content,
+.container > .hero-product {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.container .hero-showcase-stage {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Hero dashboard stage = reference width for all section boxes */
+.hero-showcase-stage,
+.section-card.rs-box,
+.agentic-card.rs-box,
+.qubot-board.rs-box {
+    margin-left: 0;
+    margin-right: 0;
 }
 
 .section-module,
@@ -89,6 +142,12 @@
     min-height: 48px;
 }
 
+#capabilities .section-header--centered,
+#benefits .section-header--centered,
+#pricing .section-header--centered {
+    margin-bottom: 0;
+}
+
 /* ─── Command center — heading tied to screenshot ─── */
 #product.section-module {
     padding-top: var(--layout-section-gap-compact);
@@ -96,7 +155,12 @@
 }
 
 #product .section-header--centered {
-    margin-bottom: var(--layout-heading-gap);
+    margin-bottom: 0;
+}
+
+#product .product-section-header {
+    padding-bottom: 36px;
+    margin-bottom: 0;
 }
 
 #product .module-board {
@@ -106,12 +170,6 @@
 /* ─── AI analyst — same container width ─── */
 .ai-section {
     padding: var(--layout-section-gap) 0;
-}
-
-.ai-section__content.container {
-    max-width: var(--page-max-width);
-    padding-left: 40px;
-    padding-right: 40px;
 }
 
 .ai-section__header {
@@ -125,7 +183,7 @@
 }
 
 #metrics .section-header--centered {
-    margin-bottom: var(--layout-heading-gap);
+    margin-bottom: 0;
 }
 
 .impact-board {
@@ -143,7 +201,7 @@
 }
 
 #workflow .section-header--centered {
-    margin-bottom: var(--layout-heading-gap);
+    margin-bottom: 0;
 }
 
 #workflow .workflow-card {
@@ -157,7 +215,7 @@
 }
 
 #case-studies .section-header--centered {
-    margin-bottom: var(--layout-heading-gap);
+    margin-bottom: 0;
 }
 
 .case-board {
@@ -179,16 +237,13 @@
     padding-bottom: 80px;
 }
 
-#benefits.section-module {
+#benefits.section-module,
+.section-module--benefits {
     padding-top: var(--layout-section-gap);
 }
 
 .quotes-section__header {
     margin-bottom: 48px;
-    padding: 0 40px;
-    max-width: var(--page-max-width);
-    margin-left: auto;
-    margin-right: auto;
 }
 
 .quotes-pixel-icon {
@@ -247,17 +302,8 @@
 }
 
 @media (max-width: 1024px) {
-    .container {
-        padding: 0 32px;
-    }
-
-    .ai-section__content.container {
-        padding-left: 32px;
-        padding-right: 32px;
-    }
-
-    .quotes-section__header {
-        padding: 0 32px;
+    :root {
+        --container-padding-x: 32px;
     }
 }
 
@@ -266,10 +312,10 @@
         --layout-section-gap: 72px;
         --layout-section-gap-compact: 64px;
         --layout-heading-gap: 32px;
+        --container-padding-x: 16px;
     }
 
     .quotes-section__header {
-        padding: 0 24px;
         margin-bottom: 40px;
     }
 

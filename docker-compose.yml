@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  qubot-api:
+    build: .
+    container_name: qualityiq_qubot_api
+    ports:
+      - "8000:8000"
+    volumes:
+      # Warehouse is read-only; ops ledger/cache must be writable for live narration.
+      - ./data:/app/data:ro
+      - qubot_ops:/app/var/ops
+    environment:
+      - APP_ENV=${APP_ENV:-production}
+      - DASHBOARD_API_KEY=${DASHBOARD_API_KEY:?Set DASHBOARD_API_KEY in .env or shell}
+      - QUBOT_DB=/app/data/nhtsa.duckdb
+      - OPS_DB_PATH=/app/var/ops/ops.duckdb
+      - DB_PATH=/app/var/ops/pipeline.db
+      - LLM_PROVIDER=${LLM_PROVIDER:-claude}
+      - CLAUDE_API_KEY=${CLAUDE_API_KEY:-}
+      - NVIDIA_API_KEY=${NVIDIA_API_KEY:-}
+      - GLM_MODEL=${GLM_MODEL:-z-ai/glm-5.2}
+      - NVIDIA_BASE_URL=${NVIDIA_BASE_URL:-https://integrate.api.nvidia.com/v1}
+    restart: unless-stopped
+
+  # Legacy RootSkew stack (optional — not used by Qubot v3 local dev).
+  db:
+    image: ankane/pgvector:v0.5.1
+    container_name: rootskew_db
+    profiles: ["legacy"]
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=pipeline_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  minio:
+    image: minio/minio:latest
+    container_name: rootskew_storage
+    profiles: ["legacy"]
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      - MINIO_ROOT_USER=minioadmin
+      - MINIO_ROOT_PASSWORD=minioadmin
+    volumes:
+      - minio_data:/data
+
+volumes:
+  qubot_ops:
+  postgres_data:
+  minio_data:

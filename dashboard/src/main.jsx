@@ -1,13 +1,17 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
-import { applyVisionTheme } from './theme/theme'
+// Entry point. Wires up the Foreman CSS on top of the existing
+// theme so the legacy components and the new ones both render.
 
-applyVisionTheme()
+import "./index.css";
+import "./vision-dashboard.css";
+import "./foreman.css";
+import "./components/root-cause-ai-panel.css";
+import "./dashboard-polish.css";
+import "./dashboard-polish-wave3.css";
+import App from "./App";
+import { createRoot } from "react-dom/client";
+import { applyVisionTheme } from "./theme/theme";
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+applyVisionTheme();
+
+const root = createRoot(document.getElementById("root"));
+root.render(<App />);

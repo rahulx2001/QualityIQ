@@ -40,6 +40,7 @@ class StepRecord(BaseModel):
 
 class RepairRecord(BaseModel):
     invalid_ids: list[str] = Field(default_factory=list)     # what Claude invented
+    invalid_numbers: list[str] = Field(default_factory=list)  # narrated counts not in evidence
     source_retrievers: list[str] = Field(default_factory=list)  # which evidence sets
     succeeded: bool = False                                   # passed re-verification?
 
@@ -50,7 +51,7 @@ class Plan(BaseModel):
     policy_decision: Literal["proceed", "refuse", "fallback", "clarify"]
     reason_code: str | None = None
     filters: Filters
-    route_kind: Literal["playbook", "strategy", "fast"] = "strategy"
+    route_kind: Literal["playbook", "strategy", "fast", "comparison"] = "strategy"
     route_id: str = ""
     matched_triggers: list[str] = Field(default_factory=list)
     depth: Literal["fast", "deep"] = "deep"
@@ -59,6 +60,8 @@ class Plan(BaseModel):
     context_version: str = ""
     llm_calls: int = 0
     repair: RepairRecord | None = None
+    parent_plan_id: str | None = None
+    followup_changes: list[str] = Field(default_factory=list)
 
 
 # ─────────────────────────── retriever output ─────────────────────────────

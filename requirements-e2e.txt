@@ -1,0 +1,4 @@
+# Optional browser E2E dependencies (tests/e2e/).
+# Install main deps first: pip install -r requirements.txt (or use project .venv).
+playwright==1.51.0
+uvicorn==0.32.1

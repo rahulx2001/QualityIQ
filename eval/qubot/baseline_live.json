@@ -1,0 +1,7 @@
+{
+  "context_version": "",
+  "measured_at": null,
+  "mode": "live",
+  "note": "Populate after: python -m eval.qubot.run_eval --live --trials 3",
+  "metrics": {}
+}

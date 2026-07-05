@@ -1,0 +1,12 @@
+id: cluster_themes
+description: "What themes show up in recent complaints?"
+trigger_keywords: [theme, themes, cluster, pattern, topics, "what are people", complaints]
+required_entities: []
+depth: deep
+steps:
+  - id: themes
+    retriever: cluster_themes
+    params: { limit: 5 }
+    on_empty: abort
+synthesis: narrative
+max_evidence: 25

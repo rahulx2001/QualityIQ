@@ -1,0 +1,19 @@
+{
+  "run_timestamp": "2026-07-05T10:07:06.683087+00:00",
+  "mode": "offline",
+  "trials": 3,
+  "on": {
+    "context_version": "093403f0f19300b5bb0df772186c4b05e7d8f71f18675a36aca7ce8a8efabeea",
+    "routing_accuracy": 1.0,
+    "answer_accuracy": 1.0,
+    "refusal_precision": 1.0,
+    "latency_p50_ms": 5.0
+  },
+  "off": {
+    "context_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "routing_accuracy": 1.0,
+    "answer_accuracy": 1.0,
+    "refusal_precision": 1.0,
+    "latency_p50_ms": 5.0
+  }
+}

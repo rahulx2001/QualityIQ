@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    env:
+      APP_ENV: development
+      DASHBOARD_API_KEY: devkey
+      QUBOT_DB: eval/qubot/fixtures/eval.duckdb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Context lint (fixture DB)
+        run: python -m src.qubot.context_lint
+      - name: Offline eval gates (N=3 + ablation + publish check)
+        run: make eval-offline-full
+      - name: Full Python test suite (excludes browser E2E)
+        run: python -m pytest tests/ --ignore=tests/e2e -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm ci
+        working-directory: dashboard
+      - name: Dashboard lint + production build (requires VITE_API_KEY)
+        working-directory: dashboard
+        env:
+          VITE_API_KEY: ci-build-key-not-for-production
+        run: npm run lint && npm run build
+
+  e2e-browser:
+    runs-on: ubuntu-latest
+    env:
+      APP_ENV: development
+      DASHBOARD_API_KEY: devkey
+      QUBOT_DB: eval/qubot/fixtures/eval.duckdb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install -r requirements.txt -r requirements-e2e.txt
+      - run: playwright install chromium
+      - run: npm ci
+        working-directory: dashboard
+      - name: Browser E2E (omnibox + API proxy)
+        run: make e2e-browser

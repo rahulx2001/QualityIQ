@@ -22,9 +22,18 @@ def offline_call_claude(prompt: str, system: str = "", max_tokens=None,
                         tag: str = "adhoc") -> ClaudeResult:
     ev = _evidence_section(prompt)
 
+    if tag == "qubot_gloss":
+        med = re.search(r"Median lead time[^:]*:\s*([0-9.]+)", prompt)
+        n = med.group(1) if med else "the"
+        text = (
+            f"The scoreboard shows a median lead time of {n} days on recalls we caught early. "
+            "These figures come directly from the Phase-7 backtest replay against real NHTSA recall dates."
+        )
+        return ClaudeResult(text=text, tokens_used=40, cost_est=0.0001, cache_hit=False)
+
     # Repair prompts: the caller lists the ONLY valid IDs — cite the first one.
     if tag == "qubot_repair":
-        m = re.search(r"valid IDs you may cite: \[([^\]]*)\]", prompt)
+        m = re.search(r"Valid IDs:\s*\[([^\]]*)\]", prompt, re.IGNORECASE)
         valid = re.findall(r"\d{2}[VESTC]\d{6}|\d{6,}", m.group(1)) if m else []
         cid = valid[0] if valid else None
         cites = [{"id": cid, "kind": "recall" if cid and re.match(r"\d{2}[VESTC]", cid) else "odi"}] if cid else []

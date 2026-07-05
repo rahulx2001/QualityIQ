@@ -16,13 +16,18 @@ jobs:
   digest:
     runs-on: ubuntu-latest
     env:
+      APP_ENV: development
+      DASHBOARD_API_KEY: ci-dev-key
       QUBOT_DB: eval/qubot/fixtures/eval.duckdb   # live runs would point at the real DB
+      QUBOT_SKIP_REPORT: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - name: Ensure eval fixture is present
+        run: python -m scripts.build_nhtsa_duckdb --fixture
       - name: Build digest
         run: python -m src.qubot.digest
       - name: Open PR with the digest (never push to main)

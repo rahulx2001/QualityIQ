@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QualityIQ + Qubot — Flow viewer</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #388bfd;
+      --star: #3fb950;
+      --warn: #d29922;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { margin: 0 0 0.35rem; font-size: 1.25rem; }
+    header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .tabs button {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .tabs button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    main { padding: 1.25rem 1.5rem; max-width: 960px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .node {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      cursor: pointer;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+    .node:hover { border-color: var(--accent); }
+    .node.selected { border-color: var(--accent); border-width: 2px; }
+    .node.star { border-color: var(--star); }
+    .node small { display: block; color: var(--muted); margin-top: 0.2rem; }
+    .detail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      min-height: 120px;
+    }
+    .detail h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+    .detail p { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.9rem; }
+    .stage-list { list-style: none; padding: 0; margin: 0; }
+    .stage-list li {
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 0.4rem;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .stage-list li.active { border-color: var(--accent); background: var(--surface); }
+    .stage-list li.skipped { opacity: 0.45; text-decoration: line-through; }
+    .timeline { border-left: 2px solid var(--border); padding-left: 1rem; }
+    .timeline-item { margin-bottom: 1rem; position: relative; }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.35rem;
+      top: 0.35rem;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+    .timeline-item.moat::before { background: var(--star); }
+    .timeline-item.gate::before { background: var(--warn); }
+    .timeline-item strong { display: block; }
+    .timeline-item span { color: var(--muted); font-size: 0.85rem; }
+    .callout {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      background: var(--star);
+      color: #000;
+      font-weight: 600;
+      margin-left: 0.35rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>QualityIQ + Qubot — Flow viewer</h1>
+    <p>Open this file in any browser from <code>v3Implementation/</code>. Static companion to the Cursor canvas.</p>
+  </header>
+
+  <nav class="tabs">
+    <button type="button" class="active" data-tab="system">System flow</button>
+    <button type="button" data-tab="lifecycle">Question lifecycle</button>
+    <button type="button" data-tab="roadmap">Build roadmap</button>
+  </nav>
+
+  <main>
+    <section id="system" class="panel active">
+      <p class="callout">Click a box. Build order: top → bottom. Qubot starts only after <strong>Gate G0</strong>.</p>
+      <div class="grid" id="system-grid"></div>
+      <div class="detail" id="system-detail">
+        <h3>DuckDB warehouse</h3>
+        <p>Single file <code>data/nhtsa.duckdb</code> — complaints, recalls, anomalies, clusters, backtest. Gate G0 freezes schemas into <code>context/schemas/</code>.</p>
+      </div>
+    </section>
+
+    <section id="lifecycle" class="panel">
+      <p class="callout">Same 9 stages for every question (API, CLI, digest). Trust rule: <strong>DB computes; LLM narrates only.</strong></p>
+      <label>Example: </label>
+      <select id="example-select" style="background:var(--surface);color:var(--text);border:1px solid var(--border);padding:0.35rem;border-radius:4px;">
+        <option value="deep">Why did brakes spike before the Bolt recall?</option>
+        <option value="fast">How many brake complaints in the last 30 days?</option>
+        <option value="refuse">Will the Model 3 be recalled next year?</option>
+      </select>
+      <ul class="stage-list" id="stage-list"></ul>
+      <div class="detail" id="stage-detail"></div>
+    </section>
+
+    <section id="roadmap" class="panel">
+      <div class="timeline" id="timeline"></div>
+    </section>
+  </main>
+
+  <script>
+    const nodes = [
+      { id: "api", label: "NHTSA APIs", sub: "Phase 1", star: false, title: "Ingestion", body: "Complaints + recalls APIs → idempotent scripts into DuckDB. Read 100 raw complaints by eye." },
+      { id: "db", label: "DuckDB", sub: "warehouse", star: false, title: "data/nhtsa.duckdb", body: "Six tables for G0. ML writes in; Qubot reads read-only." },
+      { id: "ml", label: "ML Phases 3–6", sub: "anomaly · embed · cluster · severity", star: false, title: "ML engine", body: "Baseline-first: z-score, TF-IDF→MiniLM, KMeans→HDBSCAN, LogReg→XGBoost." },
+      { id: "backtest", label: "Backtest", sub: "Phase 7", star: true, title: "THE MOAT", body: "Time-travel replay vs real recall dates. Lead-time table + honest misses." },
+      { id: "rca", label: "RCA analyst", sub: "Phase 8", star: true, title: "Grounded Claude reports", body: "verify_citations + call_claude(tag=). Qubot imports these contracts." },
+      { id: "g0", label: "Gate G0", sub: "schema freeze", star: true, title: "Hard gate", body: "Zero Qubot code until DESCRIBE frozen in context/schemas/." },
+      { id: "qubot", label: "Qubot", sub: "9-stage agent", star: true, title: "Ask Data workflow", body: "Playbooks + retrievers + skip-LLM fast path. Not a reasoning agent — fully auditable." },
+      { id: "product", label: "Product", sub: "Phase 9", star: false, title: "FastAPI + dashboard", body: "Live URL, Docker, Sentry, Datadog. POST /api/ask replaces toy copilot." },
+      { id: "launch", label: "Launch", sub: "Phase 10", star: false, title: "Case study", body: "Results-first README, video, outreach. The backtest table leads." }
+    ];
+
+    const stages = [
+      { n: 1, name: "normalize", desc: "Length cap, strip input." },
+      { n: 2, name: "extract", desc: "Regex + gazetteers — no LLM." },
+      { n: 3, name: "policy", desc: "Refuse / fallback / clarify / proceed." },
+      { n: 4, name: "route", desc: "Playbook match by specificity score." },
+      { n: 5, name: "plan", desc: "Audit artifact built before execute." },
+      { n: 6, name: "execute", desc: "Retrievers — read-only, allowlisted SQL." },
+      { n: 7, name: "context", desc: "Versioned markdown pack, 3k token cap." },
+      { n: 8, name: "synthesize", desc: "LLM narrates → verify → repair 1× → refuse." },
+      { n: 9, name: "emit", desc: "QubotAnswer + report + metrics + data_as_of." }
+    ];
+
+    const traces = {
+      deep: { skip: [8], note: "Deep path: all stages; synthesis runs once (repair max 1×)." },
+      fast: { skip: [7, 8], note: "Fast path: LLM skipped — template from SQL, $0.00." },
+      refuse: { skip: [4, 5, 6, 7, 8], note: "Refused at policy — still emits structured answer with Plan." }
+    };
+
+    const timeline = [
+      { when: "Wk 1–2", title: "Phase 0 Foundations", desc: "Repo reset, git, Python/SQL", cls: "" },
+      { when: "Wk 3–4", title: "Phase 1 Ingestion", desc: "nhtsa.duckdb populated", cls: "" },
+      { when: "Wk 14–15", title: "Phase 7 Backtest", desc: "Lead-time table — THE MOAT", cls: "moat" },
+      { when: "Wk 16–17", title: "Phase 8 RCA", desc: "analyst + grounding.py", cls: "moat" },
+      { when: "G0", title: "Schema freeze", desc: "Qubot blocked until pass", cls: "gate" },
+      { when: "D1–D6", title: "Qubot build", desc: "6 days per v3 spec", cls: "" },
+      { when: "Wk 20", title: "Phase 10 Launch", desc: "Case study + demo", cls: "" }
+    ];
+
+    const grid = document.getElementById("system-grid");
+    const detail = document.getElementById("system-detail");
+    nodes.forEach((n, i) => {
+      const el = document.createElement("div");
+      el.className = "node" + (n.star ? " star" : "");
+      el.innerHTML = n.label + (n.star ? '<span class="pill">key</span>' : "") + "<small>" + n.sub + "</small>";
+      el.onclick = () => {
+        document.querySelectorAll(".node").forEach(x => x.classList.remove("selected"));
+        el.classList.add("selected");
+        detail.innerHTML = "<h3>" + n.title + "</h3><p>" + n.body + "</p>";
+      };
+      if (i === 1) { el.classList.add("selected"); }
+      grid.appendChild(el);
+    });
+
+    function renderStages() {
+      const ex = document.getElementById("example-select").value;
+      const t = traces[ex];
+      const list = document.getElementById("stage-list");
+      list.innerHTML = "";
+      let active = 1;
+      stages.forEach(s => {
+        const li = document.createElement("li");
+        const skipped = t.skip.includes(s.n);
+        if (skipped) li.classList.add("skipped");
+        if (s.n === active && !skipped) li.classList.add("active");
+        li.textContent = s.n + ". " + s.name;
+        li.onclick = () => {
+          active = s.n;
+          renderStages();
+          document.getElementById("stage-detail").innerHTML =
+            "<h3>Stage " + s.n + " — " + s.name + "</h3><p>" + s.desc + "</p><p><em>" + t.note + "</em></p>";
+        };
+        list.appendChild(li);
+      });
+      document.getElementById("stage-detail").innerHTML =
+        "<h3>Stage 1 — normalize</h3><p>" + stages[0].desc + "</p><p><em>" + t.note + "</em></p>";
+    }
+    document.getElementById("example-select").onchange = renderStages;
+    renderStages();
+
+    const tl = document.getElementById("timeline");
+    timeline.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "timeline-item " + item.cls;
+      div.innerHTML = "<strong>" + item.when + " — " + item.title + "</strong><span>" + item.desc + "</span>";
+      tl.appendChild(div);
+    });
+
+    document.querySelectorAll(".tabs button").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      };
+    });
+  </script>
+</body>
+</html>

@@ -2,7 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = 8081;
+const PORT = process.env.PORT || 8080;
 const PUBLIC_DIR = __dirname;
 
 const MIME_TYPES = {
@@ -15,9 +15,10 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer((req, res) => {
-    // Decode URI to handle spaces/special characters
-    let decodedUrl = decodeURIComponent(req.url);
-    
+    // Decode URI to handle spaces/special characters; strip query/hash for static files
+    const rawUrl = decodeURIComponent(req.url.split('?')[0].split('#')[0]);
+    const decodedUrl = rawUrl;
+
     // Normalize URL path to prevent directory traversal
     let filePath = path.join(PUBLIC_DIR, decodedUrl === '/' ? 'index.html' : decodedUrl);
     

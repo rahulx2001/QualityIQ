@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Login — QualityIQ</title>
+  <meta name="description" content="Sign in to your QualityIQ workspace.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+  <div class="auth-page">
+    <div class="auth-page__dots" aria-hidden="true"></div>
+
+    <header class="auth-nav">
+      <div class="auth-nav__inner">
+        <div class="auth-nav__left">
+          <a class="auth-back" href="index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            <span class="auth-back__label">Back</span>
+          </a>
+          <a class="nav-brand" href="index.html">
+            <span class="nav-brand-icon">
+              <img src="assets/qualityiq-mark.svg" width="16" height="16" alt="" aria-hidden="true">
+            </span>
+            <span>QualityIQ</span>
+          </a>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="signup.html">Start for free</a>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <div class="auth-layout">
+        <aside class="auth-aside">
+          <div>
+            <span class="auth-aside__eyebrow">Welcome back</span>
+            <h1>Sign in to your quality command center</h1>
+            <p>Access anomaly alerts, defect clusters, AI root cause reports, and executive dashboards from one workspace.</p>
+            <ul class="auth-aside__list">
+              <li>Real-time production health monitoring</li>
+              <li>AI-powered RCA in under 30 seconds</li>
+              <li>Governed pipeline from raw tickets to insights</li>
+            </ul>
+          </div>
+        </aside>
+
+        <section class="auth-panel">
+          <div class="auth-panel__header">
+            <h2>Login</h2>
+            <p>Built for manufacturers, MSMEs, and quality teams — use any email you check daily.</p>
+          </div>
+
+          <div id="auth-message" class="auth-message" role="alert"></div>
+
+          <div class="auth-social">
+            <button type="button" class="btn btn--google btn--lg" id="google-auth-btn" data-auth-mode="login">
+              <img src="assets/logos/google.svg" width="18" height="18" alt="" aria-hidden="true">
+              Continue with Google
+            </button>
+          </div>
+
+          <div class="auth-divider" aria-hidden="true"><span>or</span></div>
+
+          <form id="login-form" class="auth-form">
+            <div class="auth-field">
+              <label for="login-email">Email</label>
+              <input id="login-email" name="email" type="email" autocomplete="email" placeholder="you@gmail.com or you@company.com" required>
+              <p class="auth-field__hint">Personal or work email — no corporate domain required.</p>
+            </div>
+            <div class="auth-field">
+              <label for="login-password">Password</label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+            </div>
+            <div class="auth-actions">
+              <button class="btn btn--primary btn--lg" type="submit">Sign in</button>
+              <a class="btn btn--ghost btn--lg" href="demo.html">Book a demo</a>
+            </div>
+          </form>
+
+          <p class="auth-footnote">
+            New to QualityIQ?
+            <a href="signup.html">Start for free</a>
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+
+</html>

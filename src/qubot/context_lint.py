@@ -8,7 +8,6 @@ Run:  python -m src.qubot.context_lint   (exit 0 = pass, 1 = violations)
 """
 from __future__ import annotations
 
-import os
 import re
 import sys
 from pathlib import Path
@@ -16,21 +15,51 @@ from pathlib import Path
 import duckdb
 
 from src.qubot.context import CONTEXT_DIR, CONTEXT_MATRIX, ROUTE_TABLES
-
-DB_PATH = os.getenv("QUBOT_DB", "data/nhtsa.duckdb")
+from src.qubot.db_paths import qubot_db_path
 SCHEMA_DIR = CONTEXT_DIR / "schemas"
 TABLES = ["complaints", "recalls", "weekly_anomalies", "clusters",
           "cluster_assignments", "backtest_results"]
 
+REQUIRED_DIRS = ("schemas", "routing", "semantics")
+REQUIRED_FILES = [
+    *[f"schemas/{t}.md" for t in TABLES],
+    "routing/entities.md",
+    "routing/mandatory_filters.md",
+    "routing/join_keys.md",
+    "semantics/metric_definitions.md",
+    "semantics/domain_glossary.md",
+    "semantics/caveats.md",
+    "semantics/refusal_policy.md",
+]
+
+# Per-file required heading fragments (lowercase substring match).
+_REQUIRED_HEADINGS: dict[str, tuple[str, ...]] = {
+    **{f"schemas/{t}.md": ("grain", "primary_key", "date_column") for t in TABLES},
+    "routing/entities.md": ("makes", "models", "components"),
+    "routing/mandatory_filters.md": ("mandatory filters",),
+    "routing/join_keys.md": ("join",),
+    "semantics/metric_definitions.md": ("metric",),
+    "semantics/domain_glossary.md": ("glossary",),
+    "semantics/caveats.md": ("caveat",),
+    "semantics/refusal_policy.md": ("must refuse",),
+}
+
+MAX_FILE_CHARS = 12_000  # reasonable solo-scale context file limit
+INTERNAL_RETRIEVERS = frozenset({"comparison_delta"})
+
 _COL_ROW = re.compile(r"^\|\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\|\s*[A-Za-z0-9_ ]+\s*\|\s*$")
+_DESCRIBE_ROW = re.compile(
+    r"^([a-zA-Z_][a-zA-Z0-9_]*)\s+(BIGINT|INTEGER|VARCHAR|BOOLEAN|DATE|DOUBLE)\b"
+)
 
 
 def _declared_columns(table: str) -> set[str]:
     text = (SCHEMA_DIR / f"{table}.md").read_text(encoding="utf-8")
     cols: set[str] = set()
     for line in text.splitlines():
-        m = _COL_ROW.match(line.strip())
-        if m and m.group(1).lower() != "column":
+        stripped = line.strip()
+        m = _COL_ROW.match(stripped) or _DESCRIBE_ROW.match(stripped)
+        if m and m.group(1).lower() not in ("column", "column_name"):
             cols.add(m.group(1))
     return cols
 
@@ -62,7 +91,28 @@ def _known_routes() -> set[str]:
 
 def lint_context() -> list[str]:
     violations: list[str] = []
-    con = duckdb.connect(DB_PATH, read_only=True)
+
+    # 0. Required folders and files.
+    for sub in REQUIRED_DIRS:
+        if not (CONTEXT_DIR / sub).is_dir():
+            violations.append(f"[structure] missing required folder: context/{sub}/")
+    for rel in REQUIRED_FILES:
+        p = CONTEXT_DIR / rel
+        if not p.exists():
+            violations.append(f"[structure] missing required file: {rel}")
+            continue
+        text = p.read_text(encoding="utf-8")
+        if not text.strip():
+            violations.append(f"[structure] empty context file: {rel}")
+        elif len(text) > MAX_FILE_CHARS:
+            violations.append(
+                f"[structure] {rel} exceeds size limit ({len(text)} > {MAX_FILE_CHARS} chars)"
+            )
+        for heading in _REQUIRED_HEADINGS.get(rel, ()):
+            if heading not in text.lower():
+                violations.append(f"[shape] {rel} missing required heading/section: {heading!r}")
+
+    con = duckdb.connect(qubot_db_path(), read_only=True)
 
     # 1. DRIFT — the check that matters.
     for table in TABLES:
@@ -118,6 +168,20 @@ def lint_context() -> list[str]:
     for rel in sorted(referenced):
         if not (CONTEXT_DIR / rel).exists():
             violations.append(f"[matrix] referenced file missing: {rel}")
+
+    # 6. Every retriever has context coverage or is marked internal.
+    try:
+        from src.qubot import retrievers
+
+        covered = set(CONTEXT_MATRIX.keys()) | set(ROUTE_TABLES.keys()) | INTERNAL_RETRIEVERS
+        for name in retrievers.RETRIEVERS:
+            if name not in covered:
+                violations.append(
+                    f"[matrix] retriever {name!r} has no CONTEXT_MATRIX/ROUTE_TABLES entry "
+                    f"(mark internal in context_lint.INTERNAL_RETRIEVERS if intentional)"
+                )
+    except Exception as exc:
+        violations.append(f"[matrix] could not load retriever registry: {exc}")
 
     con.close()
     return violations

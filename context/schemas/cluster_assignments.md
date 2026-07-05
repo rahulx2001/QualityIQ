@@ -1,16 +1,20 @@
 # `cluster_assignments`
 
-One row per complaint, mapping it to its theme cluster.
+One row per odi_number.
 
-- **grain**: One row per complaint, mapping it to its theme cluster.
+- **grain**: One row per odi_number.
 - **primary_key**: odi_number
-- **date_column**: none (bridge table)
+- **date_column**: _(none — assignment snapshot)_
+- **row_count** (production warehouse): 25305
+- **row_count** (G0 eval fixture): 5320
+- **data_as_of** (max date_received): 2026-06-10
 
-Phase-5 output. Join `odi_number` -> complaints, `cluster_id` -> clusters.
 
-## columns
 
-| column | type |
-|--------|------|
-| odi_number | BIGINT |
-| cluster_id | INTEGER |
+## DESCRIBE (verbatim terminal output)
+
+```
+column_name	column_type	null	key	default	extra
+odi_number	BIGINT	YES	None	None	None
+cluster_id	INTEGER	YES	None	None	None
+```
