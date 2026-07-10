@@ -9,12 +9,14 @@ import {
   BarChart3,
   Cpu,
   Network,
+  Settings,
   ChevronRight,
   ArrowUpRight,
 } from "lucide-react";
 import { useQualityAlerts, useLedger } from "../hooks";
 import rootskewLogo from "../assets/rootskew-logo-star.svg";
 import { SkewAILogo } from "./SkewAILogo";
+import { IS_STATIC_DEMO } from "../lib/staticDemo";
 
 const WORKSPACE = [
   { to: "/triage", label: "Investigations", icon: ClipboardList },
@@ -27,6 +29,10 @@ const ANALYSIS = [
   { to: "/ledger", label: "Root Cause Reports", icon: FileText },
   { to: "/agents", label: "Agent Console", icon: BarChart3 },
   { to: "/ml", label: "ML Runtime", icon: Cpu },
+  // AI provider / BYOK hidden in static portfolio demo (no secret paste UI).
+  ...(IS_STATIC_DEMO
+    ? []
+    : [{ to: "/settings", label: "AI Provider", icon: Settings }]),
 ];
 
 function todayIso() {

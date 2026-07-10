@@ -97,42 +97,47 @@
           <article class="legal-content">
             <section id="intro">
               <h2>1. Overview</h2>
-              <p>Welcome to RootSkew. RootSkew ("we," "us," or "our") is committed to protecting your corporate,
-                telemetry, and personal information. This Privacy Policy describes how we collect, process, secure, and
-                leverage information ingested into our AI-Powered Quality Intelligence & Analytics Platform.</p>
-              <p>By registering for, accessing, or using the RootSkew platform, website, or any associated data pipeline
-                systems (collectively, the "Service"), you agree to the practices outlined in this Privacy Policy. If
-                you do not agree, you must immediately cease all access and operations on the Service.</p>
+              <p><strong>Portfolio / demo notice (this public site):</strong> The RootSkew marketing site and embedded
+                dashboard preview are a <em>static portfolio demonstration</em>. There are <strong>no real user accounts</strong>,
+                no server-side password storage, and no production multi-tenant SaaS backend on this static host.
+                Login, signup, Google, newsletter, and demo forms are client-side demos only. Optional contact happens
+                via your own email client (<code>mailto:</code>). Session and form drafts may be kept temporarily in
+                <code>sessionStorage</code> for the current browser tab and are not uploaded to RootSkew servers by this static site.</p>
+              <p>Welcome to RootSkew. This Privacy Policy describes how information is handled for the public website
+                and for any future production Service. Where this demo site differs from a future production deployment,
+                the demo behavior controls until a production backend is explicitly deployed.</p>
+              <p>By accessing this website or demo UI, you acknowledge the portfolio nature of the static demo. If you
+                do not agree, leave the site.</p>
             </section>
 
             <section id="data-collection">
               <h2>2. Data We Collect</h2>
-              <p>To provide high-accuracy anomaly detection and root cause analytics, our platform ingests datasets
-                directly from your software networks and manufacturing systems. We collect the following categories of
-                information:</p>
+              <p><strong>On this static marketing site, data stays in your browser unless you email us:</strong></p>
               <ul>
-                <li><strong>Customer Quality Data:</strong> Raw customer complaints, support logs, warranty claims,
-                  feedback forms, and repair service tickets uploaded or connected via our API.</li>
-                <li><strong>System Telemetry & Operational Logs:</strong> Technical logs from IoT devices, operational
-                  times, sensor measurements, firmware versions, machine identifiers, and device connectivity states.
-                </li>
-                <li><strong>User Account Profile Information:</strong> Professional name, company email address,
-                  password hash, corporate phone number, job title, and plant location info provided during account
-                  setup.</li>
-                <li><strong>Platform Usage Analytics:</strong> Metadata regarding how you interact with the RootSkew
-                  dashboards, features clicked, query history, response latencies, and device configuration.</li>
+                <li><strong>Demo form fields (tab-only):</strong> Name, email, company, and notes you type into demo /
+                  signup / login screens may be stored in <code>sessionStorage</code> for the current tab so the UI can
+                  show a session label. Passwords are never written to storage.</li>
+                <li><strong>Newsletter email (tab-only):</strong> If you use Subscribe, the address may be kept in
+                  <code>sessionStorage</code> and optionally sent by you via your mail client.</li>
+                <li><strong>Hosting / CDN logs:</strong> Standard web server or Vercel edge logs (IP, user-agent, URL)
+                  may be processed by the hosting provider under their terms.</li>
+                <li><strong>Third-party fonts:</strong> Google Fonts may receive your IP when fonts load (browser request
+                  to Google). Prefer offline/self-hosted fonts in locked-down environments.</li>
               </ul>
+              <p><strong>Future production Service (not this static demo)</strong> may additionally process quality
+                tickets, telemetry, and authenticated account profiles under a separate deployment and agreement. That
+                is not active on the static portfolio site.</p>
             </section>
 
             <section id="data-usage">
               <h2>3. How We Use Data</h2>
-              <p>We process your data strictly under legal bases and to power critical platform features. Specifically,
-                we use collected data to:</p>
+              <p>On this static site, browser-local fields are used only to power the demo UI (e.g., show a display
+                name) and are not transmitted to a RootSkew application server by the static pages themselves.</p>
+              <p>If a production Service is later offered, processing may include:</p>
               <ul>
                 <li>Operate, host, maintain, and provide the core RootSkew platform.</li>
                 <li>Generate root cause hypotheses, semantic anomaly alerts, and defect clustering visual boards.</li>
-                <li>Provide security monitoring, detect malicious access, prevent platform abuse, and maintain SOC2 SLA
-                  levels.</li>
+                <li>Provide security monitoring and abuse prevention appropriate to that deployment.</li>
                 <li>Deliver technical customer support, reply to inquiries, and notify administrative users about OTA
                   system alerts.</li>
               </ul>
@@ -172,13 +177,15 @@
 
             <section id="security">
               <h2>6. Security Measures</h2>
-              <p>We implement robust, enterprise-grade safety controls to protect data from unauthorized access,
-                modification, or exposure. Our security design includes:</p>
+              <p>For this <strong>static portfolio site</strong>, controls include path-safe static hosting, security
+                headers (CSP, frame denial, nosniff), no password persistence, and a dashboard build that blocks
+                mutating API calls and does not embed API secrets.</p>
               <ul>
-                <li>Encryption of all data in transit via TLS 1.3 and at rest using AES-256 standard encryption.</li>
-                <li>Role-Based Access Control (RBAC) and Single Sign-On (SSO) integration options.</li>
-                <li>Regular external security audits, vulnerability scanning, and compliance monitoring aligning with
-                  SOC2 Type II.</li>
+                <li>Prefer HTTPS hosting (e.g. Vercel TLS) for the public site.</li>
+                <li>Session and form drafts use tab-scoped <code>sessionStorage</code> only; passwords are never stored.</li>
+                <li>A future production Service should add real authentication (e.g. OIDC), server-side authorization,
+                  encryption in transit/at rest, and compliance programs as appropriate — those are <em>not</em> claimed
+                  for this static demo.</li>
               </ul>
             </section>
 
@@ -413,7 +420,7 @@
                 <ul class="footer-links">
                   <li><a href="index.html#case-studies">Manufacturing</a></li>
                   <li><a href="index.html#case-studies">IoT Devices</a></li>
-                  <li><a href="index.html#qubot">SkewAI</a></li>
+                  <li><a href="index.html#ai">SkewAI</a></li>
                   <li><a href="index.html#metrics">Root Cause</a></li>
                 </ul>
               </div>

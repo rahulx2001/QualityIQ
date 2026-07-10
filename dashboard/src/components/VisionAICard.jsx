@@ -3,6 +3,12 @@ import rootskewMark from "../assets/rootskew-logo-mark-light.svg";
 
 const DEFAULT_PROMPT = "Which region has the most critical failures?";
 
+/** Strip tags — never inject untrusted HTML into the DOM. */
+function plainText(value) {
+  if (value == null) return "";
+  return String(value).replace(/<[^>]*>/g, "");
+}
+
 export function VisionAICard({
   onOpenCopilot,
   className = "",
@@ -37,19 +43,11 @@ export function VisionAICard({
       </div>
 
       <div className="cc-ai-panel__chat">
-        {bubbles.map((msg, i) =>
-          msg.html ? (
-            <div
-              key={i}
-              className={`cc-ai-bubble cc-ai-bubble--${msg.role}`}
-              dangerouslySetInnerHTML={{ __html: msg.html }}
-            />
-          ) : (
-            <div key={i} className={`cc-ai-bubble cc-ai-bubble--${msg.role}`}>
-              {msg.text}
-            </div>
-          ),
-        )}
+        {bubbles.map((msg, i) => (
+          <div key={i} className={`cc-ai-bubble cc-ai-bubble--${msg.role}`}>
+            {plainText(msg.text || msg.html || "")}
+          </div>
+        ))}
       </div>
 
       <form

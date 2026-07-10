@@ -1,13 +1,16 @@
 {
-  "name": "qualityiq-product-website",
+  "name": "rootskew-product-website",
   "version": "1.0.0",
-  "description": "Static product website for QualityIQ",
+  "description": "Static product website for RootSkew (NHTSA quality intelligence)",
   "main": "index.html",
   "scripts": {
-    "dev": "npx serve -l 8080",
-    "build-dashboard": "npm --prefix ../dashboard run build && rm -rf dashboard && cp -r ../dashboard/dist dashboard"
+    "dev": "node server.js",
+    "start": "node server.js",
+    "serve-alt": "npx --yes serve@14.2.4 -l 8080",
+    "build-dashboard": "VITE_STATIC_DEMO=1 VITE_API_BASE= VITE_API_KEY= npm --prefix ../dashboard run build",
+    "verify": "python3 verify_site.py"
   },
   "dependencies": {
-    "serve": "^14.2.1"
+    "serve": "14.2.4"
   }
 }

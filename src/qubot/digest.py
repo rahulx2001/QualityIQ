@@ -49,7 +49,7 @@ def build_digest(week: str | None = None) -> str:
             f"- citations: {cites}{clarify_note}"
         )
     body = (
-        f"# QualityIQ weekly digest — {week}\n\n"
+        f"# RootSkew weekly digest — {week}\n\n"
         f"_Data as of {data_as_of()}. Generated via agent.answer(surface='digest'). "
         f"Clarify steps are auto-skipped with a note. "
         f"This file is written for review — it is never auto-committed to main._\n\n"

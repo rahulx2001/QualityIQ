@@ -1,12 +1,13 @@
-"""LLM provider routing (Claude vs GLM via NVIDIA NIM)."""
+"""LLM provider routing (Claude vs GLM vs store-backed config)."""
 from __future__ import annotations
 
 import importlib
-from types import SimpleNamespace
+from dataclasses import dataclass
 
 import pytest
 
 import src.ai.claude_client as llm_mod
+from src.ai.providers.base import InvocationResult
 
 
 def _reload_config(monkeypatch, **env: str) -> None:
@@ -27,25 +28,27 @@ def _reload_config(monkeypatch, **env: str) -> None:
     monkeypatch.setenv("DASHBOARD_API_KEY", env.get("DASHBOARD_API_KEY", "devkey"))
 
     import src.ai.claude_client as llm
+    import src.ai.llm_config_store as store
     import src.config as cfg
 
     importlib.reload(cfg)
+    importlib.reload(store)
     importlib.reload(llm)
 
 
 def test_glm_provider_requires_nvidia_key(monkeypatch):
     _reload_config(monkeypatch, LLM_PROVIDER="glm")
-    with pytest.raises(llm_mod.LlmNotConfiguredError, match="NVIDIA_API_KEY"):
+    with pytest.raises(llm_mod.LlmNotConfiguredError):
         llm_mod.call_claude("hello", system="sys", tag="test")
 
 
 def test_claude_provider_requires_claude_key(monkeypatch):
     _reload_config(monkeypatch, LLM_PROVIDER="claude")
-    with pytest.raises(llm_mod.LlmNotConfiguredError, match="CLAUDE_API_KEY"):
+    with pytest.raises(llm_mod.LlmNotConfiguredError):
         llm_mod.call_claude("hello", system="sys", tag="test")
 
 
-def test_glm_routes_to_openai_client(monkeypatch):
+def test_glm_routes_through_provider_registry(monkeypatch):
     _reload_config(
         monkeypatch,
         LLM_PROVIDER="glm",
@@ -55,32 +58,23 @@ def test_glm_routes_to_openai_client(monkeypatch):
 
     captured: dict = {}
 
-    class _FakeMessage:
-        content = '{"answer": "ok", "citations": []}'
+    @dataclass
+    class _FakeProvider:
+        def invoke(self, prompt, *, system, max_tokens, config):
+            captured["prompt"] = prompt
+            captured["system"] = system
+            captured["model"] = config.model
+            captured["api_key"] = config.api_key
+            return InvocationResult(
+                text='{"answer": "ok", "citations": []}',
+                input_tokens=10,
+                output_tokens=5,
+            )
 
-    class _FakeChoice:
-        message = _FakeMessage()
+        def is_configured(self, config):
+            return True
 
-    class _FakeUsage:
-        prompt_tokens = 10
-        completion_tokens = 5
-
-    class _FakeResponse:
-        choices = [_FakeChoice()]
-        usage = _FakeUsage()
-
-    class _FakeCompletions:
-        def create(self, **kwargs):
-            captured.update(kwargs)
-            return _FakeResponse()
-
-    class _FakeClient:
-        def __init__(self, **kwargs):
-            captured["client_kwargs"] = kwargs
-
-        chat = SimpleNamespace(completions=_FakeCompletions())
-
-    monkeypatch.setattr(llm_mod, "OpenAI", _FakeClient)
+    monkeypatch.setattr(llm_mod, "get_provider", lambda _id: _FakeProvider())
     monkeypatch.setattr(llm_mod, "get_cached_response", lambda _k: None)
     monkeypatch.setattr(llm_mod, "cache_response", lambda *_a, **_k: None)
     monkeypatch.setattr(llm_mod, "log_claude_call", lambda **_k: None)
@@ -91,12 +85,8 @@ def test_glm_routes_to_openai_client(monkeypatch):
     assert result.text == '{"answer": "ok", "citations": []}'
     assert result.tokens_used == 15
     assert captured["model"] == "z-ai/glm-5.2"
-    assert captured["client_kwargs"]["base_url"] == "https://integrate.api.nvidia.com/v1"
-    assert captured["client_kwargs"]["api_key"] == "nvapi-test-key"
-    assert captured["messages"] == [
-        {"role": "system", "content": "system prompt"},
-        {"role": "user", "content": "question"},
-    ]
+    assert captured["api_key"] == "nvapi-test-key"
+    assert captured["prompt"] == "question"
 
 
 def test_settings_llm_configured_glm(monkeypatch):

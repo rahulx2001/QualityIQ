@@ -1,4 +1,4 @@
-"""Secure FastAPI backend for the QualityIQ / Foreman platform.
+"""Secure FastAPI backend for the RootSkew platform.
 
 Existing routes preserved (overview, anomalies).
 New agent surface (architecture Task 4) added: support, rca, quality,
@@ -81,7 +81,7 @@ async def _lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="Foreman API",
+    title="RootSkew API",
     version="2.0.0",
     docs_url=None if settings.is_production else "/docs",
     lifespan=_lifespan,
@@ -240,3 +240,7 @@ from src.api.routes import qubot_metrics as qubot_metrics_routes  # noqa: E402
 
 app.include_router(ask_routes.router)
 app.include_router(qubot_metrics_routes.router)
+
+from src.api.routes import integrations as integrations_routes  # noqa: E402
+
+app.include_router(integrations_routes.router)

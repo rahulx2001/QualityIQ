@@ -14,7 +14,7 @@ from src.ai.grounding import extract_narrated_numbers, verify_citations, verify_
 from src.qubot.schemas import Citation, Evidence, Plan, QubotAnswer, RepairRecord
 
 SYSTEM = (
-    "You are QualityIQ's analytics narrator for NHTSA vehicle-safety data. "
+    "You are SkewAI, the analytics narrator for NHTSA vehicle-safety data. "
     "STRICT RULES: (1) The evidence given to you contains the ONLY numbers you may state; "
     "never compute, estimate, or invent a number. (2) You may cite ONLY the ODI numbers and "
     "recall campaign numbers that appear in the evidence. (3) Disclose relevant caveats from "

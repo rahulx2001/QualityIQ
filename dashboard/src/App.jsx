@@ -16,11 +16,15 @@ import { TechnicianBrief } from "./routes/TechnicianBrief";
 import { KnowledgeGraph } from "./routes/KnowledgeGraph";
 import { LoginPage } from "./routes/LoginPage";
 import { SignupPage } from "./routes/SignupPage";
+import { AIProviderSettings } from "./routes/AIProviderSettings";
+import { IS_STATIC_DEMO } from "./lib/staticDemo";
+import { StaticDemoBanner } from "./components/StaticDemoBanner";
 
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter basename={getRouterBasename()}>
+        {IS_STATIC_DEMO ? <StaticDemoBanner /> : null}
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignupPage />} />
@@ -38,7 +42,16 @@ export default function App() {
             <Route path="/ml" element={<MlStatus />} />
             <Route path="/suppliers" element={<Navigate to="/brief" replace />} />
             <Route path="/cost" element={<Navigate to="/brief" replace />} />
-            <Route path="/settings" element={<Navigate to="/brief" replace />} />
+            <Route
+              path="/settings"
+              element={
+                IS_STATIC_DEMO ? (
+                  <Navigate to="/brief" replace />
+                ) : (
+                  <AIProviderSettings />
+                )
+              }
+            />
             <Route path="*" element={<Navigate to="/brief" replace />} />
           </Route>
         </Routes>

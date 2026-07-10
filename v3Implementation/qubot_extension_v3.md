@@ -236,6 +236,13 @@ class Evidence(BaseModel):
     sql: str                            # the exact statement executed (audit)
 ```
 
+**Retriever *output* columns are a frozen contract (fixes the silent bind-break class).**
+G0 freezes *table* schemas, but `bind:` references row *columns* — `locate_recall.rows[0].alert_date`,
+`theme.rows[0].theme_label`. A retriever refactor that renames an output column silently breaks
+every playbook that binds it. Freeze them: each retriever's registry entry (or
+`context/schemas/retrievers.md`) documents its exact output columns, and the eval adds **one
+assertion per retriever** on its output column set. ~30 min of work; prevents the demo-crash class.
+
 ### 4.4 `QubotAnswer` (the product)
 
 ```python
@@ -462,13 +469,19 @@ class Step(BaseModel):
     retriever: str                       # must exist in RETRIEVERS registry
     params: dict = {}                    # static params (validated against the param model)
     bind: dict[str, Bind] = {}           # dynamic params pulled from earlier steps
+    params_from_question: list[str] = [] # copy these fields from plan.filters into params
+                                         #   if non-null (component/model/recall_id/…).
+                                         #   Applied before bind:; a field already set by
+                                         #   params or bind is NOT overwritten.
     on_empty: Literal["abort", "skip", "continue"] = "abort"
 
 class Playbook(BaseModel):
     id: str
     description: str
     trigger_keywords: list[str]
-    required_entities: list[str] = []    # used by specificity scoring (§7.3)
+    required_entities: list[str] = []    # used by specificity scoring (§7.3).
+                                         #   OR-groups: "recall_id|model" counts as 1 if ANY
+                                         #   member resolved by extraction.
     depth: Literal["fast", "deep"]
     steps: list[Step]
     synthesis: Literal["narrative", "table", "comparison"]
@@ -513,7 +526,7 @@ max_evidence: 20
 id: spike_before_recall
 description: "Why did <component> spike before the <model> recall?"
 trigger_keywords: [why, "before the recall", "lead up", "leading up", precede]
-required_entities: [recall_id_or_model]      # boosts specificity score vs spike_scan
+required_entities: ["recall_id|model"]      # OR-group: boosts specificity vs spike_scan
 depth: deep
 steps:
   - id: locate_recall
@@ -569,6 +582,10 @@ score(playbook) = (# trigger keywords matched)
                 + (# required_entities resolved by extraction)     # specificity bonus
 Winner: highest score, minimum score 2. Ties or all-below-minimum → single-strategy routing.
 Every routing decision records matched_triggers in the Plan (explainable, eval-checkable).
+
+required_entities scoring: a plain entity (e.g. "recall_id") counts 1 if extraction resolved it.
+An OR-group written "recall_id|model" counts 1 if ANY member resolved (not 1 per member) —
+this keeps the `Filters` fields separate while letting a playbook require "a recall OR a model".
 ```
 
 The eval includes **playbook-vs-playbook confusion cases** (v2 only measured
@@ -599,22 +616,33 @@ Refusals are still structured `QubotAnswer`s: `refused=true`, `reason_code`, `su
 def synthesize_with_repair(question, plan, evidence, ctx_pack) -> QubotAnswer:
     shown = merge_citable_ids(evidence)
     raw = call_claude(build_prompt(question, evidence, ctx_pack), SYSTEM, tag="qubot")
-    report = parse_json(raw)
-    invalid = verify_citations(report, shown)
-    if invalid:
+    report = safe_parse_json(raw)                # None on malformed JSON
+    invalid = None if report is None else verify_citations(report, shown)
+    if report is None or invalid:
         plan.repair = RepairRecord(
-            invalid_ids=invalid,
+            invalid_ids=(["<unparseable>"] if report is None else invalid),
             source_retrievers=[e.retriever for e in evidence],   # WHERE hallucination
             succeeded=False)                                     # correlates — debugging gold
-        raw = call_claude(repair_prompt(report, invalid, shown), SYSTEM, tag="qubot_repair")
-        report = parse_json(raw)
-        invalid = verify_citations(report, shown)
-        plan.repair.succeeded = not invalid
+        # Malformed JSON and invalid citations share the one repair attempt.
+        prompt = (reparse_prompt(raw) if report is None
+                  else repair_prompt(report, invalid, shown))
+        raw = call_claude(prompt, SYSTEM, tag="qubot_repair")
+        report = safe_parse_json(raw)
+        invalid = None if report is None else verify_citations(report, shown)
+        plan.repair.succeeded = report is not None and not invalid
+    if report is None:
+        return refusal("synthesis_unparseable",
+            "I couldn't produce a well-formed grounded answer, so I won't guess.")
     if invalid:
         return refusal("citation_unverified",
             "I couldn't ground this answer to specific complaints, so I won't guess.")
     return to_answer(report, evidence, plan)
 ```
+
+`safe_parse_json` returns `None` (never raises) on malformed output — a malformed
+generation is *more* common than an invented citation and must not crash the demo. Parse
+failure consumes the single repair attempt with a "return valid JSON" prompt, then refuses
+with `reason_code="synthesis_unparseable"`.
 
 Max 2 LLM calls per question, ever (§3.2). Repair telemetry (invalid IDs + source retrievers)
 is logged and emitted as a metric — after the demo goes sideways once, this distribution tells
@@ -656,14 +684,33 @@ interviewer who knows DuckDB will see through it. The property that actually mat
 ### 8.3 `data_as_of` — staleness disclosure everywhere (new)
 
 ```python
-@lru_cache(maxsize=1)
+# TTL cache (NOT @lru_cache(maxsize=1)): a long-lived API process would otherwise pin the
+# first value forever and, after a re-ingest, disclose a WRONG staleness date — defeating the
+# feature. Short TTL + an explicit invalidation hook the ingestion script calls on completion.
+_DATA_AS_OF: tuple[date, float] | None = None   # (value, monotonic_expiry)
+_DATA_AS_OF_TTL = 300  # seconds
+
 def data_as_of() -> date:
-    return _conn().execute("SELECT max(date_received) FROM complaints").fetchone()[0]
+    global _DATA_AS_OF
+    now = time.monotonic()
+    if _DATA_AS_OF is None or now >= _DATA_AS_OF[1]:
+        value = _conn().execute("SELECT max(date_received) FROM complaints").fetchone()[0]
+        _DATA_AS_OF = (value, now + _DATA_AS_OF_TTL)
+    return _DATA_AS_OF[0]
+
+def invalidate_data_as_of() -> None:      # called by the ingestion script post-run
+    global _DATA_AS_OF
+    _DATA_AS_OF = None
 ```
 
 Stamped on **every** `QubotAnswer` (fast *and* deep) and printed in every report. NHTSA data has
 ingestion lag regardless of path; an answer to "this week" that silently reflects a two-week-old
-ingest is a lie of omission. One cached query fixes it.
+ingest is a lie of omission.
+
+**Windows anchor to `data_as_of`, not wall clock (Part 4.1 #16):** default "last 30 days" /
+"this month" windows are computed relative to `data_as_of`, not `today()`. On a stale ingest,
+`today()`-anchored windows return empty → *"nothing is spiking"* is false reassurance. When
+`today - data_as_of > 14d`, prepend a staleness warning to the answer.
 
 ---
 
@@ -843,7 +890,14 @@ context/
 eval/qubot/
   cases.yaml            # ≥60 cases, 6 tiers (easy/medium/hard/vague/confusion/refuse)
   fixtures/eval.duckdb  # frozen ~5k-row fixture for offline CI (§10.1)
-  run_eval.py           # --live / --offline, N=3 trials, temperature 0
+  fixtures/build_fixture.py  # NEW — regenerates eval.duckdb: ~5k real rows, fixed seed,
+                        #        sampled from nhtsa.duckdb at G0. The fixture is committed but
+                        #        was previously unreproducible — this makes it rebuildable when
+                        #        the schema evolves.
+  fixtures/recordings/  # NEW — recorded Claude responses for --offline (stub narrator).
+                        #        How captured: a --record run against --live writes one JSON per
+                        #        (prompt hash) here; --offline replays them (zero API spend).
+  run_eval.py           # --live / --offline / --record, N=3 trials, temperature 0
   report.py             # --check-gates, --publish (with placeholder guard §10.6)
   baseline.json         # includes the context_version it was measured against
   results/
@@ -860,6 +914,10 @@ reports/qubot/          # generated answer + digest artifacts
 .github/workflows/
   qubot_eval.yml        # lint → offline eval → gates (§10.5)
   weekly_digest.yml     # scheduled digest (PR/file, never auto-commit to main)
+
+Makefile                # NEW — targets referenced elsewhere: `make context-check`
+                        #        (context_lint), `make eval-offline`, `make fixture`
+                        #        (rebuild eval.duckdb via build_fixture.py)
 
 # REUSED, NOT REBUILT: src/data/db.py (cache+ledger), src/api/metrics.py (Phase 9),
 #                      existing require_api_key + slowapi limiter

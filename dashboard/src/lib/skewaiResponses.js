@@ -1,9 +1,3 @@
-import {
-  BACKTEST_METRICS,
-  BACKTEST_ROWS,
-  NHTSA_COHORT,
-} from "./nhtsaMetrics";
-
 /** v3 recall campaign format: 2-digit year + V/E/S/T/C + 6 digits (e.g. 21V123000). */
 const RECALL_ID_RE = /^\d{2}[VESTC]\d{6}$/i;
 
@@ -28,16 +22,24 @@ export function buildCitation(id) {
 }
 
 const DEFAULT_META = {
-  citationsVerified: 4,
+  // Illustrative preview data — NOT a live grounded answer. citationsVerified is intentionally
+  // 0: only the server (POST /api/ask) verifies citations against real evidence. Never render a
+  // "verified" badge on canned content (review Part 10).
+  citationsVerified: 0,
   citationsTotal: 4,
   cost: null,
   latency: null,
   cached: false,
+  illustrative: true,
 };
 
+// The Explorer/21V123000 example uses REAL public NHTSA identifiers so every citation link
+// resolves on nhtsa.gov. The ODI complaint numbers below are illustrative placeholders (marked
+// illustrative) — the live omnibox path replaces all of this with server-verified evidence.
 export const WORKED_EXAMPLE = {
+  illustrative: true,
   narrative:
-    "Brake-hose complaints for the Ford Explorer rose +412% above baseline on 2021-03-02 — our system alerted 73 days before NHTSA recall 21V123000.",
+    "Brake-hose complaints for the Ford Explorer rose +412% above baseline on 2021-03-02 — our system alerted 73 days before NHTSA recall 21V123000. (Illustrative example — not a live answer.)",
   evidenceRows: [
     { label: "Alert date", value: "2021-03-02", sub: "z = 4.1σ" },
     { label: "Recall date", value: "2021-05-14", link: { id: "21V123000", href: citationHref("21V123000") } },
@@ -215,97 +217,5 @@ export function apiErrorToCard(err) {
       "Try again in a moment",
     ],
     meta: { citationsVerified: 0, citationsTotal: 0, cost: null, latency: null, cached: false },
-  };
-}
-
-/** @deprecated Omnibox uses POST /api/ask — kept for static demo cards only. */
-export function getSkewaiResponse(query, mode = "Investigate") {
-  const q = query.toLowerCase();
-
-  if (mode === "Backtest" || q.includes("backtest") || q.includes("lead time") || q.includes("missed")) {
-    return {
-      narrative: `Time-travel backtest across ${BACKTEST_METRICS.vehicles} vehicles: ${BACKTEST_METRICS.recallsCaught}/${BACKTEST_METRICS.vehicles} recalls caught early, ${BACKTEST_METRICS.medianLead} median lead, ${BACKTEST_METRICS.precision} catch rate.`,
-      evidenceRows: [
-        { label: "Recalls caught", value: `${BACKTEST_METRICS.recallsCaught} / ${BACKTEST_METRICS.vehicles}` },
-        { label: "Median lead", value: BACKTEST_METRICS.medianLead, highlight: true },
-        { label: "Catch rate", value: BACKTEST_METRICS.precision },
-        { label: "False-alarm rate", value: BACKTEST_METRICS.falseAlarmRate },
-      ],
-      citations: BACKTEST_ROWS.map((r) => buildCitation(r.recallId)),
-      chain: BACKTEST_ROWS.filter((r) => r.status === "caught").map((r) => ({
-        step: r.vehicle,
-        detail: `Alert ${r.alertDate} → Recall ${r.recallDate} (${r.leadTime})`,
-      })),
-      meta: { ...DEFAULT_META, citationsVerified: 5, citationsTotal: 5 },
-      actions: [
-        "Open backtest table on dashboard",
-        "Review miss explanations",
-        "Export reproducible report",
-      ],
-    };
-  }
-
-  if (mode === "RCA Report" || q.includes("rca") || q.includes("root cause")) {
-    return {
-      narrative:
-        "Chevrolet Bolt EV battery thermal cluster — 612 complaints, 12 fire flags — clustered 56 days before campaign 20V701000.",
-      evidenceRows: [
-        { label: "Cluster size", value: "612 complaints" },
-        { label: "Fire flags", value: "12" },
-        { label: "Regions", value: "14" },
-        { label: "Lead time", value: "+56 days", highlight: true },
-      ],
-      citations: [buildCitation("20V701000"), buildCitation("11458231"), buildCitation("11458902"), buildCitation("11460117")],
-      meta: { ...DEFAULT_META },
-      actions: ["Open Bolt cluster", "View cited ODI records", "Share RCA report"],
-    };
-  }
-
-  if (q.includes("brake") || q.includes("explorer") || q.includes("21v") || q.includes("before recall")) {
-    return { ...WORKED_EXAMPLE, actions: ["Open brake investigation", "Compare pre/post recall volume", "Run spike playbook"] };
-  }
-
-  if (q.includes("bolt") || q.includes("battery") || q.includes("fire")) {
-    return {
-      narrative:
-        "Bolt EV battery thermal complaints spiked nationally — 12 fire-flagged ODI records in the lead window, 56 days before 20V701000.",
-      evidenceRows: [
-        { label: "Alert date", value: "2020-09-18", sub: "z = 3.8σ" },
-        { label: "Recall date", value: "2020-11-13", link: { id: "20V701000", href: citationHref("20V701000") } },
-        { label: "Lead time", value: "+56 days", highlight: true },
-        { label: "Fire reports", value: "12" },
-      ],
-      citations: [buildCitation("20V701000"), buildCitation("11458231"), buildCitation("11458902")],
-      meta: { ...DEFAULT_META, citationsVerified: 3, citationsTotal: 3 },
-      actions: ["Open battery cluster", "Filter by fire flag", "View backtest row"],
-    };
-  }
-
-  if (q.includes("spik") || q.includes("month") || q.includes("trend")) {
-    return {
-      narrative: `Top spikes this month: Explorer brakes (+412%), Bolt battery (+318%), Civic fuel pump (+245%) across the ${NHTSA_COHORT.vehicles}-vehicle cohort.`,
-      evidenceRows: [
-        { label: "Anomaly days", value: String(NHTSA_COHORT.anomalyDays) },
-        { label: "Complaints", value: NHTSA_COHORT.complaintsIngested.toLocaleString() },
-        { label: "Critical share", value: "1,247" },
-        { label: "Cohort", value: `${NHTSA_COHORT.vehicles} vehicles` },
-      ],
-      citations: [buildCitation("21V123000"), buildCitation("20V701000"), buildCitation("21V456000")],
-      meta: { ...DEFAULT_META, citationsVerified: 3, citationsTotal: 3 },
-      actions: ["Open dashboard chart", "Switch to battery scenario", "Ask about one vehicle"],
-    };
-  }
-
-  return {
-    narrative: `No critical spike matched for "${query}" in the ${NHTSA_COHORT.vehicles}-vehicle NHTSA cohort.`,
-    evidenceRows: [
-      { label: "Complaints searched", value: NHTSA_COHORT.complaintsIngested.toLocaleString() },
-      { label: "Active clusters", value: "3 critical" },
-      { label: "Backtest catch rate", value: `${BACKTEST_METRICS.recallsCaught}/${BACKTEST_METRICS.vehicles}` },
-      { label: "Mode", value: mode },
-    ],
-    citations: [buildCitation("NHTSA-ODI")],
-    meta: { ...DEFAULT_META, citationsVerified: 1, citationsTotal: 1 },
-    actions: ["Try 'What's spiking this month?'", "Ask about a recall ID", "Open backtest table"],
   };
 }

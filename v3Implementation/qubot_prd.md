@@ -77,7 +77,7 @@ It **replaces** the toy `if/elif` keyword copilot currently stubbed in `src/api/
 - **US4:** As an analyst, when I ask something out of scope (*"will the Model 3 be recalled next year?"*), the agent refuses clearly and suggests an in-scope question. *(P0)*
 - **US5:** As an analyst, every answer is saved as a shareable markdown report I can drop into a case study. *(P1)*
 - **US6:** As a manager, a weekly digest lands automatically summarizing what's spiking and which predicted recalls materialized. *(P2)*
-- **US7:** As an analyst, I can refine the last answer once (*"now filter that to 2024"*). *(P2)*
+- ~~**US7:** As an analyst, I can refine the last answer once (*"now filter that to 2024"*).~~ **CUT in v3 §12** — one-hop session follow-up was removed (stateful behavior on a stateless surface; see `qubot_extension_v3.md` §12).
 - **US8:** As the builder, I can prove with a published table that the context layer makes answers measurably better. *(P1)*
 
 ---
@@ -91,19 +91,19 @@ It **replaces** the toy `if/elif` keyword copilot currently stubbed in `src/api/
 | **FR1** | Accept a natural-language question via `POST /api/ask` and a dashboard "Ask Data" omnibox. | P0 |
 | **FR2** | Router classifies each question to a retrieval strategy or a multi-step playbook, plus a `depth` (fast/deep). | P0 |
 | **FR3** | Extract entities (component, make, model, model_year, date_range, odi_number, recall_id) via regex + DB-derived gazetteers. | P0 |
-| **FR4** | Five core retrievers over `data/nhtsa.duckdb`: `sql_aggregate`, `recent_spikes`, `similar_complaints`, `cluster_themes`, `backtest_proof`. Each returns typed `Evidence` with `citable_ids`. | P0 |
-| **FR5** | Load a curated context layer (bronze/silver/gold markdown), filtered to the routed strategy. | P0 |
+| **FR4** | Five core retrievers over `data/nhtsa.duckdb`: `sql_aggregate`, `spikes_in_window`, `similar_complaints`, `cluster_themes`, `backtest_proof`. Each returns typed `Evidence` with `citable_ids`. | P0 |
+| **FR5** | Load a curated context layer (`schemas/routing/semantics` markdown), filtered to the routed strategy. | P0 |
 | **FR6** | Claude narrates retrieved numbers only; the prompt forbids arithmetic and requires citations. | P0 |
 | **FR7** | Verify every cited ID against the evidence set; on failure, run one bounded repair pass, then refuse. | P0 |
 | **FR8** | Refusal/fallback gate: refuse out-of-scope/PII/prediction/opinion; fall back to `sql_aggregate` for in-domain-but-unrouted questions. | P0 |
 | **FR9** | Multi-step playbooks (≥3: spike_scan, spike_before_recall, lead_time_scoreboard) executed as ordered retriever chains. | P1 |
 | **FR10** | Write a shareable markdown report per answer to `reports/qubot/`. | P1 |
 | **FR11** | Emit per-question observability metrics (latency, cost, route, citation-valid, refused, repaired, cache-hit) via Phase-9 `metrics.py`. | P1 |
-| **FR12** | Fast vs deep retrieval split: materialized recent views for fast-path recency questions. | P1 |
+| **FR12** | Fast vs deep retrieval split by *trust* (does the question need an LLM?), not recency: fast-path questions render deterministically from plain SQL views with **zero synthesis surface**; deep-path questions narrate via Claude. | P1 |
 | **FR13** | Offline eval harness: cases.yaml with difficulty tiers, N=3 trials, context ON/OFF, ship-gate thresholds, published table. | P1 |
 | **FR14** | CI regression gate on PRs touching `context/**` or `src/qubot/**`. | P2 |
 | **FR15** | Proactive weekly digest agent writing a briefing report. | P2 |
-| **FR16** | One-hop session follow-up to refine the previous answer. | P2 |
+| ~~**FR16**~~ | ~~One-hop session follow-up to refine the previous answer.~~ **CUT in v3 §12** (no multi-turn session). | ~~P2~~ |
 | **FR17** | Context lint (mini context agent) validating context files against schema. | P2 |
 
 ### 6.2 Non-functional requirements
@@ -136,14 +136,18 @@ Full diagram and box-by-box rationale live in `qubot_extension_v3.md`. Summary f
 
 ```
 Question
-  → policy gate (refuse / fallback / proceed)
-  → router + extract (strategy · depth · params)
+  → normalize (length cap, unicode)
+  → extract entities (deterministic; gazetteers) BEFORE policy
+  → policy gate (entity-aware: refuse / fallback / clarify / proceed)
+  → router (strategy · depth · params)
   → playbook executor  OR  single retriever   (over data/nhtsa.duckdb)
-  → context loader (bronze/silver/gold, strategy-filtered)
+  → context loader (schemas/routing/semantics, strategy-filtered)
   → synthesize (Claude narrates) → verify citations → repair(1x) → refuse if still invalid
   → structured answer + markdown report
   → per-question metrics
 ```
+
+> **Flow-order note (v3 B3 fix):** extraction runs **before** policy — the policy's refuse-vs-fallback and clarify decisions consume `Filters` (including `Filters.missing`). The v2 order (policy before extract) is a known bug and is superseded here.
 
 **Reused (not rebuilt):** `src/ai/cache.py`, `src/ai/cost_ledger.py`, Phase-8 `call_claude`/`verify_citations`, Phase-9 `src/api/metrics.py`.
 
@@ -154,7 +158,7 @@ Question
 | Dependency | Source | Required by |
 |---|---|---|
 | `complaints`, `recalls` tables | Phase 1 ingestion | All retrievers |
-| `weekly_anomalies` | Phase 3 | `recent_spikes` |
+| `weekly_anomalies` | Phase 3 | `spikes_in_window` |
 | embeddings | Phase 4 | `similar_complaints` |
 | `clusters`, `cluster_assignments` | Phase 5 | `cluster_themes` |
 | `backtest_results` | Phase 7 (moat) | `backtest_proof` |

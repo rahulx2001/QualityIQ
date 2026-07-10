@@ -1,23 +1,45 @@
 {
   "redirects": [
-    { "source": "/login", "destination": "/login.html", "permanent": false },
-    { "source": "/signup", "destination": "/signup.html", "permanent": false }
+    { "source": "/login", "destination": "/login.html", "type": 302 },
+    { "source": "/signup", "destination": "/signup.html", "type": 302 },
+    { "source": "/demo", "destination": "/demo.html", "type": 302 }
   ],
   "rewrites": [
     { "source": "/brief", "destination": "/dashboard/index.html" },
+    { "source": "/brief/**", "destination": "/dashboard/index.html" },
     { "source": "/triage", "destination": "/dashboard/index.html" },
+    { "source": "/triage/**", "destination": "/dashboard/index.html" },
     { "source": "/quality", "destination": "/dashboard/index.html" },
+    { "source": "/quality/**", "destination": "/dashboard/index.html" },
     { "source": "/health", "destination": "/dashboard/index.html" },
+    { "source": "/health/**", "destination": "/dashboard/index.html" },
     { "source": "/tech", "destination": "/dashboard/index.html" },
     { "source": "/tech/**", "destination": "/dashboard/index.html" },
     { "source": "/agents", "destination": "/dashboard/index.html" },
+    { "source": "/agents/**", "destination": "/dashboard/index.html" },
     { "source": "/ledger", "destination": "/dashboard/index.html" },
+    { "source": "/ledger/**", "destination": "/dashboard/index.html" },
     { "source": "/kg", "destination": "/dashboard/index.html" },
+    { "source": "/kg/**", "destination": "/dashboard/index.html" },
     { "source": "/ml", "destination": "/dashboard/index.html" },
-    { "source": "/suppliers", "destination": "/dashboard/index.html" },
-    { "source": "/cost", "destination": "/dashboard/index.html" },
+    { "source": "/ml/**", "destination": "/dashboard/index.html" },
     { "source": "/settings", "destination": "/dashboard/index.html" },
+    { "source": "/settings/**", "destination": "/dashboard/index.html" },
     { "source": "/dashboard", "destination": "/dashboard/index.html" },
-    { "source": "/dashboard/**", "destination": "/dashboard/index.html" }
+    { "source": "/dashboard/", "destination": "/dashboard/index.html" },
+    { "source": "/dashboard/brief", "destination": "/dashboard/index.html" },
+    { "source": "/dashboard/brief/**", "destination": "/dashboard/index.html" },
+    { "source": "/dashboard/triage", "destination": "/dashboard/index.html" },
+    { "source": "/dashboard/quality", "destination": "/dashboard/index.html" },
+    { "source": "/dashboard/health", "destination": "/dashboard/index.html" },
+    { "source": "/dashboard/tech", "destination": "/dashboard/index.html" },
+    { "source": "/dashboard/tech/**", "destination": "/dashboard/index.html" },
+    { "source": "/dashboard/agents", "destination": "/dashboard/index.html" },
+    { "source": "/dashboard/ledger", "destination": "/dashboard/index.html" },
+    { "source": "/dashboard/kg", "destination": "/dashboard/index.html" },
+    { "source": "/dashboard/ml", "destination": "/dashboard/index.html" },
+    { "source": "/dashboard/settings", "destination": "/dashboard/index.html" },
+    { "source": "/dashboard/login", "destination": "/dashboard/index.html" },
+    { "source": "/dashboard/signup", "destination": "/dashboard/index.html" }
   ]
 }

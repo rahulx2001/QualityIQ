@@ -8,6 +8,7 @@
     --layout-section-gap-compact: 80px;
     --layout-heading-gap: 40px;
     --layout-card-padding: 24px;
+    --container-padding-x: 48px;
 }
 
 /* ═══════════════════════════════════════════════════
@@ -82,11 +83,11 @@
 
 /* ─── Hero — attached dashboard preview ─── */
 .hero {
-    padding: 48px 0 0;
+    padding: 32px 0 0;
 }
 
 .hero > .container {
-    gap: 24px;
+    gap: 20px;
 }
 
 .hero-product {
@@ -98,7 +99,7 @@
 }
 
 .hero-headline {
-    margin-bottom: 24px;
+    margin-bottom: 20px;
 }
 
 /* ─── Big heading → agentic two-column bridge ─── */
@@ -130,12 +131,12 @@
 }
 
 #capabilities .benefit-cell {
-    min-height: 168px;
+    min-height: 220px;
 }
 
 #capabilities .benefit-cell__icon {
     align-items: flex-start;
-    padding-top: var(--layout-card-padding);
+    padding-top: 0;
 }
 
 #capabilities .benefit-cell__icon .capability-icon {
@@ -285,8 +286,10 @@
     align-items: center;
     gap: 14px;
     padding: 14px 20px;
-    min-width: min(380px, 85vw);
-    max-width: 420px;
+    min-width: max-content;
+    max-width: none;
+    width: max-content;
+    overflow: hidden;
     border-radius: var(--radius-cards);
     box-shadow: var(--shadow-subtle-4);
 }
@@ -297,8 +300,15 @@
     border-radius: 8px;
 }
 
+.quote-card-body {
+    min-width: 0;
+    overflow: hidden;
+}
+
 .quote-text {
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 @media (max-width: 1024px) {
@@ -320,10 +330,14 @@
     }
 
     .quote-text {
-        white-space: normal;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .quote-card {
-        min-width: 280px;
+        min-width: max-content;
+        max-width: min(360px, calc(100vw - 40px));
+        width: auto;
     }
 }

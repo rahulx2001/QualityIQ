@@ -28,6 +28,7 @@ export const qk = {
   overrideRate: (agent, window) => ["overrideRate", agent, window],
   mlStatus: ["mlStatus"],
   health: ["health"],
+  llmProviders: ["llmProviders"],
 
   // ── Knowledge Graph (TASK 5) ────────────────────────────────────
   kgStats: ["kg", "stats"],

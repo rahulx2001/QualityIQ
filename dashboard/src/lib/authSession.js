@@ -1,19 +1,28 @@
 const SESSION_KEY = "rootskew_session";
 
+/** Session is tab-scoped only (sessionStorage). Never persist passwords. */
 export function getSession() {
   try {
-    const raw =
-      sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
-    return raw ? JSON.parse(raw) : null;
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    if (raw) return JSON.parse(raw);
+    // Migrate legacy localStorage session once, then clear it.
+    const legacy = localStorage.getItem(SESSION_KEY);
+    if (legacy) {
+      localStorage.removeItem(SESSION_KEY);
+      sessionStorage.setItem(SESSION_KEY, legacy);
+      return JSON.parse(legacy);
+    }
+    return null;
   } catch {
     return null;
   }
 }
 
 export function saveSession(payload) {
-  const data = { ...payload, loggedInAt: Date.now() };
+  const { password: _pw, ...safe } = payload || {};
+  const data = { ...safe, loggedInAt: Date.now(), demo: true };
   sessionStorage.setItem(SESSION_KEY, JSON.stringify(data));
-  localStorage.setItem(SESSION_KEY, JSON.stringify(data));
+  localStorage.removeItem(SESSION_KEY);
   return data;
 }
 

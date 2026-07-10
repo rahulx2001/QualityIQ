@@ -35,6 +35,72 @@ const ASK_SUGGESTIONS = [
   "What did we miss in the backtest?",
 ];
 
+/** Public demo guide — what a visitor can open and try on the free dashboard. */
+const EXPLORE_GUIDE = {
+  intro:
+    "This is an open product preview. Click any area below to tour the UI, or try a SkewAI question to see how grounded answers are structured.",
+  areas: [
+    {
+      title: "Executive brief",
+      body: "5-vehicle health, backtest catch rate, and action queue for quality leaders.",
+      href: "?view=executive",
+      kind: "view",
+    },
+    {
+      title: "Defect clusters",
+      body: "NHTSA-style clusters by vehicle and component — start with Bolt EV battery thermal.",
+      href: "/quality?product_sku=Chevrolet%20Bolt%20EV&component=Battery%20thermal",
+      kind: "route",
+    },
+    {
+      title: "Anomaly triage",
+      body: "Spike board and investigation list for early-warning volume jumps.",
+      href: "/health",
+      kind: "route",
+    },
+    {
+      title: "Root cause ledger",
+      body: "Agent decisions with rationale — how RCA outputs are logged for review.",
+      href: "/ledger",
+      kind: "route",
+    },
+    {
+      title: "Knowledge graph",
+      body: "Vehicle–component–symptom links used for cross-complaint reasoning.",
+      href: "/kg",
+      kind: "route",
+    },
+    {
+      title: "Recall backtest",
+      body: "Which recalls were caught early (median lead time) and which were missed.",
+      href: "#qi-backtest",
+      kind: "hash",
+    },
+  ],
+  questions: [
+    {
+      q: "What's spiking this month?",
+      sample:
+        "Example shape: top component/make by volume in the recent window, with ODI IDs you can open on NHTSA.gov.",
+    },
+    {
+      q: "Median lead time on recalls we caught?",
+      sample:
+        "Example shape: 56 days median alert→recall on the 3/5 caught campaigns (Bolt EV, Explorer, Civic).",
+    },
+    {
+      q: "What did we miss in the backtest?",
+      sample:
+        "Example shape: Sonata engine knock (post-publicity volume) and Camry airbag (label mismatch).",
+    },
+    {
+      q: "Which defect clusters are critical right now?",
+      sample:
+        "Example shape: ranked critical clusters (e.g. Bolt EV battery thermal) with ticket counts and regions.",
+    },
+  ],
+};
+
 const EXECUTIVE_DEMO_ACTIONS = [
   {
     title: "Bolt EV battery thermal cluster",
@@ -790,6 +856,92 @@ export function VisionDashboard() {
           :8787 or check your network connection.
         </p>
       )}
+
+      <section className="qi-explore" aria-labelledby="qi-explore-title">
+        <header className="qi-explore__head">
+          <div>
+            <p className="qi-explore__eyebrow">Open product preview</p>
+            <h2 id="qi-explore-title" className="qi-explore__title">
+              What you can explore here
+            </h2>
+            <p className="qi-explore__intro">{EXPLORE_GUIDE.intro}</p>
+          </div>
+          <p className="qi-explore__status" role="status">
+            {apiOnline
+              ? "API online — SkewAI can answer with live evidence when the warehouse is ready."
+              : "Offline / sample mode — UI + sample answers below; connect the API for live /api/ask."}
+          </p>
+        </header>
+
+        <div className="qi-explore__grid">
+          <div className="qi-explore__col">
+            <h3 className="qi-explore__col-title">Tour the product</h3>
+            <ul className="qi-explore__areas">
+              {EXPLORE_GUIDE.areas.map((area) => (
+                <li key={area.title}>
+                  {area.kind === "route" ? (
+                    <Link to={area.href} className="qi-explore__card">
+                      <strong>{area.title}</strong>
+                      <span>{area.body}</span>
+                    </Link>
+                  ) : area.kind === "view" ? (
+                    <button
+                      type="button"
+                      className="qi-explore__card"
+                      onClick={() => setView("executive")}
+                    >
+                      <strong>{area.title}</strong>
+                      <span>{area.body}</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className="qi-explore__card"
+                      onClick={() => goBriefHash(area.href)}
+                    >
+                      <strong>{area.title}</strong>
+                      <span>{area.body}</span>
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="qi-explore__col">
+            <h3 className="qi-explore__col-title">Questions SkewAI is built to answer</h3>
+            <ul className="qi-explore__questions">
+              {EXPLORE_GUIDE.questions.map((item) => (
+                <li key={item.q} className="qi-explore__qa">
+                  <button
+                    type="button"
+                    className="qi-explore__q"
+                    onClick={() => submitAsk(item.q)}
+                  >
+                    Ask: {item.q}
+                  </button>
+                  <p className="qi-explore__a">
+                    <span className="qi-explore__a-label">How answers look</span>
+                    {item.sample}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <div className="qi-explore__chips" aria-label="Quick ask chips">
+              {ASK_SUGGESTIONS.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  className="qi-explore__chip"
+                  onClick={() => submitAsk(s)}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       <div className="qi-view-tabs rs-view-tabs" role="tablist" aria-label="Dashboard view">
         <button

@@ -1,14 +1,16 @@
 // Centralized API client. All dashboard→backend calls go through here.
-// The X-API-Key header is added on every request; the token is set
-// via Vite env (VITE_API_KEY) with a dev fallback.
 //
-// Production:  VITE_API_KEY, VITE_API_BASE (set at build time)
-// Local dev:   Vite on :8787 proxies /api -> backend :8000; empty base = same-origin.
+// Production app: VITE_API_KEY + optional VITE_API_BASE (prefer same-origin BFF).
+// Local dev: Vite proxies /api → backend; empty base = same-origin.
+// Marketing: VITE_STATIC_DEMO=1 — no secrets embedded; mutations blocked.
 
-const API_BASE = import.meta.env.VITE_API_BASE || "";
-const API_KEY =
-  import.meta.env.VITE_API_KEY ||
-  (import.meta.env.DEV ? "devkey" : "");
+import { IS_STATIC_DEMO, STATIC_DEMO_MESSAGE } from "./staticDemo";
+
+const API_BASE = IS_STATIC_DEMO ? "" : import.meta.env.VITE_API_BASE || "";
+const API_KEY = IS_STATIC_DEMO
+  ? ""
+  : import.meta.env.VITE_API_KEY ||
+    (import.meta.env.DEV ? "devkey" : "");
 
 export class ApiError extends Error {
   constructor(status, detail) {
@@ -19,7 +21,18 @@ export class ApiError extends Error {
   }
 }
 
+function isMutatingMethod(method) {
+  const m = (method || "GET").toUpperCase();
+  return m !== "GET" && m !== "HEAD" && m !== "OPTIONS";
+}
+
 async function request(path, init = {}) {
+  const method = (init.method || "GET").toUpperCase();
+
+  if (IS_STATIC_DEMO && isMutatingMethod(method)) {
+    throw new ApiError(403, STATIC_DEMO_MESSAGE);
+  }
+
   const headers = {
     "X-API-Key": API_KEY,
     "Content-Type": "application/json",
@@ -57,10 +70,7 @@ export const api = {
   del: (path) => request(path, { method: "DELETE" }),
 };
 
-// ── Typed shortcuts for the most-used endpoints ─────────────────────
-
 export const endpoints = {
-  // Qubot v3 grounded analytics: POST /api/ask -> QubotAnswer (the real omnibox path).
   ask: (question) => api.post("/api/ask", { question }),
   askFollowup: (planId, followup) =>
     api.post("/api/ask/followup", { plan_id: planId, followup }),
@@ -95,7 +105,12 @@ export const endpoints = {
   mlStatus: () => api.get("/api/v1/ml/status"),
   health: () => api.get("/health"),
 
-  // ── Knowledge Graph (TASK 5) ────────────────────────────────────
+  llmProviders: () => api.get("/api/v1/integrations/llm-providers"),
+  saveLlmProvider: (providerId, body) =>
+    api.put(`/api/v1/integrations/llm-providers/${providerId}`, body),
+  testLlmProvider: (providerId, body) =>
+    api.post(`/api/v1/integrations/llm-providers/${providerId}/test`, body),
+
   kgStats: () => api.get("/api/v1/kg/stats"),
   kgRebuild: (force = true) =>
     api.post(`/api/v1/kg/rebuild?force=${force}&source=dashboard`),

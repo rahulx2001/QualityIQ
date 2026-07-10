@@ -63,6 +63,30 @@ export function useHealth() {
   });
 }
 
+export function useLlmProviders() {
+  return useQuery({
+    queryKey: qk.llmProviders,
+    queryFn: () => endpoints.llmProviders(),
+    staleTime: 15_000,
+  });
+}
+
+export function useSaveLlmProvider() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ providerId, ...body }) => endpoints.saveLlmProvider(providerId, body),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.llmProviders });
+    },
+  });
+}
+
+export function useTestLlmProvider() {
+  return useMutation({
+    mutationFn: ({ providerId, ...body }) => endpoints.testLlmProvider(providerId, body),
+  });
+}
+
 // ── Knowledge Graph (TASK 5) ────────────────────────────────────────
 
 export function useKgStats() {

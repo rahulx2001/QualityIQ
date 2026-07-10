@@ -108,10 +108,18 @@ export function KnowledgeGraph() {
         <button
           className="btn btn-primary"
           onClick={() => rebuild.mutate(true)}
-          disabled={rebuild.isPending}
-          title="Drop and rebuild the graph from the current ticket CSV"
+          disabled={rebuild.isPending || import.meta.env.VITE_STATIC_DEMO === "1"}
+          title={
+            import.meta.env.VITE_STATIC_DEMO === "1"
+              ? "Disabled in static portfolio demo"
+              : "Drop and rebuild the graph from the current ticket CSV"
+          }
         >
-          {rebuild.isPending ? "Rebuilding…" : "Rebuild graph"}
+          {import.meta.env.VITE_STATIC_DEMO === "1"
+            ? "Rebuild (demo disabled)"
+            : rebuild.isPending
+              ? "Rebuilding…"
+              : "Rebuild graph"}
         </button>
       </header>
 

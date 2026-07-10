@@ -886,7 +886,7 @@ if __name__ == "__main__":
     import logging as _logging
 
     _logging.basicConfig(level=_logging.INFO)
-    p = argparse.ArgumentParser(description="Build the Foreman knowledge graph")
+    p = argparse.ArgumentParser(description="Build the RootSkew knowledge graph")
     p.add_argument("--force", action="store_true", help="Drop and rebuild")
     p.add_argument("--source", default="cli", help="Build source tag")
     args = p.parse_args()

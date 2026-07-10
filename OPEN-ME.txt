@@ -1,0 +1,28 @@
+ROOTSKEW — OPEN THIS (copy-paste into Terminal.app)
+====================================================
+
+STEP 1 — One-time setup:
+  chmod +x ~/DeveloperFolder/Code/ai_rca_platform/scripts/*.sh
+  chmod +x ~/DeveloperFolder/Code/ai_rca_platform/Start\ RootSkew.command
+  bash ~/DeveloperFolder/Code/ai_rca_platform/scripts/setup-everything.sh
+
+STEP 2 — Start servers (pick ONE):
+
+  A) Double-click in Finder:
+     ~/DeveloperFolder/Code/ai_rca_platform/Start RootSkew.command
+
+  B) Or paste in Terminal:
+     bash ~/DeveloperFolder/Code/ai_rca_platform/scripts/start-dev.sh
+
+CORRECT URLS (note /dashboard/ in the path):
+  Dashboard:    http://localhost:8787/dashboard/brief
+  AI Provider:  http://localhost:8787/dashboard/settings
+  API docs:     http://localhost:8000/docs
+  Health:       http://localhost:8000/health
+
+WRONG (will fail):
+  http://localhost:8787/brief
+  http://localhost:8787/settings
+
+After servers show "ready", add API key at /dashboard/settings
+then use SkewAI from the sidebar.

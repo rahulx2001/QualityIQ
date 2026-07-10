@@ -70,7 +70,7 @@ export function SkewAIAnswerCard({ data, preview = false }) {
 
   return (
     <div className={`rcai-answer-card${preview ? " rcai-answer-card--preview" : ""}`}>
-      {preview && <span className="rcai-preview-tag">Example answer</span>}
+      {preview && <span className="rcai-preview-tag">Illustrative example · not live data</span>}
 
       <div className="rcai-answer-section">
         <h5 className="rcai-answer-label">Narrative</h5>

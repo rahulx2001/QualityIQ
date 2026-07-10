@@ -7,10 +7,22 @@ import { fileURLToPath } from "url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-if (process.env.NODE_ENV === "production" && !process.env.VITE_API_KEY) {
+// Marketing/static demo builds may omit VITE_API_KEY (dashboard runs offline).
+// Real API deploys must set VITE_API_KEY (and never use the string "devkey").
+if (
+  process.env.NODE_ENV === "production" &&
+  process.env.VITE_STATIC_DEMO !== "1" &&
+  !process.env.VITE_API_KEY
+) {
   throw new Error(
-    "VITE_API_KEY must be set for production dashboard builds (no devkey fallback).",
+    "VITE_API_KEY must be set for production dashboard builds (or VITE_STATIC_DEMO=1 for marketing).",
   );
+}
+if (
+  process.env.NODE_ENV === "production" &&
+  process.env.VITE_API_KEY === "devkey"
+) {
+  throw new Error("Refuse to embed VITE_API_KEY=devkey in a production build.");
 }
 
 // https://vite.dev/config/
