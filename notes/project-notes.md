@@ -126,3 +126,4 @@
 - 2026-09-22: docs: update notes on the analytics workflow (4)
 - 2026-09-22: docs: update notes on the analytics workflow (5)
 - 2026-09-22: docs: update notes on the analytics workflow (6)
+- 2026-09-22: docs: update notes on the analytics workflow (7)
